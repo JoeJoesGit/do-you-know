@@ -29,7 +29,6 @@ function checkPanel(){
  ${done?'<p>Game answer <strong>'+q.choices[0]+'</strong></p>':''}
  ${saved?'<p>'+(storageOK?'You can find this in Settings under Questions to check.':'Storage unavailable. Share it before leaving.')+'</p><div class="row"><button class="prime" onclick="sendFlags(true)">Share question</button><button onclick="undoFlag()">Undo flag</button></div><div id="shareStatus" role="status"></div>':
  '<div class="row"><button class="prime" onclick="flagTurn()">I think it’s wrong</button></div><p>Save it here to check later. Nothing gets sent.</p>'}
- <div class="row">${youtubeLink(q)}</div>
  <button onclick="$('award').close()">Back to game</button>`)
 }
 function flagTurn(){
@@ -103,5 +102,5 @@ function clipTerms(item){
 }
 function youtubeLink(item){
  const url='https://www.youtube.com/results?search_query='+encodeURIComponent(clipTerms(item))
- return `<a class="watch" target="_blank" rel="noopener noreferrer" href="${url}">Search YouTube ↗</a>`
+ return `<a class="watch" target="_blank" rel="noopener noreferrer" href="${url}" aria-label="Find on YouTube (opens in a new tab)"><svg aria-hidden="true" width="22" height="16" viewBox="0 0 22 16"><rect width="22" height="16" rx="5" fill="#ea0029"/><path d="M9 4 16 8 9 12Z" fill="white"/></svg>Find on YouTube ↗</a>`
 }

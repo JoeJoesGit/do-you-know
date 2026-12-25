@@ -142,7 +142,7 @@ function draw(){
  if(q.photo)picture='<img class="clue" alt="Mystery character" src="'+q.photo+'">'
  if(q.clue!=null)picture=`<button class="clue" aria-label="Enlarge picture. ${q.alt}" onclick="enlarge()" style="${clueStyle(q.clue,q.atlas)}"></button>`
  page(`<article class="board ${picture?'visual':''}">${picture}<div><h2>${q.guess?'Name the Movie':q.m.name}</h2><div class="question">${q.text}</div></div></article>
- <div id="feedback" role="status"></div>
+ <div class="result"><div id="feedback" role="status"></div></div>
  <div class="answers">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCD'[i]}</b><span>${a}</span></button>`).join('')}</div>
  <footer id="actions">${previousButton()}
  <button onclick="finish(false)">Show answer</button><button onclick="next()">Skip ›</button></footer>
@@ -182,13 +182,14 @@ function finish(win,btn){
  if(win)sfx('correct')
  const unlocked=medals().filter((a,i)=>a.level>before[i].level)
  $('feedback').className='right'
- $('feedback').innerHTML=win?glyph('yes')+(earned?'You got it! +1 star':'You got it!'):'Here’s the answer'
+ $('feedback').innerHTML=win?glyph('yes')+'You got it!'+(earned?'<span class="bonus">+1 star</span>':''):'Here’s the answer'
  document.querySelectorAll('.answer').forEach((b,i)=>{
   if(options[i]===q.choices[0])mark(b,true)
   b.disabled=true
  })
  if(win)fire(btn)
  if(earned)sendStar(btn)
+ $('feedback').insertAdjacentHTML('afterend',youtubeLink(q))
  $('reviewLink').replaceChildren()
  $('actions').innerHTML=''
  delay=setTimeout(()=>{

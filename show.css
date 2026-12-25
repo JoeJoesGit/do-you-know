@@ -339,7 +339,17 @@ body #back,body.orbit #back{background-image:var(--wide);background-size:cover;b
 .ranks>div:not(.won) .crown{animation:none}
 #reviewLink:not(:empty){margin:0 auto 10px}
 #reviewLink .quiet,.watch{display:inline-flex;align-items:center;padding:9px 15px;border-radius:16px;min-height:44px;font:650 16px system-ui;background:#110827da;color:white;text-decoration:underline;text-underline-offset:4px;border:none;box-shadow:none}
-.watch{background:#361636;border:1px solid #eeaec3;font-size:18px}
+.result{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.result #feedback{margin:0}
+@media(max-width:359px){.bonus{display:none}}
+.watch{background:#fff;color:#21132f;font-size:16px;gap:6px;text-decoration:none;padding:8px 12px;box-shadow:0 2px 5px #10072566}
+.watch:hover{text-decoration:underline}
+@media(max-width:520px){
+ .result{gap:6px;min-height:44px}
+ .result #feedback.right{font-size:clamp(14px,4vw,17px);gap:3px;min-height:44px;padding:4px 7px}
+ #feedback.right svg{width:18px;height:18px}
+ .watch{font-size:clamp(14px,3.8vw,16px);gap:4px;padding:7px 8px}
+}
 .report p{white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}
 .report .small{display:inline-block}
 #shareStatus:not(:empty){margin:12px auto;padding:10px;background:#100729;border-radius:14px}
