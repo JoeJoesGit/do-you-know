@@ -110,3 +110,22 @@ document.addEventListener('pointermove',e=>{
   tile.style.setProperty('--tilt',(e.clientX-r.left-r.width/2)/r.width*14+'deg')
  }
 })
+function sendStar(target){
+ if(!save.motion||!target)return
+ const start=target.getBoundingClientRect(),goal=document.querySelector('.score .piece')
+ const end=goal.getBoundingClientRect(),star=goal.cloneNode()
+ star.classList.add('flying')
+ document.body.append(star)
+ const x=start.left+start.width/2-15,y=start.top+start.height/2-15
+ const dx=end.left,dy=end.top
+ const flight=star.animate([
+  {transform:'translate('+x+'px,'+y+'px) rotate(-90deg) scale(.1)'},
+  {transform:'translate('+(x*.65+dx*.35+42)+'px,'+(y*.42+dy*.58)+'px) rotate(12deg) scale(2.25)',offset:.5},
+  {transform:'translate('+dx+'px,'+dy+'px) rotate(144deg) scale(1)'}],
+  {duration:810,easing:'ease-in-out'})
+ flight.onfinish=()=>{
+  star.remove()
+  goal.animate([{transform:'scale(1)'},{transform:'scale(1.8)'},{transform:'scale(1)'}],{duration:280})
+ }
+}
+

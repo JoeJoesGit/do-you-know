@@ -8,11 +8,11 @@ function medals(){
   ['Star Player',save.wins,[3,12,35,90,200,500],'correct answers',all],
   ['Movie Explorer',Object.keys(save.movies).length,[3,8,16,32,50,85],'different movies',all],
   ['Movie Legend',save.wins,[100,250,500,1000,2000,5000],'correct answers',all],
-  ...Object.entries({Voices:'Voice Detective',Quotes:'Quote King',Scenes:'Scene Expert',Characters:'Cast Champion',Pictures:'Eagle Eye'}).map(([type,name])=>[name,save.types[type]||0,[4,12,30,60,120,250],type+' questions',q=>q.type===type]),
+  ...Object.entries({Voices:'Voice Detective',Quotes:'Quote King',Scenes:'Scene Expert',Characters:'Cast Champion',Pictures:'Eagle Eye'}).map(([type,name])=>[name,save.types[type]||0,[4,12,30,60,120,250],type.slice(0,-1).toLowerCase()+' questions right',q=>q.type===type]),
   ...series.map(([pattern,title])=>{
    const matches=k=>typeof pattern=='string'?k.startsWith(pattern):pattern.test(k)
    const total=Object.entries(save.movies).reduce((v,[name,n])=>v+(matches(name)?n:0),0)
-   return [title,total,[5,15,35,75,150,300],(typeof pattern=='string'?pattern:'Incredibles')+' answers',q=>matches(q.m.name)]
+   return [title,total,[5,15,35,75,150,300],'correct answers',q=>matches(q.m.name)]
   })
  ]
  return items.map(([name,n,goals,unit,match],id)=>{
@@ -49,7 +49,7 @@ function inspect(id){
  present(`<button class="close" aria-label="Close" onclick="$('award').close()">${glyph('no')}</button>
  <h2>${a.name}</h2>${trophy(a.level)}<h3>${ranks[a.level]}</h3><p>${a.n} ${a.unit}</p>${progress(a)}
  <div class="ranks">${a.goals.map((g,i)=>`<div class="${i<a.level?'won':''}">${trophy(i+1)}${g}</div>`).join('')}</div>
- ${answers.length?'<h3>Recent correct answers</h3>'+answers.map(x=>`<p class="log"><small>${x.m.name}</small>${x.text}<strong>${x.choices[0]}</strong></p>`).join(''):''}
+ ${answers.length?'<h3>Recent correct answers</h3>'+answers.map(x=>`<div class="log"><small>${x.m.name}</small>${x.clue==null?'':'<div class="clue" style="'+clueStyle(x.clue,x.atlas)+'"></div>'}${x.text}<strong>${x.choices[0]}</strong></div>`).join(''):''}
  <button onclick="$('award').close()">Back to case</button>`)
 }
 function celebrate(items){

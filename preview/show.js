@@ -47,6 +47,7 @@ for(const [i,[name,text,answers,alt]] of pictureFacts.entries()){
  const m=library.find(m=>m.name===name)
  if(m)bank.push({m,type:'Pictures',text,choices:answers.split('/'),key:name+'|pic'+i,clue:i,alt})
 }
+addPictures()
 const glyphs={
  gear:'<path d="M10 2h4l1 3 2 1 3-.5 2 3-2 2.5v2l2 2.5-2 3-3-.5-2 1-1 3h-4l-1-3-2-1-3 .5-2-3L4 13v-2L2 8.5l2-3L7 6l2-1z"/><circle cx="12" cy="12" r="3.5"/>',
  sound:'<path d="M3 9h4l6-5v16l-6-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/>',
@@ -77,7 +78,7 @@ function page(content,view='menu',m=null){
  window.scrollTo(0,0)
 }
 const modes=[
- ['Pick a Movie','pick()'],['Voice Actors',"play('Voices')"],['Picture Quiz',"play('Pictures')"],
+ ['Pick a Movie','pick()'],['Voice Actors',"play('Voices')"],['Picture Quiz',"pictureMenu()"],
  ['Who Said It?',"play('Quotes')"],['Characters',"play('Characters')"],['Surprise Me!','play()'],['Movie Scenes',"play('Scenes')"]
 ]
 function home(){
@@ -90,24 +91,14 @@ function home(){
  <section class="modes">${order.map(i=>`<button class="tile t${i}" onclick="${modes[i][1]}">${piece(i===6?8:i)}<span>${modes[i][0]}</span><b aria-hidden="true">›</b></button>`).join('')}</section>
  <a class="switch" href="?${orbit?'palace':'orbit'}">Try ${orbit?'Movie Palace':'Space Arcade'} ›</a>`,'home')
 }
-let filter='Favorites'
-function pick(){
- page(`<h1>Pick a Movie</h1><input id="search" placeholder="Search movies" aria-label="Search movies" oninput="showMovies()"><div class="row" id="filters"></div><div class="list" id="movies"></div>`)
- showMovies()
-}
-function showMovies(){
- const term=norm($('search').value)
- $('filters').innerHTML=['Favorites','All',...Object.keys(films)].map(x=>`<button class="small ${!term&&filter==x?'active':''}" onclick="filter=this.textContent;$('search').value='';showMovies()">${x}</button>`).join('')
- $('movies').innerHTML=library.filter(m=>term?norm(m.name).includes(term):filter=='All'||filter==m.studio||filter=='Favorites'&&m.fav).sort((a,b)=>a.name.localeCompare(b.name)).map(m=>`<button class="movie" onclick="movie(${m.id})"><i style="${landscape(world(m))}"></i><span>${m.name}</span></button>`).join('')||'<p>Try another title.</p>'
-}
 function movie(id){
  const m=library[id],types=[...new Set(bank.filter(q=>q.m==m).map(q=>q.type))]
- page(`<section class="card"><h1>${m.name}</h1><button class="prime" onclick="play('',${id})">Play all questions</button><div class="list">${types.map(t=>`<button onclick="play('${t}',${id})">${t}</button>`).join('')}</div></section><button onclick="pick()">Change movie</button>`,'movie',m)
+ page(`<section class="card"><h1>${m.name}</h1><button class="prime" onclick="play('',${id})">Play all questions</button><div class="list">${types.map(t=>`<button onclick="play('${t}',${id})">${t}</button>`).join('')}</div></section><button onclick="pick(true)">Change movie</button>`,'movie',m)
 }
 let pool,q,options,done,selected,typed=false,misses=[]
 function play(type,id){
  selected=id
- pool=bank.filter(x=>(!type||x.type==type)&&(id==null||x.m.id==id))
+ pool=bank.filter(x=>(!type||x.type==type)&&(id==null||x.m.id==id&&!x.guess))
  next()
 }
 function next(){
@@ -126,14 +117,14 @@ function next(){
 function draw(){
  let picture=''
  if(q.photo)picture='<img class="clue" alt="Mystery character" src="'+q.photo+'">'
- if(q.clue!=null)picture=`<div class="clue" role="img" aria-label="${q.alt}" style="background-position:${q.clue%4*100/3}% ${Math.floor(q.clue/4)*100/3}%"></div>`
- page(`<article class="board ${picture?'visual':''}">${picture}<div><h2>${q.m.name}</h2><div class="question">${q.text}</div></div></article>
+ if(q.clue!=null)picture=`<button class="clue" aria-label="Enlarge picture. ${q.alt}" onclick="enlarge()" style="${clueStyle(q.clue,q.atlas)}"></button>`
+ page(`<article class="board ${picture?'visual':''}">${picture}<div><h2>${q.guess?'Name the Movie':q.m.name}</h2><div class="question">${q.text}</div></div></article>
  <div id="feedback" role="status"></div>
  ${typed?`<form onsubmit="event.preventDefault();check($('entry').value,$('submit'))"><input id="entry" aria-label="Your answer" placeholder="Your answer" required autocomplete="off"><button class="submit prime" id="submit">Check</button></form>`:
  `<div class="answers">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCD'[i]}</b><span>${a}</span></button>`).join('')}</div>`}
  <footer id="actions"><button onclick="typed=!typed;draw()">${typed?'Show choices':'Type answer'}</button>
  <button onclick="finish(false)">Show answer</button><button onclick="next()">Skip ›</button></footer>
- ${selected!=null?'<button class="small" onclick="pick()">Change movie</button>':''}`,'play',q.m)
+ ${selected!=null?'<button class="small" onclick="pick(true)">Change movie</button>':q.clue!=null?'<button class="small" onclick="pictureMenu()">Picture rounds</button>':''}`,'play',q.guess?null:q.m)
  document.querySelectorAll('.answer').forEach((b,i)=>{if(misses.includes(options[i]))mark(b,false)})
 }
 function mark(btn,yes){
@@ -144,7 +135,8 @@ function mark(btn,yes){
 }
 function check(a,btn){
  if(done)return
- if(norm(a)==norm(q.choices[0])||norm(a)==norm(q.choices[0].replace(/^(a|an|the|young|adult) /i,'')))return finish(true,btn)
+ const simple=q.choices[0].replace(/^(a|an|the|young|adult) /i,'').replace(/ \(\d{4}\)$/,'')
+ if(norm(a)==norm(q.choices[0])||norm(a)==norm(simple))return finish(true,btn)
  if(!typed){mark(btn,false);misses.push(a)}
  else{$('entry').classList.add('wrong');$('entry').select()}
  $('feedback').className='retry'
@@ -174,7 +166,7 @@ function finish(win,btn){
   $('entry').disabled=true;$('entry').value=q.choices[0];$('entry').className='correct'
   $('submit').disabled=true
  }
- if(win)fire(btn)
+ if(win){fire(btn);sendStar(btn)}
  $('actions').innerHTML=''
  delay=setTimeout(()=>{
   $('actions').innerHTML='<button class="prime" id="next" onclick="next()">Next question ›</button><button onclick="trophies()">Trophies</button>'
