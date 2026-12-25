@@ -8,7 +8,7 @@ button,input{font:400 23px/1.15 var(--face);color:inherit;touch-action:manipulat
 button{border:2px solid var(--edge);border-radius:var(--radius);background:linear-gradient(#49255f,#201333);box-shadow:inset 0 2px 2px #fff3,0 4px 0 #120517,0 6px 12px #10031c66;min-height:48px;padding:11px 19px;cursor:pointer;transition:filter .2s,transform .16s}
 .orbit button{background:linear-gradient(130deg,#22316c,#0b0f3f);box-shadow:inset 0 0 16px #3b95ff42,0 4px #0b072b,0 0 10px #28a9ff30}
 button:disabled{cursor:default;color:inherit;opacity:1}
-@media(hover:hover){button:enabled:hover{filter:brightness(1.15);transform:translateY(-3px)}}
+@media(hover:hover){button:enabled:hover{filter:brightness(1.15)}}
 button:enabled:active{transform:translateY(3px) scale(.98)}
 :focus-visible{outline:4px solid white;outline-offset:5px}
 button svg,.score svg,#feedback svg{display:block;width:25px;height:25px;flex:none}
