@@ -92,18 +92,26 @@ function home(){
  <section class="modes">${order.map(i=>`<button class="tile t${i}" onclick="${modes[i][1]}">${piece(i===6?8:i)}<span>${modes[i][0]}</span><b aria-hidden="true">›</b></button>`).join('')}</section>
  ${themePicker()}`,'home')
 }
+function movieQuestions(id){
+ return bank.filter(x=>x.m.id===id&&!x.guess)
+}
+function playable(items){
+ const held=new Set(save.flags.map(r=>r.key))
+ const available=items.filter(x=>!held.has(x.key))
+ return available.length?available:items
+}
 function movie(id){
- const m=library[id],types=[...new Set(bank.filter(q=>q.m==m).map(q=>q.type))]
- page(`<section class="card"><h1>${m.name}</h1><button class="prime" onclick="play('',${id})">Play all questions</button><div class="list">${types.map(t=>`<button onclick="play('${t}',${id})">${t}</button>`).join('')}</div></section><button onclick="pick(true)">Change movie</button>`,'movie',m)
+ const m=library[id],items=movieQuestions(id),types=[...new Set(items.map(q=>q.type))]
+ page(`<section class="card"><h1>${m.name}</h1><button class="prime" onclick="play('',${id})">Play all questions (${playable(items).length})</button><div class="list">${types.map(t=>`<button onclick="play('${t}',${id})">${t} (${playable(items.filter(x=>x.type===t)).length})</button>`).join('')}</div></section><button onclick="pick(true)">Change movie</button>`,'movie',m)
 }
 let pool,q,options,done,selected,trail=[],position=-1
 function play(type,id){
  selected=id
- pool=bank.filter(x=>(!type||x.type==type)&&(id==null||x.m.id==id&&!x.guess))
+ pool=(id==null?bank:movieQuestions(id)).filter(x=>!type||x.type===type)
  beginRound()
 }
 // Each dealt question owns its credit flag, even when retried via Previous.
-// Natural repeats after a round's pool runs out are fresh turns.
+// Only starting a new round resets the set of dealt questions.
 function beginRound(){
  trail=[]
  position=-1
@@ -120,11 +128,25 @@ function revisit(index){
 function previousButton(){
  return `<button id="previous" onclick="revisit(position-1)" ${position===0?'disabled':''}>&lsaquo; Previous</button>`
 }
+function remaining(items){
+ const dealt=new Set(trail.map(turn=>turn.q.key))
+ return playable(items).filter(item=>!dealt.has(item.key))
+}
+function roundComplete(){
+ const moviePool=selected>=0&&selected!=null?movieQuestions(selected):[]
+ const more=remaining(moviePool).length
+ const count=trail.length
+ page(`<section class="card"><h1>Round complete!</h1>
+ <p>${count} ${count===1?'question':'questions'} · ${trail.filter(turn=>turn.credited).length} correct</p>
+ ${more?`<div class="row"><button class="prime" onclick="pool=movieQuestions(selected);next()">More from ${library[selected].name} (${more})</button></div>`:''}
+ <div class="row"><button class="${more?'':'prime'}" onclick="pick()">Pick a Movie</button><button onclick="play()">Surprise Me!</button></div>
+ <div class="row"><button class="small" onclick="revisit(position)">‹ Previous</button><button class="small" onclick="beginRound()">Play again</button></div>
+ </section>`,'complete',q?.m)
+}
 function next(){
  if(position+1<trail.length)return revisit(position+1)
- const held=new Set(save.flags.map(r=>r.key))
- const available=pool.filter(x=>!held.has(x.key))
- const deck=available.length?available:pool
+ const deck=remaining(pool)
+ if(!deck.length)return roundComplete()
  const seen=new Set(save.recent),unseen=deck.filter(x=>!seen.has(x.key))
  if(unseen.length)q=mix(unseen)[0]
  else{
@@ -193,7 +215,8 @@ function finish(win,btn){
  $('reviewLink').replaceChildren()
  $('actions').innerHTML=''
  delay=setTimeout(()=>{
-  $('actions').innerHTML=previousButton()+'<button class="prime" id="next" onclick="next()">Next question ›</button><button onclick="trophies()">Trophies</button>'
+  const label=position+1<trail.length||remaining(pool).length?'Next question ›':'Finish round ›'
+  $('actions').innerHTML=previousButton()+'<button class="prime" id="next" onclick="next()">'+label+'</button><button onclick="trophies()">Trophies</button>'
   reviewLink()
   if(unlocked.length)celebrate(unlocked)
   else $('next').scrollIntoView({block:'nearest',behavior:save.motion?'smooth':'instant'})
