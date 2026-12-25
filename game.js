@@ -7,7 +7,7 @@ function mix(items){
 const library=[],bank=[]
 for(const [studio,rows] of Object.entries(films))for(const line of rows.trim().split('\n')){
  const [name,emoji,roles,...facts]=line.trim().split('|')
- const m={name,emoji,studio,id:library.length,fav:studio!='Disney'||/Frozen|Moana|Encanto|Zootopia/.test(name)}
+ const m={name,emoji,studio,id:library.length,fav:/Toy Story|Shrek|Ice Age|Finding|Incredibles|Madagascar|Cars|Kung Fu|Dragon|Despicable|Croods|Pets|Sing|SpongeBob|Pony|Encanto|Frozen|Gnomeo|Hoodwinked|Kiki|Luca|Moana|Monsters|Totoro|Open Season|Piece by Piece|Pok.mon|Space Jam|Spider-Man|Spirited Away|Shaggy Dog|Zootopia/.test(name)||studio=='Pixar shorts'}
  library.push(m)
  const cast=roles?roles.split('/').map(pair=>pair.split(':')):[]
  function add(type,text,choices){
@@ -64,6 +64,7 @@ function palette(m){
  return [0,1,2,3,4].map((i)=>'hsl('+(m.id*47+i*28)+' 85% '+(40+i*8)+'%)')
 }
 function theme(m){
+ setStage(m)
  document.body.classList.toggle('sea',!!m&&/Finding|Mermaid|SpongeBob|Moana|Luca/.test(m.name))
 }
 function movie(id){
@@ -88,7 +89,7 @@ function next(){
  draw()
 }
 function draw(){
- page(`<div class="panel"><h2 style="color:#ffdd57">${q.m.emoji} ${q.m.name}</h2><div class="question">${q.text}</div><div id="feedback" aria-live="polite"></div></div>
+ page(`<div class="panel"><h2 style="color:#ffdd57">${q.m.emoji} ${q.m.name}</h2>${q.photo?'<img class="photo" alt="Mystery character" src="'+q.photo+'">':''}<div class="question">${q.text}</div><div id="feedback" aria-live="polite"></div></div>
  ${typed?'<form onsubmit="event.preventDefault();check($(\'entry\').value)"><input id="entry" autocomplete="off" placeholder="Your answer" required aria-label="Your answer"> <button class="gold">Check</button></form>':'<div class="answers">'+options.map((a,i)=>`<button class="answer ${['','pink','green','violet'][i]}" ${misses.includes(a)?'disabled':''} onclick="check(options[${i}],this)">${a}</button>`).join('')+'</div>'}
  <div class="row"><button class="small" onclick="typed=!typed;draw()">${typed?'Show choices':'Type answer'}</button><button class="small" onclick="finish(false)">Show answer</button><button class="small" onclick="next()">Skip ›</button></div>
  ${selected!=null?'<br><button onclick="pick()">Pick a Movie</button>':''}`)
@@ -96,7 +97,7 @@ function draw(){
 function norm(s){return s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'')}
 function check(a,btn){
  if(done)return
- if(norm(a)==norm(q.choices[0]))return finish(true)
+ if(norm(a)==norm(q.choices[0])||norm(a)==norm(q.choices[0].replace(/^(a|an|the|young|adult) /i,'')))return finish(true)
  if(btn){btn.disabled=true;misses.push(a)}
  $('feedback').innerHTML='<strong>Try again, William!</strong>'
 }
@@ -134,7 +135,7 @@ function trophies(){
 function settings(){
  theme()
  page(`<h1>Settings</h1><div class="panel">Answer choices<div class="row">${[2,3,4].map(n=>`<button class="${n==save.count?'active':''}" onclick="save.count=${n};persist();settings()">${n}</button>`).join('')}</div><label><input type="checkbox" ${save.motion?'checked':''} onchange="save.motion=this.checked;persist();settings()"> Animations and confetti</label>
- <h2>Keep your trophies</h2><p class="muted">Your stars and trophies stay in this browser. Save a copy to bring them to another phone.</p><div class="row"><button onclick="backup()">Save a copy</button><button onclick="$('file').click()">Load a copy</button></div><input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])"><p id="status"></p></div>`)
+ <h2>Keep your trophies</h2><p class="muted">Your stars and trophies stay in this browser. Save a copy to bring them to another phone.</p><div class="row"><button onclick="backup()">Save a copy</button><button onclick="$('file').click()">Load a copy</button></div><input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])"><h2>Picture round</h2><p class="muted">Choose pictures named after characters, such as Woody.jpg. They stay in this tab.</p><button onclick="$('pics').click()">Choose pictures</button><input id="pics" hidden multiple type="file" accept="image/*" onchange="loadPictures(this.files)"><p id="status"></p></div>`)
 }
 function backup(){
  const link=document.createElement('a');link.download='William-'+save.wins+'-stars.json';link.href=URL.createObjectURL(new Blob([JSON.stringify({game:key,...save})],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
