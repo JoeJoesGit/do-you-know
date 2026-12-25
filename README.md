@@ -6,6 +6,8 @@ Open index.html directly to play locally. No build, services, accounts or API ke
 
 Previous steps back through the current round and restores the original answer choices. Skip and Next follow that same path forward. A skipped question can still earn a star. Replaying an already credited turn cannot add to the score or trophies. Starting a new round clears this navigation history.
 
+After a guess or reveal, use Check this answer → I think it’s wrong. Settings → Questions to check lets you review, share or copy the list. Reports are stored locally and included in backups. Nothing is submitted to GitHub. Search YouTube opens results in a new tab with movie-specific search terms. Only the search terms go to YouTube, not the review list.
+
 The root game uses the same save as the two former previews. Their links redirect here. The first build is archived in classic/.
 
 ## Adding movies and questions

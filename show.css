@@ -337,4 +337,11 @@ body #back,body.orbit #back{background-image:var(--wide);background-size:cover;b
 /* Keep the next prize a surprise, including in the inspector. */
 .ranks>div:not(.won) .cup,.cup0,.tier0{filter:brightness(0) invert(.78) opacity(.34)}
 .ranks>div:not(.won) .crown{animation:none}
+#reviewLink:not(:empty){margin:0 auto 10px}
+#reviewLink .quiet,.watch{display:inline-flex;align-items:center;padding:9px 15px;border-radius:16px;min-height:44px;font:650 16px system-ui;background:#110827da;color:white;text-decoration:underline;text-underline-offset:4px;border:none;box-shadow:none}
+.watch{background:#361636;border:1px solid #eeaec3;font-size:18px}
+.report p{white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}
+.report .small{display:inline-block}
+#shareStatus:not(:empty){margin:12px auto;padding:10px;background:#100729;border-radius:14px}
+#shareStatus textarea{width:100%;font-size:16px}
 

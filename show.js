@@ -1,5 +1,5 @@
 const key='movie-show-preview-2',original='movie-show-v1'
-let save={wins:0,movies:{},types:{},recent:[],history:[],motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,count:4,sound:true}
+let save={wins:0,movies:{},types:{},recent:[],history:[],flags:[],motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,count:4,sound:true}
 try{
  const own=localStorage.getItem(key)
  const data=JSON.parse(own||localStorage.getItem(original))
@@ -17,7 +17,8 @@ window.addEventListener('storage',e=>{
 window.addEventListener('pageshow',e=>{
  if(e.persisted){
   try{Object.assign(save,JSON.parse(localStorage.getItem(key)))}catch{}
-  home()
+  if(document.body.dataset.view==='play')$('stars').textContent=save.wins
+  else home()
  }
 })
 function persist(){
@@ -121,11 +122,14 @@ function previousButton(){
 }
 function next(){
  if(position+1<trail.length)return revisit(position+1)
- const seen=new Set(save.recent),unseen=pool.filter(x=>!seen.has(x.key))
+ const held=new Set(save.flags.map(r=>r.key))
+ const available=pool.filter(x=>!held.has(x.key))
+ const deck=available.length?available:pool
+ const seen=new Set(save.recent),unseen=deck.filter(x=>!seen.has(x.key))
  if(unseen.length)q=mix(unseen)[0]
  else{
   const index=new Map(save.recent.map((k,i)=>[k,i]))
-  q=pool.reduce((a,b)=>index.get(a.key)<index.get(b.key)?a:b)
+  q=deck.reduce((a,b)=>index.get(a.key)<index.get(b.key)?a:b)
  }
  save.recent=[...save.recent.filter(x=>x!=q.key),q.key].slice(-bank.length)
  persist()
@@ -142,6 +146,7 @@ function draw(){
  <div class="answers">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCD'[i]}</b><span>${a}</span></button>`).join('')}</div>
  <footer id="actions">${previousButton()}
  <button onclick="finish(false)">Show answer</button><button onclick="next()">Skip ›</button></footer>
+ <div id="reviewLink"></div>
  ${selected!=null?'<button class="small" onclick="pick(true)">Change movie</button>':q.clue!=null?'<button class="small" onclick="pictureMenu()">Picture rounds</button>':''}`,'play',q.guess?null:q.m)
 }
 function mark(btn,yes){
@@ -154,6 +159,8 @@ function check(a,btn){
  if(done)return
  if(a===q.choices[0])return finish(true,btn)
  mark(btn,false)
+ trail[position].miss=a
+ reviewLink()
  $('feedback').className='retry'
  $('feedback').innerHTML=glyph('no')+'Try another one, William!'
  sfx('miss')
@@ -182,9 +189,11 @@ function finish(win,btn){
  })
  if(win)fire(btn)
  if(earned)sendStar(btn)
+ $('reviewLink').replaceChildren()
  $('actions').innerHTML=''
  delay=setTimeout(()=>{
   $('actions').innerHTML=previousButton()+'<button class="prime" id="next" onclick="next()">Next question ›</button><button onclick="trophies()">Trophies</button>'
+  reviewLink()
   if(unlocked.length)celebrate(unlocked)
   else $('next').scrollIntoView({block:'nearest',behavior:save.motion?'smooth':'instant'})
  },win?1050:180)
@@ -192,6 +201,7 @@ function finish(win,btn){
 function settings(){
  page(`<h1>Settings</h1>${themePicker()}<section class="card">Answer choices<div class="row">${[2,3,4].map(n=>`<button class="${n==save.count?'active':''}" onclick="save.count=${n};persist();settings()">${n}</button>`).join('')}</div>
  <label><input type="checkbox" ${save.motion?'checked':''} onchange="save.motion=this.checked;persist();settings()"> Motion and confetti</label>
+ <button onclick="flagList()">Questions to check (${save.flags.length})</button>
  <h2>Keep your trophies</h2><p>Progress is saved in this browser. Save a copy to bring your trophies to another device.</p>
  <div class="row"><button onclick="backup()">Save a copy</button><button onclick="$('file').click()">Load a copy</button></div><input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])">
  <h2>Custom picture round</h2><p>Choose pictures named after characters. They stay in this tab.</p><button onclick="$('pics').click()">Choose pictures</button><input id="pics" hidden multiple type="file" accept="image/*" onchange="loadPictures(this.files)"><p id="status"></p></section>`)
@@ -210,6 +220,9 @@ async function restore(file){
  merged[k][name]=Math.max(merged[k][name]||0,n)
  }
  merged.wins=Math.max(save.wins,data.wins)
+ for(const r of data.flags||[]){
+  if(validFlag(r)&&!merged.flags.some(f=>f.key===r.key))merged.flags.push(r)
+ }
  merged.history=[...new Set([...save.history,...(data.history||[])])].filter(id=>bank.some(q=>q.key===id)).slice(0,200)
  save=merged;persist();trophies()
  }catch{$('status').textContent='Please choose a saved game file.'}
