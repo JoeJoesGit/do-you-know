@@ -1,5 +1,5 @@
 // All sounds are short synthesized effects, played after a tap.
-const orbit=document.body.classList.contains('orbit')
+
 let audio
 function sfx(kind){
  if(!save.sound)return

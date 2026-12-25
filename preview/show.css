@@ -284,3 +284,57 @@ body[data-scene="7"] #atmosphere:after,.palace[data-view="home"] #atmosphere:aft
 @keyframes glow{0%{opacity:0;scale:.9}100%{opacity:1;scale:1.1}}
 dialog .log{font:650 17px system-ui;border-top:1px solid #fff3;margin:14px auto;padding-top:12px}
 .movie i{aspect-ratio:1.18}
+/* Each device keeps the native aspect ratio of its scenery. */
+body #back,body.orbit #back{background-image:var(--wide);background-size:cover;background-position:center}
+@media (orientation:portrait){
+ body #back,body.orbit #back{background-image:var(--tall);background-position:center 30%}
+}
+@media (min-aspect-ratio: 2/1){body #back,body.orbit #back{background-position:center 12%}}
+#world{inset:50% auto auto 50%;width:max(100vw + 30px,100vh + 30px);aspect-ratio:1;translate:-50% -50%}
+.movie i{aspect-ratio:1}
+.themePicker{margin:24px auto 0;display:flex;justify-content:space-between;gap:6px;align-items:center;width:fit-content;background:#0b0926ed;border:1px solid var(--edge);border-radius:28px;padding:3px;box-shadow:0 5px 10px #050119aa}
+.themePicker span{font:400 20px var(--face);min-width:152px}
+.orbit .themePicker span{font-size:17px}
+.themePicker button{padding:0;display:grid;place-items:center;width:45px;min-height:45px;border:0;border-radius:50%;color:var(--accent)}
+.themePicker button:last-child svg{rotate:180deg}
+.themePicker button:focus-visible{outline-offset:1px}
+@media(max-width:720px){
+ .orbit header{margin:3.5svh auto 4svh 0;width:80%}
+ .orbit .modes{gap:8px}
+ .orbit .tile{min-height:clamp(54px,8.35svh,80px)}
+ .themePicker{margin-top:19px}
+ .orbit .themePicker{margin-top:13px}
+}
+.award{position:relative;background:none;container-type:inline-size;display:block;isolation:isolate;--metal:#f1a45b;--shine:#ffdfab;--shade:#773414;--scale:62%;--height:10%}
+.award .object,.award .crown{position:absolute;bottom:11%;left:50%;translate:-50% 0;width:var(--scale);aspect-ratio:1;background-size:400% 300%;background-repeat:no-repeat;filter:drop-shadow(0 2px 1px #21001d70)}
+.award .base{position:absolute;bottom:1%;width:69%;left:15.5%;height:16%;border-radius:12% 12% 7% 7%/40% 40% 18% 18%;background:linear-gradient(90deg,var(--shade),var(--shine) 14%,var(--metal) 34%,var(--metal) 60%,var(--shine) 88%,var(--shade));border-top:1.9cqw solid var(--shine);border-bottom:2cqw solid var(--metal);box-shadow:inset 0 0 0 1cqw var(--shade),0 1cqw 1cqw #0009;display:grid;place-items:center;color:#431626;font:900 10cqw/1 system-ui;text-shadow:0 1px #fff8}
+.tier0{filter:brightness(0) invert(.8) opacity(.32)}
+.tier1 .object{filter:sepia(.43) saturate(.94) drop-shadow(0 2px 2px #340d26bb)}
+.tier2{--metal:#aebad7;--shine:#f3fdff;--shade:#39316c;--scale:72%}
+.tier3{--metal:#f7ae1b;--shine:#fff4a4;--shade:#a24b07;--scale:78%}
+.tier4{--metal:#be76f7;--shine:#ffe7fb;--shade:#6a1c9a;--scale:74%}
+.award .wings{width:100%;position:absolute;inset:0;fill:var(--metal);stroke:var(--shine);stroke-width:1.2;filter:drop-shadow(0 0 3cqw var(--metal))}
+.award .crown{width:32%;top:-4%;bottom:auto;background-image:url(moreprizes.webp);background-position:100% 100%;rotate:-10deg;animation:twinkle 3s infinite}
+.tier4 .object{filter:drop-shadow(0 0 4cqw #fff9ad)}
+.ranks:has(.award)>div{width:24%}
+@keyframes twinkle{50%{filter:brightness(1.3) drop-shadow(0 0 6px gold)}}
+@media(max-width:359px){.themePicker span{min-width:137px}}
+
+.award .wings{height:100%}
+@media(orientation:portrait){
+ body.orbit #back{background-position:center 48%}
+}
+@media(max-aspect-ratio:1/2){
+ body.orbit #back{background-size:auto 108%;background-position:62% 94%}
+}
+@media(max-width:720px) and (min-height:780px){
+ .orbit header{width:75%;margin:4svh auto 6svh 0}
+}
+@media(max-width:720px) and (orientation:portrait) and (min-aspect-ratio:1/2){
+ .orbit header{width:74%}
+ body.orbit #back{background-position:50% 36%}
+}
+/* Keep the next prize a surprise, including in the inspector. */
+.ranks>div:not(.won) .cup,.cup0,.tier0{filter:brightness(0) invert(.78) opacity(.34)}
+.ranks>div:not(.won) .crown{animation:none}
+

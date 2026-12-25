@@ -89,7 +89,7 @@ function home(){
  <h1><small>WILLIAM,</small><strong>DO YOU KNOW?!</strong></h1>
  <div class="bulbs">${bulbs}</div></div></header>
  <section class="modes">${order.map(i=>`<button class="tile t${i}" onclick="${modes[i][1]}">${piece(i===6?8:i)}<span>${modes[i][0]}</span><b aria-hidden="true">›</b></button>`).join('')}</section>
- <a class="switch" href="?${orbit?'palace':'orbit'}">Try ${orbit?'Movie Palace':'Space Arcade'} ›</a>`,'home')
+ ${themePicker()}`,'home')
 }
 function movie(id){
  const m=library[id],types=[...new Set(bank.filter(q=>q.m==m).map(q=>q.type))]
@@ -175,7 +175,7 @@ function finish(win,btn){
  },win?1050:180)
 }
 function settings(){
- page(`<h1>Settings</h1><section class="card">Answer choices<div class="row">${[2,3,4].map(n=>`<button class="${n==save.count?'active':''}" onclick="save.count=${n};persist();settings()">${n}</button>`).join('')}</div>
+ page(`<h1>Settings</h1>${themePicker()}<section class="card">Answer choices<div class="row">${[2,3,4].map(n=>`<button class="${n==save.count?'active':''}" onclick="save.count=${n};persist();settings()">${n}</button>`).join('')}</div>
  <label><input type="checkbox" ${save.motion?'checked':''} onchange="save.motion=this.checked;persist();settings()"> Motion and confetti</label>
  <h2>Keep your trophies</h2><p>Both previews share progress in this browser. The original game keeps its own save.</p>
  <div class="row"><button onclick="backup()">Save a copy</button><button onclick="$('file').click()">Load a copy</button></div><input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])">
