@@ -59,7 +59,7 @@ function pictureMenu(){
 function picturePlay(set){
  selected=null
  pool=bank.filter(q=>q.type==='Pictures'&&[q.atlas==='animals',!q.atlas,q.guess][set])
- next()
+ beginRound()
 }
 function clueStyle(i,atlas='clues'){
  return 'background-image:url('+atlas+'.webp);background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%'

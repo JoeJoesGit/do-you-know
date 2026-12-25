@@ -66,5 +66,5 @@ function franchise(i){
 function playGroup(i){
  selected=-1
  pool=bank.filter(q=>favorites[i].entries.includes(q.m)&&!q.guess)
- next()
+ beginRound()
 }

@@ -95,13 +95,32 @@ function movie(id){
  const m=library[id],types=[...new Set(bank.filter(q=>q.m==m).map(q=>q.type))]
  page(`<section class="card"><h1>${m.name}</h1><button class="prime" onclick="play('',${id})">Play all questions</button><div class="list">${types.map(t=>`<button onclick="play('${t}',${id})">${t}</button>`).join('')}</div></section><button onclick="pick(true)">Change movie</button>`,'movie',m)
 }
-let pool,q,options,done,selected,typed=false,misses=[]
+let pool,q,options,done,selected,trail=[],position=-1
 function play(type,id){
  selected=id
  pool=bank.filter(x=>(!type||x.type==type)&&(id==null||x.m.id==id&&!x.guess))
+ beginRound()
+}
+// Each dealt question owns its credit flag, even when retried via Previous.
+// Natural repeats after a round's pool runs out are fresh turns.
+function beginRound(){
+ trail=[]
+ position=-1
  next()
 }
+function revisit(index){
+ if(index<0||index>=trail.length)return
+ position=index
+ q=trail[index].q
+ options=trail[index].options
+ done=false
+ draw()
+}
+function previousButton(){
+ return `<button id="previous" onclick="revisit(position-1)" ${position===0?'disabled':''}>&lsaquo; Previous</button>`
+}
 function next(){
+ if(position+1<trail.length)return revisit(position+1)
  const seen=new Set(save.recent),unseen=pool.filter(x=>!seen.has(x.key))
  if(unseen.length)q=mix(unseen)[0]
  else{
@@ -110,9 +129,9 @@ function next(){
  }
  save.recent=[...save.recent.filter(x=>x!=q.key),q.key].slice(-bank.length)
  persist()
- done=false;misses=[]
  options=mix([q.choices[0],...mix(q.choices.slice(1)).slice(0,save.count-1)])
- draw()
+ trail.push({q,options,credited:false})
+ revisit(trail.length-1)
 }
 function draw(){
  let picture=''
@@ -120,12 +139,10 @@ function draw(){
  if(q.clue!=null)picture=`<button class="clue" aria-label="Enlarge picture. ${q.alt}" onclick="enlarge()" style="${clueStyle(q.clue,q.atlas)}"></button>`
  page(`<article class="board ${picture?'visual':''}">${picture}<div><h2>${q.guess?'Name the Movie':q.m.name}</h2><div class="question">${q.text}</div></div></article>
  <div id="feedback" role="status"></div>
- ${typed?`<form onsubmit="event.preventDefault();check($('entry').value,$('submit'))"><input id="entry" aria-label="Your answer" placeholder="Your answer" required autocomplete="off"><button class="submit prime" id="submit">Check</button></form>`:
- `<div class="answers">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCD'[i]}</b><span>${a}</span></button>`).join('')}</div>`}
- <footer id="actions"><button onclick="typed=!typed;draw()">${typed?'Show choices':'Type answer'}</button>
+ <div class="answers">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCD'[i]}</b><span>${a}</span></button>`).join('')}</div>
+ <footer id="actions">${previousButton()}
  <button onclick="finish(false)">Show answer</button><button onclick="next()">Skip ›</button></footer>
  ${selected!=null?'<button class="small" onclick="pick(true)">Change movie</button>':q.clue!=null?'<button class="small" onclick="pictureMenu()">Picture rounds</button>':''}`,'play',q.guess?null:q.m)
- document.querySelectorAll('.answer').forEach((b,i)=>{if(misses.includes(options[i]))mark(b,false)})
 }
 function mark(btn,yes){
  btn.classList.add(yes?'correct':'wrong')
@@ -135,41 +152,39 @@ function mark(btn,yes){
 }
 function check(a,btn){
  if(done)return
- const simple=q.choices[0].replace(/^(a|an|the|young|adult) /i,'').replace(/ \(\d{4}\)$/,'')
- if(norm(a)==norm(q.choices[0])||norm(a)==norm(simple))return finish(true,btn)
- if(!typed){mark(btn,false);misses.push(a)}
- else{$('entry').classList.add('wrong');$('entry').select()}
+ if(a===q.choices[0])return finish(true,btn)
+ mark(btn,false)
  $('feedback').className='retry'
- $('feedback').innerHTML=glyph('no')+(typed?'Try again, William!':'Try another one, William!')
+ $('feedback').innerHTML=glyph('no')+'Try another one, William!'
  sfx('miss')
 }
 function finish(win,btn){
  if(done)return
  done=true
  const before=medals()
- if(win){
+ const turn=trail[position]
+ const earned=win&&!turn.credited
+ if(earned){
+  turn.credited=true
   save.wins++
   for(const [map,k] of [[save.movies,q.m.name],[save.types,q.type]])map[k]=(map[k]||0)+1
   if(!q.photo)save.history=[q.key,...save.history.filter(k=>k!==q.key)].slice(0,200)
   persist()
   $('stars').textContent=save.wins
-  sfx('correct')
  }
+ if(win)sfx('correct')
  const unlocked=medals().filter((a,i)=>a.level>before[i].level)
  $('feedback').className='right'
- $('feedback').innerHTML=win?glyph('yes')+'You got it! +1 star':'Here’s the answer'
+ $('feedback').innerHTML=win?glyph('yes')+(earned?'You got it! +1 star':'You got it!'):'Here’s the answer'
  document.querySelectorAll('.answer').forEach((b,i)=>{
   if(options[i]===q.choices[0])mark(b,true)
   b.disabled=true
  })
-  if(typed){
-  $('entry').disabled=true;$('entry').value=q.choices[0];$('entry').className='correct'
-  $('submit').disabled=true
- }
- if(win){fire(btn);sendStar(btn)}
+ if(win)fire(btn)
+ if(earned)sendStar(btn)
  $('actions').innerHTML=''
  delay=setTimeout(()=>{
-  $('actions').innerHTML='<button class="prime" id="next" onclick="next()">Next question ›</button><button onclick="trophies()">Trophies</button>'
+  $('actions').innerHTML=previousButton()+'<button class="prime" id="next" onclick="next()">Next question ›</button><button onclick="trophies()">Trophies</button>'
   if(unlocked.length)celebrate(unlocked)
   else $('next').scrollIntoView({block:'nearest',behavior:save.motion?'smooth':'instant'})
  },win?1050:180)
@@ -177,7 +192,7 @@ function finish(win,btn){
 function settings(){
  page(`<h1>Settings</h1>${themePicker()}<section class="card">Answer choices<div class="row">${[2,3,4].map(n=>`<button class="${n==save.count?'active':''}" onclick="save.count=${n};persist();settings()">${n}</button>`).join('')}</div>
  <label><input type="checkbox" ${save.motion?'checked':''} onchange="save.motion=this.checked;persist();settings()"> Motion and confetti</label>
- <h2>Keep your trophies</h2><p>Both previews share progress in this browser. The original game keeps its own save.</p>
+ <h2>Keep your trophies</h2><p>Progress is saved in this browser. Save a copy to bring your trophies to another device.</p>
  <div class="row"><button onclick="backup()">Save a copy</button><button onclick="$('file').click()">Load a copy</button></div><input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])">
  <h2>Custom picture round</h2><p>Choose pictures named after characters. They stay in this tab.</p><button onclick="$('pics').click()">Choose pictures</button><input id="pics" hidden multiple type="file" accept="image/*" onchange="loadPictures(this.files)"><p id="status"></p></section>`)
 }
@@ -211,5 +226,5 @@ function loadPictures(files){
  const matches=bank.filter(q=>q.type=='Characters'&&photos.has(norm(q.choices[0])))
  if(!matches.length){$('status').textContent='No names matched. Try a file named after a character.';return}
  pool=matches.map(q=>({...q,key:'pic'+q.key,text:'Who is this?',photo:photos.get(norm(q.choices[0]))}))
- selected=null;typed=false;next()
+ selected=null;beginRound()
 }

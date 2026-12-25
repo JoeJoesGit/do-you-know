@@ -23,7 +23,7 @@ function sfx(kind){
  }catch{}
 }
 document.addEventListener('click',e=>{
- if(e.target.closest('button:not(.answer):not(.sound):not(.submit)'))sfx('tap')
+ if(e.target.closest('button:not(.answer):not(.sound)'))sfx('tap')
 },true)
 function fire(target,prize=false){
  if(!save.motion||!target)return
