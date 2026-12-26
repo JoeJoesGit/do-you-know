@@ -13,10 +13,13 @@ function reportForTurn(){
   date:new Date().toLocaleDateString()
  }
 }
-function reportText(r){
+function reportText(r,sharing=true){
+ const links=answerSources(r)
  return [r.movie+' · '+r.date,r.question,r.picture&&'Picture: '+r.picture,
   'Game answer: '+r.answer,r.picked&&'Last choice marked wrong: '+r.picked,
-  'Choices: '+r.options.join(' / ')].filter(Boolean).join('\n')
+  'Choices: '+r.options.join(' / '),
+  !links.length?'No checked source recorded.':sharing?links.map(([name,url])=>name+' — '+url).join('\n'):''
+ ].filter(Boolean).join('\n')
 }
 function reviewLink(){
  const saved=save.flags.some(r=>r.key===q.key)
@@ -50,7 +53,8 @@ function flagList(){
  <button onclick="sendFlags(false,true)">Copy list</button></div>
  <p>Marked questions take a break when there are others to play.</p><div id="shareStatus" role="status"></div>
  ${reports.map((r,i)=>`<section class="card report"><h2>${escapeHTML(r.movie)}</h2>
- <p>${escapeHTML(reportText(r).split('\n').slice(1).join('\n'))}</p>
+ <p>${escapeHTML(reportText(r,false).split('\n').slice(1).join('\n'))}</p>
+ ${answerSources(r).map(([name,url])=>`<p><a style="color:var(--accent)" target="_blank" rel="noopener noreferrer" href="${url}">${escapeHTML(name)} ↗</a></p>`).join('')}
  <button class="small" onclick="resolveFlag(${i})">Mark checked</button></section>`).join('')}`:
  '<div class="card">No questions saved. After you answer, tap “Check this answer” to save one here.</div>'}
  <button onclick="settings()">Back to Settings</button>`)
@@ -66,7 +70,7 @@ function resolveFlag(i){
 }
 async function sendFlags(one,copy=false){
  const reports=one?save.flags.filter(r=>r.key===q.key):save.flags
- const text='Movie quiz questions to check\n\n'+reports.map(reportText).join('\n\n')
+ const text='Movie quiz questions to check\n\n'+reports.map(r=>reportText(r)).join('\n\n')
  const status=$('shareStatus')
  if(!copy&&navigator.share){
   try{await navigator.share({title:'Movie quiz questions',text});return}
