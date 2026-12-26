@@ -21,7 +21,8 @@ const families=[...wishlist,
  ['Paddington',/^Paddington/],['Dumbo',/^Dumbo/],['Alvin and the Chipmunks',/^Alvin and the Chipmunks/],
  ['Cloudy with a Chance of Meatballs',/^Cloudy with a Chance of Meatballs/],
  ['A Goofy Movie',/Goofy Movie/],['The Smurfs',/^The Smurfs/],
- ['An American Tail',/^An American Tail/],['The Reef',/^The Reef/]
+ ['An American Tail',/^An American Tail/],['The Reef',/^The Reef/],
+ ['All Dogs Go to Heaven',/^All Dogs Go to Heaven/]
 ].map(([name,re],id)=>({name,id,entries:library.filter(m=>re.test(m.name))}))
 const familyOf=new Map()
 for(const g of families)for(const m of g.entries)familyOf.set(m,g)
