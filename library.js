@@ -3,12 +3,12 @@ const favorites=[
  ['Toy Story',/^Toy Story/],['Shrek',/^Shrek/],['Ice Age',/^Ice Age/],['Finding Nemo',/^Finding Nemo/],
  ['Finding Dory',/^Finding Dory/],['The Incredibles',/^(The Incredibles|Incredibles 2)/],
  ['Madagascar',/Madagascar/],['Cars',/^Cars/],['Kung Fu Panda',/^Kung Fu Panda/],
- ['How to Train Your Dragon',/^How to Train Your Dragon/],['Despicable Me',/^Despicable Me/],
+ ['How to Train Your Dragon',/^(How to Train Your Dragon|Dragons:)/],['Despicable Me',/^Despicable Me/],
  ['The Croods',/^The Croods/],['The Secret Life of Pets',/^The Secret Life of Pets/],
- ['Sing',/^Sing/],['The SpongeBob SquarePants Movie',/SpongeBob/],['My Little Pony: The Movie',/Pony/],
+ ['Sing',/^Sing/],['SpongeBob SquarePants',/SpongeBob/],['My Little Pony: The Movie',/Pony/],
  ['Frozen',/^Frozen/],['Spider-Verse',/^Spider-Man/],['The Shaggy Dog',/^The Shaggy Dog/],
  ['DreamWorks Holiday Collection',/Shrek the Halls|Merry Madagascar/],
- ['Pixar shorts',/^(Luxo Jr|Geri’s Game|For the Birds|Piper|Bao)/]
+ ['Pixar shorts',/^(Luxo Jr|Geri’s Game|For the Birds|Piper|Bao|Pixar Short Films Collection)/]
 ].map(([name,re])=>({name,entries:library.filter(m=>re.test(m.name))}))
 const photosByMovie=[
  [/^Toy Story/,0],[/^Shrek/,4],[/^Ice Age/,9],[/^Finding Dory/,12],[/^Finding Nemo/,3,'animals'],
@@ -44,9 +44,9 @@ function pick(back=false){
 function showMovies(){
  query=$('search').value
  const term=norm(query)
- $('filters').innerHTML=['Favorites','All','Pixar','Disney','DreamWorks','Illumination','Pixar shorts','More movies'].map(x=>`<button class="small ${!term&&filter==x?'active':''}" onclick="filter=this.textContent;$('search').value='';showMovies()">${x}</button>`).join('')
+ $('filters').innerHTML=['Favorites','All','New','TV shows','Pixar','Disney','DreamWorks','Illumination','Pixar shorts','More movies'].map(x=>`<button class="small ${!term&&filter==x?'active':''}" onclick="filter=this.textContent;$('search').value='';showMovies()">${x}</button>`).join('')
  const matches=new Set(term?bank.filter(q=>q.type==='Characters'&&norm(q.choices[0]).includes(term)).map(q=>q.m):[])
- const films=library.filter(m=>term?norm(m.name).includes(term)||matches.has(m):filter==='All'||studio(m)===filter).sort((a,b)=>a.name.localeCompare(b.name))
+ const films=library.filter(m=>term?norm(m.name).includes(term)||matches.has(m):filter==='All'||(filter==='New'&&m.extra)||studio(m)===filter).sort((a,b)=>a.name.localeCompare(b.name))
  const fav=!term&&filter==='Favorites'
  const more=library.filter(m=>m.fav&&!favorites.some(g=>g.entries.includes(m))).sort((a,b)=>a.name.localeCompare(b.name))
  $('movies').innerHTML=(fav?favorites.map((g,i)=>tileFor(g.entries[0],i)).join('')+more.map(m=>tileFor(m)).join(''):films.map(m=>tileFor(m)).join(''))||'<p>Try another title.</p>'
