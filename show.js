@@ -88,7 +88,7 @@ function home(){
  page(`<header><div class="logo">
  <div class="bulbs">${bulbs}</div>
  <h1><small>WILLIAM,</small><strong>DO YOU KNOW?!</strong></h1>
- <div class="bulbs">${bulbs}</div></div></header>
+ <div class="bulbs">${bulbs}</div></div>${premiereTicket()}</header>
  <section class="modes">${order.map(i=>`<button class="tile t${i}" onclick="${modes[i][1]}">${piece(i===6?8:i)}<span>${modes[i][0]}</span><b aria-hidden="true">›</b></button>`).join('')}</section>
  ${themePicker()}`,'home')
 }

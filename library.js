@@ -1,4 +1,26 @@
-// A filter finds families. Opening one always offers the entire family.
+// When appending a batch to collection.js, move this marker to its first title.
+const firstAddition='Grown Ups'
+const firstIndex=library.findIndex(m=>m.name===firstAddition)
+const latest=new Set(firstIndex<0?[]:library.slice(firstIndex).map(m=>m.name))
+const launchKey='quiz-premiere:'+firstAddition
+let premiere=Date.now()
+try{
+ const saved=Number(localStorage.getItem(launchKey))
+ if(saved>0&&saved<=premiere)premiere=saved
+ else localStorage.setItem(launchKey,String(premiere))
+}catch{}
+const announcing=()=>latest.size>0&&Date.now()-premiere<7*86400000
+const isLatest=m=>latest.has(m.name)
+const badge='<b class="newTag"><em aria-hidden="true">★</em> NEW</b>'
+function premiereTicket(){
+ return announcing()?`<button class="premiere" onclick="pick(false,'New')"><em aria-hidden="true">★</em> ${latest.size} new movies &amp; shows <b aria-hidden="true">›</b></button>`:''
+}
+function mixLatest(){
+ selected=-1
+ pool=bank.filter(q=>isLatest(q.m)&&!q.guess)
+ beginRound()
+}
+// A filter finds families. The latest shelf only includes the new members.
 const wishlist=[
  ['Toy Story',/^Toy Story/],['Shrek',/^(Shrek|Puss in Boots)/],['Ice Age',/^Ice Age/],
  ['Finding Nemo & Dory',/^Finding (Nemo|Dory)/],['The Incredibles',/^(The Incredibles|Incredibles 2)/],
@@ -45,16 +67,22 @@ function studio(m){
  if(/^(Sing|The Secret Life of Pets|Despicable Me)/.test(m.name))return 'Illumination'
  return m.studio
 }
+function members(i){
+ const entries=families[i].entries
+ return filter==='New'&&!query?entries.filter(isLatest):entries
+}
 function tileFor(m,group){
- const bundle=group!=null&&families[group].entries.length>1
+ const entries=group==null?[m]:members(group)
+ const bundle=entries.length>1
+ if(!bundle||!entries.includes(m))m=entries[0]
  return `<button class="movie ${bundle?'bundle':''}" onclick="${bundle?'franchise('+group+')':'movie('+m.id+')'}">
- <i style="${cover(m)}"></i>${bundle?'<small>'+families[group].entries.length+' titles</small>':''}
+ <i style="${cover(m)}">${announcing()&&entries.some(isLatest)?badge:''}</i>${bundle?'<small>'+entries.length+' titles</small>':''}
  <span>${bundle?families[group].name:m.name}</span></button>`
 }
 let filter='Favorites',query='',previous=0
-function pick(back=false){
- if(!back){query='';previous=0}
- page(`<h1>Pick a Movie</h1><input id="search" placeholder="Movie or character" aria-label="Movie or character" oninput="showMovies()"><div class="row" id="filters"></div><div class="list" id="movies"></div>`)
+function pick(back=false,shelf=filter==='New'?'Favorites':filter){
+ if(!back){query='';previous=0;filter=shelf}
+ page(`<h1>Pick a Movie</h1><input id="search" placeholder="Movie or character" aria-label="Movie or character" oninput="showMovies()"><div class="row" id="filters"></div><div id="latestMix"></div><div class="list" id="movies"></div>`)
  $('search').value=query
  showMovies()
  window.scrollTo(0,previous)
@@ -62,7 +90,8 @@ function pick(back=false){
 function showMovies(){
  query=$('search').value
  const term=norm(query)
- $('filters').innerHTML=['Favorites','All','New','TV shows','Pixar','Disney','DreamWorks','Illumination','Pixar shorts','More movies'].map(x=>`<button class="small ${!term&&filter==x?'active':''}" onclick="filter=this.textContent;$('search').value='';showMovies()">${x}</button>`).join('')
+ $('filters').innerHTML=['Favorites','All','New','TV shows','Pixar','Disney','DreamWorks','Illumination','Pixar shorts','More movies'].map(x=>`<button class="small ${!term&&filter==x?'active':''}" onclick="filter='${x}';$('search').value='';showMovies()">${x==='New'&&!announcing()?'Latest':x}</button>`).join('')
+ $('latestMix').innerHTML=!term&&filter==='New'?`<button class="prime" onclick="mixLatest()">Mix all ${latest.size} ${announcing()?'new':'latest'} titles</button>`:''
  const matches=new Set(term?bank.filter(q=>q.type==='Characters'&&norm(q.choices[0]).includes(term)).map(q=>q.m):[])
  const fav=!term&&filter==='Favorites'
  const tiles=new Set()
@@ -70,7 +99,7 @@ function showMovies(){
   const g=familyOf.get(m)
   if(term){
    if(norm(m.name).includes(term)||matches.has(m)||g&&norm(g.name).includes(term))tiles.add(m)
-  }else if(fav?m.fav||g?.id<wishlist.length:filter==='All'||(filter==='New'&&m.extra)||studio(m)===filter){
+  }else if(fav?m.fav||g?.id<wishlist.length:filter==='All'||(filter==='New'&&isLatest(m))||studio(m)===filter){
    tiles.add(g||m)
   }
  }
@@ -85,15 +114,15 @@ document.addEventListener('click',e=>{
 },true)
 function franchise(i){
  const g=families[i]
- const ids=new Set(g.entries.map(m=>m.id))
- const movies=g.entries.slice().sort((a,b)=>a.name===g.name?-1:b.name===g.name?1:a.name.localeCompare(b.name))
+ const movies=members(i).slice().sort((a,b)=>a.name===g.name?-1:b.name===g.name?1:a.name.localeCompare(b.name))
  page(`<section class="card"><h1>${g.name}</h1>
- <button class="prime" onclick="playGroup(${i})">Mix all ${ids.size} titles</button>
- <div class="list">${movies.map(m=>`<button onclick="movie(${m.id})">${m.name}</button>`).join('')}</div></section>
+ <button class="prime" onclick="playGroup(${i})">Mix all ${movies.length} titles</button>
+ <div class="list">${movies.map(m=>`<button onclick="movie(${m.id})">${announcing()&&isLatest(m)?badge:''}${m.name}</button>`).join('')}</div></section>
  <button onclick="pick(true)">Change movie</button>`,'movie',movies[0])
 }
 function playGroup(i){
  selected=-1
- pool=bank.filter(q=>families[i].entries.includes(q.m)&&!q.guess)
+ const entries=members(i)
+ pool=bank.filter(q=>entries.includes(q.m)&&!q.guess)
  beginRound()
 }
