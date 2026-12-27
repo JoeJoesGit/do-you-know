@@ -5,7 +5,15 @@ try{
  const data=JSON.parse(own||localStorage.getItem(original))
  if(data)Object.assign(save,data)
  if(!own)save.sound=true
-}catch{}
+}catch{
+ // Set an unreadable save aside, so the next star doesn't overwrite it.
+ try{
+  const unreadable=localStorage.getItem(key)
+  if(unreadable)localStorage.setItem(key+'-unreadable',unreadable)
+ }catch{}
+}
+// Ask the browser not to clear this site when the device runs low on space.
+navigator.storage?.persist?.().catch(()=>{})
 save.likes??=[]
 delete save.count
 let storageOK=true,delay
