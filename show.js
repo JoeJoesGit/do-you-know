@@ -1,11 +1,13 @@
 const key='movie-show-preview-2',original='movie-show-v1'
-let save={wins:0,movies:{},types:{},recent:[],history:[],flags:[],motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,count:4,sound:true}
+let save={wins:0,movies:{},types:{},recent:[],history:[],flags:[],motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,autoTheme:true,sound:true}
 try{
  const own=localStorage.getItem(key)
  const data=JSON.parse(own||localStorage.getItem(original))
  if(data)Object.assign(save,data)
  if(!own)save.sound=true
 }catch{}
+save.likes??=[]
+delete save.count
 let storageOK=true,delay
 window.addEventListener('storage',e=>{
  if(e.key===key&&e.newValue){
@@ -68,11 +70,14 @@ function toggleSound(){
  sfx('correct')
 }
 function page(content,view='menu',m=null){
+ if(typeof leaveStudio==='function')leaveStudio()
  clearTimeout(delay)
  if($('award').open)$('award').close()
  document.body.classList.toggle('off',!save.motion)
  document.body.dataset.view=view
+ if(view!=='home'&&view!=='movie'&&!(movieRound&&['play','complete'].includes(view)))rotateIfDue()
  stage(m)
+ if(typeof movieBackdrop==='function')movieBackdrop(view,m)
  app.innerHTML=`<nav>${view==='home'?'<button onclick="trophies()">'+piece(6)+' Trophies</button>':'<button onclick="home()">'+glyph('back')+' Home</button>'}
  <span class="score">${piece(7)}<span id="stars">${save.wins}</span></span>${soundButton()}<button aria-label="Settings" onclick="settings()">${glyph('gear')}</button></nav>
  <div id="notice">${storageOK?'':'Storage unavailable. Save a copy in Settings.'}</div>${content}`
@@ -82,14 +87,21 @@ const modes=[
  ['Pick a Movie','pick()'],['Voice Actors',"play('Voices')"],['Picture Quiz',"pictureMenu()"],
  ['Who Said It?',"play('Quotes')"],['Characters',"play('Characters')"],['Surprise Me!','play()'],['Movie Scenes',"play('Scenes')"]
 ]
+function modeTiles(items,extra=''){
+ return `<section class="modes ${extra}">${items.map(([name,action,color,icon])=>`<button class="tile t${color}" onclick="${action}">${piece(icon)}<span>${name}</span><b aria-hidden="true">›</b></button>`).join('')}</section>`
+}
+function quizTiles(order){
+ return modeTiles(order.map(i=>[...modes[i],i,i===6?8:i]))
+}
 function home(){
+ rotateIfDue()
  const bulbs=Array.from({length:19},(_,i)=>'<i style="--i:'+i+'"></i>').join('')
  const order=orbit?[0,2,1,4,3,6,5]:[0,1,2,3,4,6,5]
  page(`<header><div class="logo">
  <div class="bulbs">${bulbs}</div>
  <h1><small>WILLIAM,</small><strong>DO YOU KNOW?!</strong></h1>
  <div class="bulbs">${bulbs}</div></div>${premiereTicket()}</header>
- <section class="modes">${order.map(i=>`<button class="tile t${i}" onclick="${modes[i][1]}">${piece(i===6?8:i)}<span>${modes[i][0]}</span><b aria-hidden="true">›</b></button>`).join('')}</section>
+ ${typeof studioLinks==='function'?studioLinks():quizTiles(order)}
  ${themePicker()}`,'home')
 }
 function movieQuestions(id){
@@ -102,7 +114,7 @@ function playable(items){
 }
 function movie(id){
  const m=library[id],items=movieQuestions(id),types=[...new Set(items.map(q=>q.type))]
- page(`<section class="card"><h1>${m.name}</h1><button class="prime" onclick="play('',${id})">Play all questions (${playable(items).length})</button><div class="list">${types.map(t=>`<button onclick="play('${t}',${id})">${t} (${playable(items.filter(x=>x.type===t)).length})</button>`).join('')}</div></section><button onclick="pick(true)">Change movie</button>`,'movie',m)
+ page(`<section class="card"><h1>${m.name}</h1><button class="prime" onclick="play('',${id})">Play all questions (${playable(items).length})</button><div class="list">${types.map(t=>`<button onclick="play('${t}',${id})">${t} (${playable(items.filter(x=>x.type===t)).length})</button>`).join('')}</div>${favoriteButton(m)}</section><button onclick="pick(true)">Change movie</button>`,'movie',m)
 }
 let pool,q,options,done,selected,trail=[],position=-1
 function play(type,id){
@@ -112,7 +124,9 @@ function play(type,id){
 }
 // Each dealt question owns its credit flag, even when retried via Previous.
 // Only starting a new round resets the set of dealt questions.
-function beginRound(){
+let movieRound=false
+function beginRound(fromMovie=selected!=null&&selected>=0){
+ movieRound=fromMovie
  trail=[]
  position=-1
  next()
@@ -140,7 +154,7 @@ function roundComplete(){
  <p>${count} ${count===1?'question':'questions'} · ${trail.filter(turn=>turn.credited).length} correct</p>
  ${more?`<div class="row"><button class="prime" onclick="pool=movieQuestions(selected);next()">More from ${library[selected].name} (${more})</button></div>`:''}
  <div class="row"><button class="${more?'':'prime'}" onclick="pick()">Pick a Movie</button><button onclick="play()">Surprise Me!</button></div>
- <div class="row"><button class="small" onclick="revisit(position)">‹ Previous</button><button class="small" onclick="beginRound()">Play again</button></div>
+ <div class="row"><button class="small" onclick="revisit(position)">‹ Previous</button><button class="small" onclick="beginRound(movieRound)">Play again</button></div>
  </section>`,'complete',q?.m)
 }
 function next(){
@@ -155,7 +169,7 @@ function next(){
  }
  save.recent=[...save.recent.filter(x=>x!=q.key),q.key].slice(-bank.length)
  persist()
- options=mix([q.choices[0],...mix(q.choices.slice(1)).slice(0,save.count-1)])
+ options=mix([q.choices[0],...mix(q.choices.slice(1)).slice(0,3)])
  trail.push({q,options,credited:false})
  revisit(trail.length-1)
 }
@@ -163,7 +177,8 @@ function draw(){
  let picture=''
  if(q.photo)picture='<img class="clue" alt="Mystery character" src="'+q.photo+'">'
  if(q.clue!=null)picture=`<button class="clue" aria-label="Enlarge picture. ${q.alt}" onclick="enlarge()" style="${clueStyle(q.clue,q.atlas)}"></button>`
- page(`<article class="board ${picture?'visual':''}">${picture}<div><h2>${q.guess?'Name the Movie':q.m.name}</h2><div class="question">${q.text}</div></div></article>
+ const poster=!q.guess&&!q.photo&&typeof miniPoster==='function'?miniPoster(q.m):''
+ page(`<article class="board ${picture?'visual':''}">${picture}<div><h2>${poster}${q.guess?'Name the Movie':q.m.name}</h2><div class="question">${q.text}</div></div></article>
  <div class="result"><div id="feedback" role="status"></div></div>
  <div class="answers">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCD'[i]}</b><span>${a}</span></button>`).join('')}</div>
  <footer id="actions">${previousButton()}
@@ -222,9 +237,21 @@ function finish(win,btn){
   else $('next').scrollIntoView({block:'nearest',behavior:save.motion?'smooth':'instant'})
  },win?1050:180)
 }
+function settingSwitch(name,label){
+ return `<button class="settingSwitch" role="switch" aria-checked="${save[name]}" onclick="toggleSetting('${name}',this)">${label}<span aria-hidden="true"></span></button>`
+}
+function toggleSetting(name,button){
+ save[name]=!save[name]
+ button.setAttribute('aria-checked',String(save[name]))
+ if(name==='autoTheme')themeDue=Date.now()+themeInterval
+ document.body.classList.toggle('off',!save.motion)
+ persist()
+}
 function settings(){
- page(`<h1>Settings</h1>${themePicker()}<section class="card">Answer choices<div class="row">${[2,3,4].map(n=>`<button class="${n==save.count?'active':''}" onclick="save.count=${n};persist();settings()">${n}</button>`).join('')}</div>
- <label><input type="checkbox" ${save.motion?'checked':''} onchange="save.motion=this.checked;persist();settings()"> Motion and confetti</label>
+ rotateIfDue()
+ page(`<h1>Settings</h1>${themePicker()}<section class="card">
+ ${settingSwitch('autoTheme','Auto-change theme')}
+ ${settingSwitch('motion','Motion and confetti')}
  <button onclick="flagList()">Questions to check (${save.flags.length})</button>
  <h2>Keep your trophies</h2><p>Progress is saved in this browser. Save a copy to bring your trophies to another device.</p>
  <div class="row"><button onclick="backup()">Save a copy</button><button onclick="$('file').click()">Load a copy</button></div><input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])">
@@ -242,6 +269,12 @@ async function restore(file){
  for(const k of ['movies','types'])for(const [name,n] of Object.entries(data[k])){
  if(!Number.isSafeInteger(n)||n<0||n>data.wins||name in Object.prototype)throw Error()
  merged[k][name]=Math.max(merged[k][name]||0,n)
+ }
+ merged.likes=[...new Set([...save.likes,...(data.likes||[]).filter(k=>library.some(m=>'film:'+m.name===k)||families.some(g=>'series:'+g.name===k))])]
+ for(const [id,points] of Object.entries(data.dashBest||{})){
+  if(!/^[01]-[0-3]$/.test(id)||!Number.isInteger(points)||points<0||points>1000)continue
+  merged.dashBest??={}
+  merged.dashBest[id]=Math.max(merged.dashBest[id]||0,points)
  }
  merged.wins=Math.max(save.wins,data.wins)
  for(const r of data.flags||[]){

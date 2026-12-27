@@ -7,7 +7,7 @@ function mix(items){
 const library=[],bank=[]
 for(const [studio,rows] of Object.entries(films))for(const line of rows.trim().split('\n')){
  const [name,emoji,roles,...facts]=line.trim().split('|')
- const m={name,emoji,studio,id:library.length,fav:/Toy Story|Shrek|Ice Age|Finding|Incredibles|Madagascar|Cars|Kung Fu|Dragon|Despicable|Croods|Pets|Sing|SpongeBob|Pony|Encanto|Frozen|Gnomeo|Hoodwinked|Kiki|Luca|Moana|Monsters|Totoro|Open Season|Piece by Piece|Pok.mon|Space Jam|Spider-Man|Spirited Away|Shaggy Dog|Zootopia/.test(name)||studio=='Pixar shorts'}
+ const m={name,emoji,studio,id:library.length}
  library.push(m)
  const cast=roles?roles.split('/').map(pair=>pair.split(':')):[]
  function add(type,text,choices){
