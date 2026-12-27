@@ -160,12 +160,13 @@ function next(){
  revisit(trail.length-1)
 }
 function draw(){
- let picture=''
+ let picture=realPicture(q)
+ const faces=answerFaces(q,options)
  if(q.photo)picture='<img class="clue" alt="Mystery character" src="'+q.photo+'">'
  if(q.clue!=null)picture=`<button class="clue" aria-label="Enlarge picture. ${q.alt}" onclick="enlarge()" style="${clueStyle(q.clue,q.atlas)}"></button>`
  page(`<article class="board ${picture?'visual':''}">${picture}<div><h2>${q.guess?'Name the Movie':q.m.name}</h2><div class="question">${q.text}</div></div></article>
  <div class="result"><div id="feedback" role="status"></div></div>
- <div class="answers">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCD'[i]}</b><span>${a}</span></button>`).join('')}</div>
+ <div class="answers">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCD'[i]}</b>${faces[i]?'<img class="face" alt="" '+realImage(faces[i])+'>':''}<span>${a}</span></button>`).join('')}</div>
  <footer id="actions">${previousButton()}
  <button onclick="finish(false)">Show answer</button><button onclick="next()">Skip ›</button></footer>
  <div id="reviewLink"></div>

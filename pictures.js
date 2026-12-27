@@ -52,19 +52,23 @@ function addPictures(){
 function pictureMenu(){
  page(`<h1>Picture Quiz</h1>
  <section class="pack">
- ${[['Movie Animals','animals',6],['Props & Places','clues',5],['Name the Movie','clues',10]].map(([name,atlas,i],j)=>
- `<button onclick="picturePlay(${j})"><div class="clue" style="${clueStyle(i,atlas)}"></div><span>${name}</span><b>›</b></button>`).join('')}
+ ${realMenu()}
+ ${[['Movie Animals','animals',6],['Props & Places','clues',5],['Name the Movie','clues',10]].map(([name,atlas,i],j)=>bank.some(q=>q.type==='Pictures'&&[q.atlas==='animals',q.clue!=null&&!q.atlas,q.clue!=null&&q.guess][j])?
+ `<button onclick="picturePlay(${j})"><div class="clue" style="${clueStyle(i,atlas)}"></div><span>${name}</span><b>›</b></button>`:'').join('')}
  </section><button class="prime" onclick="play('Pictures')">Mix them all</button>`)
 }
 function picturePlay(set){
  selected=null
- pool=bank.filter(q=>q.type==='Pictures'&&[q.atlas==='animals',!q.atlas,q.guess][set])
+ pool=bank.filter(q=>q.type==='Pictures'&&[q.atlas==='animals',q.clue!=null&&!q.atlas,q.clue!=null&&q.guess][set])
  beginRound()
 }
 function clueStyle(i,atlas='clues'){
  return 'background-image:url('+atlas+'.webp);background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%'
 }
 function enlarge(){
+ const p=questionPicture(q)
+ if(p)present(`<img class="full" alt="${escapeHTML(p.alt)}" ${realImage(p.file)}>
+ <button onclick="$('award').close()">Back to question</button>`)
  if(q.clue==null)return
  present(`<div class="clue large" role="img" aria-label="${q.alt}" style="${clueStyle(q.clue,q.atlas)}"></div>
  <button onclick="$('award').close()">Back to question</button>`)

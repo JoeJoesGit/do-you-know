@@ -26,6 +26,19 @@ Film title|🎬|Role:Actor/Role 2:Actor 2/Role 3:Actor 3/Role 4:Actor 4|Where is
 - bank.js generates questions, show.js handles play and saves, and case.js defines the award goals.
 - themes.js lists the theme backgrounds. fx.js maps movies to scenery. library.js groups franchises and pictures.js adds the animal and movie identification rounds.
 
+## Real pictures
+
+This repository and its website are public, so posters, characters and film stills never go into it. The readable ones stay in the git-ignored pictures/ folder on the family computer. The website gets encrypted copies in locked/.
+
+- Run `python tools/get_pictures.py` to look up and download everything the quiz needs into pictures/. Posters come from Wikipedia. Characters and stills come from the fan wikis. Run it again after adding movies; it skips what it already has.
+- Open index.html from the folder and the game uses the pictures folder directly.
+- Run `python tools/lock_pictures.py` (needs `pip install cryptography`) to encrypt them into locked/, then commit locked/. It also writes pictures/private-link.txt. Open that link once on William's device and the pictures load from the website from then on. Keep the link out of the repository, issues and public messages, since it holds the key.
+- pictures/report.txt lists what was not found and which matches to double check.
+- To correct a picture, save one as `pictures/mine/Movie - Character.jpg`, or `pictures/mine/Movie.jpg` for a poster, and run the script again. Leave out characters that Windows does not allow, such as colons.
+- tools/picture-sources.json holds the lookups. Under characters, map a title and character to `wiki:Page name` or an image address, to `=Other movie|Character` to share a picture, or to `-` for none. Under posters, map a title to `wiki:Page name`. skipStills lists fingerprints of stills that were wrong.
+
+real.js uses the pictures and adds the Who Is This and Name That Scene rounds. Without pictures the game looks as it did before.
+
 ## Keeping progress
 
 Stars and medals live in the current browser on this site. Private browsing, clearing data or changing browsers can lose progress. Use My trophies → Save a copy and keep the JSON file somewhere safe. On another device use Settings → Load a copy. This keeps the higher value of each counter to avoid double counting. It does not synchronize devices. Do not commit save files.
