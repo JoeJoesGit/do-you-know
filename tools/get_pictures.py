@@ -137,8 +137,16 @@ def usable(page):
 def find_posters(games):
     wanted = {t: CONFIG['wikipedia'].get(t, t.replace('’', "'")) for t in games}
     found = pages('wikipedia', wanted.values(), content=False)
-    return {t: {'url': found[w]['original']['source'], 'page': 'wikipedia:' + found[w]['title']}
-            for t, w in wanted.items() if w in found and usable(found[w])}
+    posters = {t: {'url': found[w]['original']['source'], 'page': 'wikipedia:' + found[w]['title']}
+               for t, w in wanted.items() if w in found and usable(found[w])}
+    for t in games:
+        for w in wikis_for(t, games[t]['studio']) if t not in posters else []:
+            name = CONFIG['posters'].get(t, bare(t))
+            for page in pages(w, [name, name + ' (film)'], content=False).values():
+                image = page.get('original', {})
+                if usable(page) and image['height'] > image['width'] * 1.2:
+                    posters.setdefault(t, {'url': image['source'], 'page': w + ':' + page['title']})
+    return posters
 
 
 def names_for(character):
@@ -148,6 +156,15 @@ def names_for(character):
 
 
 def find_characters(games, known):
+    # A match whose page never mentions the movie is usually somebody else.
+    for key in [k for k, hit in known.items() if not hit.get('sure')]:
+        del known[key]
+    search_characters(games, known, wikis_for)
+    search_characters(games, known, lambda title, studio: ['hero', 'villains'])
+    return known
+
+
+def search_characters(games, known, wikis_of):
     todo = {}
     for title, g in games.items():
         for c in g['characters']:
@@ -161,7 +178,7 @@ def find_characters(games, known):
         if pick and pick.startswith('http'):
             known[title + '|' + c] = {'url': pick, 'page': pick, 'sure': True}
             continue
-        for w in [pick.split(':', 1)[0]] if pick else wikis_for(title, games[title]['studio']):
+        for w in [pick.split(':', 1)[0]] if pick else wikis_of(title, games[title]['studio']):
             by_wiki.setdefault(w, []).append((title, c, pick))
     best = {}
     for w, wants in by_wiki.items():
@@ -185,17 +202,21 @@ def find_characters(games, known):
                 sure = bool(pick) or mentions(p, title)
                 score = 100 * sure + 30 * bool(re.search(r'\{\{[^}]*(voice|actor|species|gender|portray)', body, re.I | re.S)) - rank
                 old = best.get((title, c))
-                order = wikis_for(title, games[title]['studio'])
+                order = wikis_of(title, games[title]['studio'])
                 score -= 8 * (order.index(w) if w in order else 0)
                 if not old or score > old[0]:
                     best[title, c] = score, {'url': p['original']['source'], 'page': w + ':' + p['title'], 'sure': sure}
     for (title, c), (_, hit) in best.items():
-        known[title + '|' + c] = hit
-    return known
+        if hit['sure']:
+            known[title + '|' + c] = hit
 
 
 def mentions(page, title):
-    return norm(bare(title)) in norm(text_of(page))
+    name, body = bare(title), text_of(page).replace('’', "'")
+    if len(norm(name)) < 9:
+        # Up, Home and Bolt are everyday words, so look for the title as a link or in italics.
+        return bool(re.search(r"(\[\[|\||'')" + re.escape(name) + r"\b", body))
+    return norm(name) in norm(body)
 
 
 SKIP = re.compile(r'poster|logo|title|cover|concept|dvd|blu.?ray|vhs|wallpaper|promo|banner|render|toy|plush|game|book|lego\d|park|ride|cast|premiere|credit|sketch|art|storyboard|behind|disneyland|merch|icon|trailer|card|menu|spot|icon|animatic|deleted', re.I)
@@ -204,7 +225,7 @@ FRAME = re.compile(r'screencaps|screenshot|screen.?cap|movie-\d|\d{3,5}\.(jpe?g|
 
 def find_stills(games, known):
     for title, g in games.items():
-        if title in known or title in CONFIG['skipStills']:
+        if known.get(title) or title in CONFIG['skipStills']:
             continue
         t = CONFIG['wikipedia'].get(title, title).replace('’', "'")
         names = list(dict.fromkeys([bare(title), t]))
@@ -212,7 +233,9 @@ def find_stills(games, known):
         for w in wikis_for(title, g['studio']):
             if w in dead or shots:
                 continue
-            for name in [x + s for x in names for s in ('/Gallery', ' (film)/Gallery', '/Screenshots', ' (Gallery)', '')]:
+            hits = api(w, list='search', srsearch=bare(title) + ' gallery', srlimit=20).get('search', [])
+            extra = [h['title'] for h in hits if re.search('gallery|screenshot|images', h['title'], re.I) and norm(bare(title)) in norm(h['title'])]
+            for name in [x + s for x in names for s in ('/Gallery', ' (film)/Gallery', '/Screenshots', ' (Gallery)', '')] + extra:
                 q = api(w, titles=name, redirects=1, generator='images', gimlimit=500, prop='imageinfo', iiprop='url|size|mime')
                 for f in q.get('pages', []):
                     info = (f.get('imageinfo') or [{}])[0]
@@ -281,8 +304,9 @@ def main():
         found.update(posters={}, characters={}, stills={})
     keep = lambda: memo.write_text(json.dumps(found, indent=1, ensure_ascii=False), 'utf-8')
     games = read_game()
-    if any(t not in found['posters'] for t in games):
-        found['posters'].update(find_posters(games))
+    new = {t: g for t, g in games.items() if t not in found['posters']}
+    if new:
+        found['posters'].update(find_posters(new))
         keep()
     find_characters(games, found['characters'])
     keep()
@@ -290,12 +314,11 @@ def main():
     keep()
     everyone = [(t, c) for t, g in games.items() for c in g['characters']]
     missing = [f'{t} | {c}' for t, c in everyone if f'{t}|{c}' not in found['characters']]
-    unsure = [f'{t} | {c} -> ' + found['characters'][f'{t}|{c}']['page'] for t, c in everyone
-              if not found['characters'].get(f'{t}|{c}', {'sure': 1})['sure']]
     report = [f'{len(games)} titles, {len(found["posters"])} posters, {sum(bool(found["stills"].get(t)) for t in games)} with stills',
-              f'{len(everyone)} characters, {len(missing)} missing, {len(unsure)} to double check', '',
+              f'{len(everyone)} characters, {len(missing)} missing', '',
               'NO POSTER', *[t for t in games if t not in found['posters']], '', 'NO STILLS',
-              *[t for t in games if not found['stills'].get(t)], '', 'MISSING CHARACTERS', *missing, '', 'DOUBLE CHECK', *unsure]
+              *[t for t in games if not found['stills'].get(t)], '', 'MISSING CHARACTERS', *missing, '', 'MATCHES',
+              *[f'{t} | {c} | ' + found['characters'][f'{t}|{c}']['page'] for t, c in everyone if f'{t}|{c}' in found['characters']]]
     (OUT / 'report.txt').write_text('\n'.join(report), 'utf-8')
     print('\n'.join(report[:2]))
     if '--find' in sys.argv:

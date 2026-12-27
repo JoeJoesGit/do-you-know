@@ -1,14 +1,16 @@
 """Encrypt pictures/ into locked/ so the public site can carry them privately.
 
 Needs:  pip install cryptography
+Give a folder to write somewhere other than locked/.
 The key is made once and kept in pictures/private-link.txt, never in git.
 """
-import base64, hashlib, hmac, json, os, re
+import base64, hashlib, hmac, json, os, re, sys
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ROOT = Path(__file__).resolve().parent.parent
-PLAIN, LOCKED = ROOT / 'pictures', ROOT / 'locked'
+PLAIN = ROOT / 'pictures'
+LOCKED = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'locked'
 LINK = PLAIN / 'private-link.txt'
 SITE = 'https://joejoesgit.github.io/do-you-know/#pictures='
 
