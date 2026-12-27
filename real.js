@@ -47,6 +47,7 @@ function realPlay(i){
  pool=bank.filter(realRounds[i][1])
  beginRound()
 }
+const sameName=(a,b)=>[[a,b],[b,a]].some(([x,y])=>` ${y.toLowerCase()} `.includes(` ${x.toLowerCase()} `))
 function useRealPictures(){
  if(!hasReal())return
  document.body.classList.add('real')
@@ -58,7 +59,8 @@ function useRealPictures(){
  for(const m of library){
   const cast=Object.entries(real.characters[m.name]||{})
   for(const [name,file] of cast){
-   const others=cast.filter(([n,f])=>n!==name&&f!==file).map(([n])=>n)
+   // Simba is no wrong answer for young Simba.
+   const others=cast.filter(([n,f])=>f!==file&&!sameName(n,name)).map(([n])=>n)
    if(others.length>2)bank.push({m,type:'Pictures',text:'Who is this?',choices:[name,...others],key:m.name+'|face|'+name,
     real:{file,alt:'Mystery character',shape:'face',round:'who'}})
   }
