@@ -34,7 +34,7 @@ function advanceTheme(dir){
  applyTheme(t)
  themeDue=Date.now()+themeInterval
  try{localStorage.setItem(themeKey,t.id)}catch{}
- try{history.replaceState(null,'','?'+t.id)}catch{}
+ try{history.replaceState(null,'','?'+t.id+location.hash)}catch{}
 }
 // Wait for a screen change during play. Never swap art beneath a question.
 function rotateIfDue(){
@@ -43,7 +43,7 @@ function rotateIfDue(){
  const label=document.querySelector('.themePicker span')
  if(label)label.textContent=activeTheme.name
  const scene=document.querySelector('.homeScene img')
- if(scene)scene.src=activeTheme.tall
+ if(scene&&activeTheme.file){scene.dataset.real=activeTheme.file;fill(scene)}
 }
 function rotateOnHome(){
  if(document.body.dataset.view==='home'&&!document.querySelector('dialog[open]'))rotateIfDue()

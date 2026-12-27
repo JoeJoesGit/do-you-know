@@ -58,6 +58,7 @@ const photosByMovie=[
  [/^The Princess and the Frog/,14],[/^Tangled/,15],[/^Geri/,10]
 ]
 function cover(m){
+ if(posterOf(m))return unlock?'background-image:none':`background-image:url('${localPath(posterOf(m))}')`
  const entry=photosByMovie.find(([test])=>test.test(m.name))
  return entry?clueStyle(entry[1],entry[2])+';background-size:400% 400%':landscape(world(m))
 }
@@ -86,9 +87,9 @@ function tileFor(m,group){
  const entries=group==null?[m]:members(group)
  const bundle=entries.length>1
  if(!bundle||!entries.includes(m))m=entries[0]
- if(bundle&&typeof posterImage==='function'&&!posterImage(m))m=entries.find(x=>posterImage(x))||m
- return `<button class="movie ${bundle?'bundle':''}" data-film="${m.id}" onclick="${bundle?'franchise('+group+')':'movie('+m.id+')'}">
- <i style="${cover(m)}">${typeof posterImage==="function"?posterImage(m):""}${announcing()&&entries.some(isLatest)?badge:''}</i>${bundle?'<small>'+entries.length+' titles</small>':''}
+ if(bundle&&!posterOf(m))m=entries.find(posterOf)||m
+ return `<button data-film="${m.id}" class="movie ${bundle?'bundle':''}" onclick="${bundle?'franchise('+group+')':'movie('+m.id+')'}">
+ <i style="${cover(m)}" ${posterOf(m)&&unlock?realImage(posterOf(m)):''}>${announcing()&&entries.some(isLatest)?badge:''}</i>${bundle?'<small>'+entries.length+' titles</small>':''}
  <span>${bundle?families[group].label:m.name}</span></button>`
 }
 let filter='All',query='',previous=0
