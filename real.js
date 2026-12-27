@@ -1,18 +1,11 @@
 // Real posters, faces and film stills. They live in the private pictures/
-// folder made by tools/get_pictures.py, or in a picture pack kept on this
-// device. Neither is published. Without them the game looks as it did before.
+// folder made by tools/get_pictures.py, or encrypted in
+// locked/ for the website. Without them the game looks as it did before.
 const real=typeof pictures==='object'?pictures:{posters:{},characters:{},stills:{}}
-const packURLs=new Map()
-let packed=null
-const picturePath=file=>packed?packURL(file):'pictures/'+file.split('/').map(encodeURIComponent).join('/').replaceAll("'",'%27')
 const hasReal=()=>Object.keys(real.posters).length>0
-function packURL(file){
- if(!packURLs.has(file)){
-  const [start,size,type]=packed.files[file]||[0,0,'']
-  packURLs.set(file,URL.createObjectURL(packed.blob.slice(start,start+size,type)))
- }
- return packURLs.get(file)
-}
+const localPath=file=>'pictures/'+file.split('/').map(encodeURIComponent).join('/').replaceAll("'",'%27')
+// An image source, or a note for fill() below when the picture is locked.
+const realImage=file=>unlock?`data-real="${escapeHTML(file)}"`:`src="${localPath(file)}"`
 const faceOf=(m,name)=>real.characters[m.name]?.[name]
 const posterOf=m=>real.posters[m.name]
 function stillOf(m,key){
@@ -39,7 +32,7 @@ function answerFaces(q,options){
 }
 function realPicture(q){
  const p=questionPicture(q)
- return p?`<button class="clue ${p.shape}" aria-label="Enlarge picture. ${escapeHTML(p.alt)}" onclick="enlarge()"><img alt="" src="${picturePath(p.file)}"></button>`:''
+ return p?`<button class="clue ${p.shape}" aria-label="Enlarge picture. ${escapeHTML(p.alt)}" onclick="enlarge()"><img alt="" ${realImage(p.file)}></button>`:''
 }
 const realRounds=[
  ['Who Is This?',q=>q.real?.round==='who',()=>Object.values(real.characters.Shrek||Object.values(real.characters).find(c=>Object.keys(c).length))[0]],
@@ -47,7 +40,7 @@ const realRounds=[
 ]
 function realMenu(){
  return realRounds.filter(([,test])=>bank.some(test)).map(([name,,cover],i)=>
-  `<button onclick="realPlay(${realRounds.findIndex(r=>r[0]===name)})"><img class="clue" alt="" src="${picturePath(cover())}"><span>${name}</span><b>›</b></button>`).join('')
+  `<button onclick="realPlay(${realRounds.findIndex(r=>r[0]===name)})"><img class="clue" alt="" ${realImage(cover())}><span>${name}</span><b>›</b></button>`).join('')
 }
 function realPlay(i){
  selected=null
@@ -80,59 +73,64 @@ function useRealPictures(){
  }
 }
 
-// ---- picture pack: one file, opened once, then kept in this browser ----
+// ---- locked pictures on the public site ----
+// locked/ holds the same pictures, encrypted by tools/lock_pictures.py. The key
+// arrives once in a private link (#pictures=...) and stays on this device.
 
-function packStore(mode,run){
- return new Promise((resolve,reject)=>{
-  const open=indexedDB.open('william-pictures',1)
-  open.onupgradeneeded=()=>open.result.createObjectStore('pack')
-  open.onerror=()=>reject(open.error)
-  open.onsuccess=()=>{
-   const t=open.result.transaction('pack',mode)
-   const request=run(t.objectStore('pack'))
-   t.oncomplete=()=>{open.result.close();resolve(request.result)}
-   t.onerror=t.onabort=()=>reject(t.error)
-  }
- })
+const pictureKey='william-picture-key'
+let unlock=null
+const opened=new Map()
+const fromBase64=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+async function openLocked(name,cache='default'){
+ const response=await fetch('locked/'+name,{cache})
+ if(!response.ok)throw Error('Missing '+name)
+ const data=await response.arrayBuffer()
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},unlock,data.slice(12))
 }
-async function openPack(blob){
- // "WPIC", the length of the list, the list itself, then the pictures.
- const head=new DataView(await blob.slice(0,8).arrayBuffer())
- if(head.getUint32(0)!==0x57504943)throw Error('Not a picture pack')
- const start=8+head.getUint32(4)
- const {files,...lists}=JSON.parse(await blob.slice(8,start).text())
- for(const entry of Object.values(files))entry[0]+=start
- packed={blob,files}
- Object.assign(real,lists)
-}
-async function addPack(file){
- if(!file)return
- const status=$('packStatus')
- status.textContent='Opening pictures…'
- try{
-  await openPack(file)
-  await packStore('readwrite',s=>s.put(file,'pack'))
-  navigator.storage?.persist?.()
-  location.reload()
- }catch(e){
-  status.textContent=e.name==='QuotaExceededError'?'Not enough room on this device.':'Please choose the William.pictures file.'
+function lockedURL(file){
+ if(!opened.has(file)){
+  const [name,type]=real.files[file]
+  const url=openLocked(name).then(data=>URL.createObjectURL(new Blob([data],{type})))
+  url.catch(()=>opened.delete(file))
+  opened.set(file,url)
  }
+ return opened.get(file)
 }
-async function removePack(){
- await packStore('readwrite',s=>s.delete('pack'))
- location.reload()
+// Pictures are written into the page as data-real and filled in when they near
+// the screen, so browsing the shelf does not download every poster.
+async function fill(el){
+ const file=el.dataset.real
+ try{
+  const url=await lockedURL(file)
+  if(el.dataset.real!==file)return
+  if(el.tagName==='IMG')el.src=url
+  else el.style.backgroundImage=`url('${url}')`
+ }catch{}
 }
-function packSettings(){
- return `<h2>Movie pictures</h2><p>${packed?'Real movie pictures are on this device.':hasReal()?'Using the pictures folder.':'Open the picture pack once to see real posters and characters. It stays on this device.'}</p>
- <div class="row"><button onclick="$('pack').click()">${packed?'Update pictures':'Open picture pack'}</button>${packed?'<button onclick="removePack()">Remove pictures</button>':''}</div>
- <input id="pack" hidden type="file" onchange="addPack(this.files[0])"><p id="packStatus" role="status"></p>`
+const nearby=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){nearby.unobserve(e.target);fill(e.target)}
+},{rootMargin:'400px'})
+new MutationObserver(changes=>{
+ for(const c of changes)for(const node of c.addedNodes)if(node.querySelectorAll)
+  for(const el of [node,...node.querySelectorAll('[data-real]')])if(el.dataset?.real)nearby.observe(el)
+}).observe(document.body,{childList:true,subtree:true})
+
+function takeKey(){
+ const sent=location.hash.match(/^#pictures=([\w-]{43})$/)?.[1]
+ if(sent){
+  try{localStorage.setItem(pictureKey,sent)}catch{}
+  // The address keeps the key: a home screen icon made now will carry it.
+  return sent
+ }
+ try{return localStorage.getItem(pictureKey)}catch{}
 }
 async function start(){
- if(!hasReal()){
+ const key=!hasReal()&&takeKey()
+ if(key){
   try{
-   const blob=await packStore('readonly',s=>s.get('pack'))
-   if(blob)await openPack(blob)
-  }catch{}
+   unlock=await crypto.subtle.importKey('raw',fromBase64(key),'AES-GCM',false,['decrypt'])
+   Object.assign(real,JSON.parse(new TextDecoder().decode(await openLocked('index','no-cache'))))
+  }catch{unlock=null}
  }
  useRealPictures()
  home()

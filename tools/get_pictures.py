@@ -9,7 +9,7 @@ Run it again after adding movies: it only downloads what is missing.
 
 pictures/ is git-ignored. This repository is public, so never commit it.
 """
-import json, re, struct, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -317,27 +317,7 @@ def main():
     use_own(games, result)
     result['posters'] = {t: f for t, f in result['posters'].items() if f}
     (OUT / 'pictures.js').write_text('pictures=' + json.dumps(result, ensure_ascii=False, separators=(',', ':')) + '\n', 'utf-8')
-    write_pack(result)
     print('Done:', sum(1 for p in OUT.rglob('*') if p.suffix in ('.jpg', '.png', '.webp')), 'pictures')
-
-
-def write_pack(result):
-    "One file for a phone or tablet: Settings > Open picture pack. real.js reads it."
-    used = [*result['posters'].values()]
-    used += [f for cast in result['characters'].values() for f in cast.values()]
-    used += [f for shots in result['stills'].values() for f in shots]
-    files, at = {}, 0
-    for f in dict.fromkeys(used):
-        size = (OUT / f).stat().st_size
-        ext = f.rsplit('.', 1)[1].lower()
-        files[f] = [at, size, 'image/' + {'jpg': 'jpeg'}.get(ext, ext)]
-        at += size
-    index = json.dumps({**result, 'files': files}, ensure_ascii=False).encode()
-    with open(ROOT / 'William.pictures', 'wb') as pack:
-        pack.write(b'WPIC' + struct.pack('>I', len(index)) + index)
-        for f in files:
-            pack.write((OUT / f).read_bytes())
-    print(f'William.pictures: {(ROOT / "William.pictures").stat().st_size / 1e6:.0f} MB')
 
 
 def use_own(games, result):

@@ -166,7 +166,7 @@ function draw(){
  if(q.clue!=null)picture=`<button class="clue" aria-label="Enlarge picture. ${q.alt}" onclick="enlarge()" style="${clueStyle(q.clue,q.atlas)}"></button>`
  page(`<article class="board ${picture?'visual':''}">${picture}<div><h2>${q.guess?'Name the Movie':q.m.name}</h2><div class="question">${q.text}</div></div></article>
  <div class="result"><div id="feedback" role="status"></div></div>
- <div class="answers">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCD'[i]}</b>${faces[i]?'<img class="face" alt="" src="'+picturePath(faces[i])+'">':''}<span>${a}</span></button>`).join('')}</div>
+ <div class="answers">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCD'[i]}</b>${faces[i]?'<img class="face" alt="" '+realImage(faces[i])+'>':''}<span>${a}</span></button>`).join('')}</div>
  <footer id="actions">${previousButton()}
  <button onclick="finish(false)">Show answer</button><button onclick="next()">Skip ›</button></footer>
  <div id="reviewLink"></div>
@@ -229,7 +229,6 @@ function settings(){
  <button onclick="flagList()">Questions to check (${save.flags.length})</button>
  <h2>Keep your trophies</h2><p>Progress is saved in this browser. Save a copy to bring your trophies to another device.</p>
  <div class="row"><button onclick="backup()">Save a copy</button><button onclick="$('file').click()">Load a copy</button></div><input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])">
- ${packSettings()}
  <h2>Custom picture round</h2><p>Choose pictures named after characters. They stay in this tab.</p><button onclick="$('pics').click()">Choose pictures</button><input id="pics" hidden multiple type="file" accept="image/*" onchange="loadPictures(this.files)"><p id="status"></p></section>`)
 }
 function backup(){

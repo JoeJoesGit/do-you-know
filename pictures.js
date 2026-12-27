@@ -67,7 +67,7 @@ function clueStyle(i,atlas='clues'){
 }
 function enlarge(){
  const p=questionPicture(q)
- if(p)present(`<img class="full" alt="${escapeHTML(p.alt)}" src="${picturePath(p.file)}">
+ if(p)present(`<img class="full" alt="${escapeHTML(p.alt)}" ${realImage(p.file)}>
  <button onclick="$('award').close()">Back to question</button>`)
  if(q.clue==null)return
  present(`<div class="clue large" role="img" aria-label="${q.alt}" style="${clueStyle(q.clue,q.atlas)}"></div>
