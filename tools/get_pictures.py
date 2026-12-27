@@ -9,7 +9,7 @@ Run it again after adding movies: it only downloads what is missing.
 
 pictures/ is git-ignored. This repository is public, so never commit it.
 """
-import json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import hashlib, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -143,15 +143,21 @@ def find_posters(games):
     wanted = {t: CONFIG['wikipedia'].get(t, t.replace('’', "'")) for t in games}
     found = pages('wikipedia', wanted.values(), content=False)
     posters, wide = {}, {}
+    for t, pick in CONFIG['posters'].items():
+        if t in games and pick != '-':
+            site, name = pick.split(':', 1)
+            for page in pages(site, [name], content=False).values():
+                if usable(page):
+                    posters[t] = {'url': page['original']['source'], 'page': pick}
     for t, w in wanted.items():
-        if w in found and usable(found[w]):
+        if t not in CONFIG['posters'] and w in found and usable(found[w]):
             image = found[w]['original']
             hit = {'url': image['source'].split('?')[0], 'page': 'wikipedia:' + found[w]['title']}
             # Wide ones are title cards and logos: keep them only as a last resort.
             (posters if image['height'] > image['width'] else wide)[t] = hit
     for t in games:
-        for w in wikis_for(t, games[t]['studio']) if t not in posters else []:
-            name = CONFIG['posters'].get(t, bare(t))
+        for w in wikis_for(t, games[t]['studio']) if t not in posters and t not in CONFIG['posters'] else []:
+            name = bare(t)
             for page in pages(w, [name, name + ' (film)'], content=False).values():
                 image = page.get('original', {})
                 if usable(page) and image['height'] > image['width'] * 1.2:
@@ -179,7 +185,7 @@ def search_characters(games, known, wikis_of):
     for title, g in games.items():
         for c in g['characters']:
             pick = CONFIG['characters'].get(title, {}).get(c) or CONFIG['characters'].get('*', {}).get(c)
-            if pick == '-':
+            if pick and pick[0] in '-=':
                 known.pop(title + '|' + c, None)
             elif title + '|' + c not in known or (pick and known[title + '|' + c].get('page') != pick):
                 todo[title, c] = pick
@@ -235,7 +241,7 @@ FRAME = re.compile(r'screencaps|screenshot|screen.?cap|movie-\d|\d{3,5}\.(jpe?g|
 
 def find_stills(games, known):
     for title, g in games.items():
-        if known.get(title) or title in CONFIG['skipStills']:
+        if known.get(title):
             continue
         t = CONFIG['wikipedia'].get(title, title).replace('’', "'")
         names = list(dict.fromkeys([bare(title), t]))
@@ -281,6 +287,10 @@ def kind(data):
         return 'webp'
 
 
+def fingerprint(file):
+    return hashlib.sha256((OUT / file).read_bytes()).hexdigest()[:12]
+
+
 def save(url, folder, width, files):
     "Download once and return the path inside pictures/"
     if url in files and (OUT / files[url]).exists():
@@ -316,7 +326,8 @@ def main():
     keep = lambda: memo.write_text(json.dumps(found, indent=1, ensure_ascii=False), 'utf-8')
     games = read_game()
     # Lookups from before the file type check, and pictures that never arrived.
-    for t in [t for t, hit in found['posters'].items() if hit['url'] not in found['files']]:
+    for t in [t for t, hit in found['posters'].items() if hit['url'] not in found['files']
+              or CONFIG['posters'].get(t, hit['page']) != hit['page']]:
         del found['posters'][t]
     new = {t: g for t, g in games.items() if t not in found['posters']}
     if new:
@@ -327,7 +338,8 @@ def main():
     find_stills(games, found['stills'])
     keep()
     everyone = [(t, c) for t, g in games.items() for c in g['characters']]
-    missing = [f'{t} | {c}' for t, c in everyone if f'{t}|{c}' not in found['characters']]
+    missing = [f'{t} | {c}' for t, c in everyone if f'{t}|{c}' not in found['characters']
+               and not CONFIG['characters'].get(t, {}).get(c, '').startswith(('-', '='))]
     report = [f'{len(games)} titles, {len(found["posters"])} posters, {sum(bool(found["stills"].get(t)) for t in games)} with stills',
               f'{len(everyone)} characters, {len(missing)} missing', '',
               'NO POSTER', *[t for t in games if t not in found['posters']], '', 'NO STILLS',
@@ -346,12 +358,24 @@ def main():
                 for c in g['characters'] if f'{title}|{c}' in found['characters']}
         result['characters'][title] = {c: f for c, f in cast.items() if f}
         shots = [save(s['url'], 'stills', 800, files) for s in found['stills'].get(title, [])]
-        result['stills'][title] = [s for s in shots if s]
+        result['stills'][title] = [s for s in dict.fromkeys(shots) if s and fingerprint(s) not in CONFIG['skipStills'].get(title, [])]
         if i % 10 == 9:
             print(f'{i + 1} of {len(games)} titles', flush=True)
             keep()
     keep()
+    for title, picks in CONFIG['characters'].items():
+        for c, pick in picks.items():
+            if pick[0] == '=' and title in games:
+                other, name = pick[1:].split('|')
+                same = result['characters'].get(other, {}).get(name)
+                if same:
+                    result['characters'][title][c] = same
     use_own(games, result)
+    # A show without a poster gets a scene, or its first character.
+    for title in games:
+        spare = result['stills'][title] + list(result['characters'][title].values())
+        if not result['posters'].get(title) and spare:
+            result['posters'][title] = spare[0]
     result['posters'] = {t: f for t, f in result['posters'].items() if f}
     (OUT / 'pictures.js').write_text('pictures=' + json.dumps(result, ensure_ascii=False, separators=(',', ':')) + '\n', 'utf-8')
     print('Done:', sum(1 for p in OUT.rglob('*') if p.suffix in ('.jpg', '.png', '.webp')), 'pictures')
