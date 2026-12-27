@@ -77,7 +77,7 @@ def fetch(url, tries=3):
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503) or attempt == tries - 1:
                 raise
-            time.sleep(int(e.headers.get('Retry-After') or 5 * (attempt + 1)))
+            time.sleep(int(e.headers.get('Retry-After') or 30 * (attempt + 1)))
         except (urllib.error.URLError, TimeoutError):
             if attempt == tries - 1:
                 raise
@@ -129,16 +129,26 @@ def text_of(page):
 
 # ---- lookups -------------------------------------------------------------
 
+def savable(url):
+    path = url.lower().split('?')[0].split('/revision')[0]
+    return bool(path) and not path.endswith(('.svg', '.gif', '.tif', '.tiff'))
+
+
 def usable(page):
     src = page.get('original', {}).get('source', '')
-    return bool(src) and not src.lower().split('/revision')[0].endswith('.svg') and 'disambiguation' not in page.get('pageprops', {})
+    return savable(src) and 'disambiguation' not in page.get('pageprops', {})
 
 
 def find_posters(games):
     wanted = {t: CONFIG['wikipedia'].get(t, t.replace('’', "'")) for t in games}
     found = pages('wikipedia', wanted.values(), content=False)
-    posters = {t: {'url': found[w]['original']['source'], 'page': 'wikipedia:' + found[w]['title']}
-               for t, w in wanted.items() if w in found and usable(found[w])}
+    posters, wide = {}, {}
+    for t, w in wanted.items():
+        if w in found and usable(found[w]):
+            image = found[w]['original']
+            hit = {'url': image['source'].split('?')[0], 'page': 'wikipedia:' + found[w]['title']}
+            # Wide ones are title cards and logos: keep them only as a last resort.
+            (posters if image['height'] > image['width'] else wide)[t] = hit
     for t in games:
         for w in wikis_for(t, games[t]['studio']) if t not in posters else []:
             name = CONFIG['posters'].get(t, bare(t))
@@ -146,7 +156,7 @@ def find_posters(games):
                 image = page.get('original', {})
                 if usable(page) and image['height'] > image['width'] * 1.2:
                     posters.setdefault(t, {'url': image['source'], 'page': w + ':' + page['title']})
-    return posters
+    return {**wide, **posters}
 
 
 def names_for(character):
@@ -290,7 +300,8 @@ def save(url, folder, width, files):
     name = f'{folder}/{n}.{ext}'
     (OUT / name).write_bytes(data)
     files[url] = name
-    time.sleep(.05)
+    # Wikipedia asks for a slow pace. The wikis serve theirs from a large image host.
+    time.sleep(3 if 'wikimedia' in url else .05)
     return name
 
 
@@ -304,6 +315,9 @@ def main():
         found.update(posters={}, characters={}, stills={})
     keep = lambda: memo.write_text(json.dumps(found, indent=1, ensure_ascii=False), 'utf-8')
     games = read_game()
+    # Lookups from before the file type check, and pictures that never arrived.
+    for t in [t for t, hit in found['posters'].items() if hit['url'] not in found['files']]:
+        del found['posters'][t]
     new = {t: g for t, g in games.items() if t not in found['posters']}
     if new:
         found['posters'].update(find_posters(new))
