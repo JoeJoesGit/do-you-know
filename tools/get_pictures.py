@@ -55,6 +55,14 @@ def read_game():
         row = json.loads(line.strip().rstrip(','))
         cast = [] if row[3] == 'Scenes' else [pair[0] for pair in row[4]]
         games[row[0]] = {'studio': row[1], 'characters': list(dict.fromkeys(cast))}
+    # The hand-made picks name some characters that only appear inside questions.
+    exact = {norm(t): t for t in games}
+    for part in ('characters', 'stills', 'posters'):
+        CONFIG[part] = {exact.get(norm(t), t): v for t, v in CONFIG[part].items()}
+    for title, picks in CONFIG['characters'].items():
+        if title in games:
+            cast = games[title]['characters']
+            cast += [c for c in picks if c not in cast and picks[c] != '-']
     return games
 
 
@@ -129,6 +137,30 @@ def text_of(page):
 
 # ---- lookups -------------------------------------------------------------
 
+def direct(picks):
+    "{pick: address} for picks that name one picture: a web address, yt:video/frame or wiki:File:Name"
+    found, by_wiki = {}, {}
+    for pick in dict.fromkeys(picks):
+        site, _, name = pick.partition(':')
+        if pick.startswith(('http', 'yt:')):
+            found[pick] = pick
+        elif name.startswith('File:'):
+            by_wiki.setdefault(site, []).append((pick, name))
+    for site, wants in by_wiki.items():
+        # Some are written without their ending, so ask for the likely ones too.
+        ask = [(pick, name + end) for pick, name in wants for end in ('', '.jpg', '.png', '.jpeg', '.webp', '.JPG', '.jpg.webp', '.PNG')]
+        for i in range(0, len(ask), 40):
+            q = api(site, titles='|'.join(n for _, n in ask[i:i + 40]), prop='imageinfo', iiprop='url')
+            renamed = {x['from']: x['to'] for x in q.get('normalized', [])}
+            urls = {p['title']: p['imageinfo'][0]['url'] for p in q.get('pages', []) if p.get('imageinfo')}
+            for pick, n in ask[i:i + 40]:
+                if renamed.get(n, n) in urls:
+                    found.setdefault(pick, urls[renamed.get(n, n)])
+    for pick in picks:
+        if (pick.startswith('yt:') or ':File:' in pick) and pick not in found:
+            print('  ! no such picture:', pick)
+    return found
+
 def savable(url):
     path = url.lower().split('?')[0].split('/revision')[0]
     return bool(path) and not path.endswith(('.svg', '.gif', '.tif', '.tiff'))
@@ -144,7 +176,9 @@ def find_posters(games):
     found = pages('wikipedia', wanted.values(), content=False)
     posters, wide = {}, {}
     for t, pick in CONFIG['posters'].items():
-        if t in games and pick != '-':
+        if t in games and pick.startswith('yt:'):
+            posters[t] = {'url': pick, 'page': pick}
+        elif t in games and pick != '-':
             site, name = pick.split(':', 1)
             for page in pages(site, [name], content=False).values():
                 if usable(page):
@@ -190,9 +224,11 @@ def search_characters(games, known, wikis_of):
             elif title + '|' + c not in known or (pick and known[title + '|' + c].get('page') != pick):
                 todo[title, c] = pick
     by_wiki = {}
+    exact = direct([p for p in todo.values() if p])
     for (title, c), pick in todo.items():
-        if pick and pick.startswith('http'):
-            known[title + '|' + c] = {'url': pick, 'page': pick, 'sure': True}
+        if pick in exact:
+            known[title + '|' + c] = {'url': exact[pick], 'page': pick, 'sure': True}
+        if pick and (pick in exact or ':File:' in pick):
             continue
         for w in [pick.split(':', 1)[0]] if pick else wikis_of(title, games[title]['studio']):
             by_wiki.setdefault(w, []).append((title, c, pick))
@@ -240,6 +276,11 @@ FRAME = re.compile(r'screencaps|screenshot|screen.?cap|movie-\d|\d{3,5}\.(jpe?g|
 
 
 def find_stills(games, known):
+    wanted = {t: picks for t, picks in CONFIG['stills'].items()
+              if t in games and [s['page'] for s in known.get(t, [])] != picks}
+    exact = direct([p for picks in wanted.values() for p in picks])
+    for t, picks in wanted.items():
+        known[t] = [{'url': exact[p], 'page': p} for p in picks if p in exact]
     for title, g in games.items():
         if known.get(title):
             continue
@@ -278,6 +319,18 @@ def sized(url, width):
     return f'{base}/revision/latest/scale-to-width-down/{width}' + ('?' + tail.split('?', 1)[1] if '?' in tail else '')
 
 
+def frame(pick):
+    "One of the four preview frames of a video, the widest there is"
+    video, n = pick[3:].split('/')
+    for size in ('maxresdefault', 'mqdefault') if n == '0' else ('maxres' + n, 'mq' + n):
+        try:
+            return fetch(f'https://i.ytimg.com/vi/{video}/{size}.jpg')
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+    raise ValueError('no such frame')
+
+
 def kind(data):
     if data[:3] == b'\xff\xd8\xff':
         return 'jpg'
@@ -296,7 +349,7 @@ def save(url, folder, width, files):
     if url in files and (OUT / files[url]).exists():
         return files[url]
     try:
-        data = fetch(sized(url, width))
+        data = frame(url) if url.startswith('yt:') else fetch(sized(url, width))
     except Exception as e:
         print(f'  ! {url}: {e}'[:200])
         return None
