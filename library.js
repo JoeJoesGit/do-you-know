@@ -59,6 +59,7 @@ const photosByMovie=[
  [/^The Princess and the Frog/,14],[/^Tangled/,15],[/^Geri/,10]
 ]
 function cover(m){
+ if(posterOf(m))return `background-image:url('${picturePath(posterOf(m))}')`
  const entry=photosByMovie.find(([test])=>test.test(m.name))
  return entry?clueStyle(entry[1],entry[2])+';background-size:400% 400%':landscape(world(m))
 }

@@ -9,7 +9,7 @@ function escapeHTML(s){
 function reportForTurn(){
  return {
   key:q.key,movie:q.m.name,question:q.text,answer:q.choices[0],
-  picked:trail[position].miss||'',options:[...options],picture:q.alt||(q.photo?'Custom picture':''),
+  picked:trail[position].miss||'',options:[...options],picture:q.alt||(q.photo?'Custom picture':q.real?.alt||''),
   date:new Date().toLocaleDateString()
  }
 }

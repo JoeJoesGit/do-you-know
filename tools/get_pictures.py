@@ -1,0 +1,357 @@
+"""Collect the pictures for William's game into the private pictures/ folder.
+
+Posters come from Wikipedia, characters and film stills from the fan wikis.
+Run it again after adding movies: it only downloads what is missing.
+
+  python tools/get_pictures.py            find and download everything missing
+  python tools/get_pictures.py --find     only look things up, download nothing
+  python tools/get_pictures.py --again    forget earlier lookups and start over
+
+pictures/ is git-ignored. This repository is public, so never commit it.
+"""
+import json, re, struct, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'pictures'
+CONFIG = json.loads((ROOT / 'tools/picture-sources.json').read_text('utf-8'))
+HEADERS = {'User-Agent': 'movie-quiz-pictures/1.0', 'Accept': 'image/webp,image/jpeg,image/png,application/json'}
+dead = set()
+
+
+def norm(s):
+    s = unicodedata.normalize('NFD', s).lower()
+    return re.sub(r'[^a-z0-9]', '', s)
+
+
+def bare(title):
+    "A title without its (year) or (dub) note and with plain apostrophes."
+    return re.sub(r'\s*\([^)]*\)$', '', title).replace('’', "'")
+
+
+# ---- what the game needs -------------------------------------------------
+
+def read_game():
+    "{title: {'studio': ..., 'characters': [...]}} from movies.js and collection.js"
+    games = {}
+    studio = ''
+    for line in (ROOT / 'movies.js').read_text('utf-8').splitlines():
+        head = re.match(r"^(?:films\[)?'?(\w[\w ]*)\W*`$", line)
+        if head:
+            studio = head[1]
+            continue
+        if line.startswith('//') or line.count('|') < 2:
+            continue
+        name, _, roles, *facts = line.strip().split('|')
+        cast = [pair.split(':')[0] for pair in roles.split('/') if pair]
+        for fact in facts:
+            quote = re.match(r'^"(.+?[.!?]) (.+)$', fact)
+            if quote:
+                cast += quote[2].split('/')
+        games[name] = {'studio': studio, 'characters': list(dict.fromkeys(cast))}
+    for line in (ROOT / 'collection.js').read_text('utf-8').splitlines():
+        if not line.startswith(' ["'):
+            continue
+        row = json.loads(line.strip().rstrip(','))
+        cast = [] if row[3] == 'Scenes' else [pair[0] for pair in row[4]]
+        games[row[0]] = {'studio': row[1], 'characters': list(dict.fromkeys(cast))}
+    return games
+
+
+def wikis_for(title, studio):
+    if studio.startswith('Pixar') or re.search('Toy Story|Cars Toons', title):
+        return ['pixar', 'disney']
+    found = [w for pattern, names in CONFIG['wikis'] if re.search(pattern, title) for w in names]
+    if studio == 'Disney' or not found:
+        found.append('disney')
+    return list(dict.fromkeys(found))
+
+
+# ---- web -----------------------------------------------------------------
+
+def fetch(url, tries=3):
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503) or attempt == tries - 1:
+                raise
+            time.sleep(int(e.headers.get('Retry-After') or 5 * (attempt + 1)))
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == tries - 1:
+                raise
+            time.sleep(3)
+
+
+def api(site, **params):
+    base = 'https://en.wikipedia.org/w/api.php' if site == 'wikipedia' else f'https://{site}.fandom.com/api.php'
+    if site in dead:
+        return {}
+    params = {'action': 'query', 'format': 'json', 'formatversion': 2, **params}
+    try:
+        data = json.loads(fetch(base + '?' + urllib.parse.urlencode(params)))
+    except Exception as e:
+        # Some guesses in picture-sources.json are wikis that do not exist.
+        print(f'  ! {site}: {type(e).__name__} {e}'[:160])
+        if not isinstance(e, (urllib.error.URLError, TimeoutError)) or getattr(e, 'code', 0) in (403, 404, 410):
+            dead.add(site)
+        return {}
+    time.sleep(.15)
+    return data.get('query', {})
+
+
+def pages(site, titles, content=True):
+    "{asked title: page} following redirects"
+    found = {}
+    titles = list(dict.fromkeys(titles))
+    for i in range(0, len(titles), 40):
+        q = api(site, titles='|'.join(titles[i:i + 40]), redirects=1, pilicense='any',
+                prop='pageimages|pageprops' + ('|revisions' if content else ''),
+                piprop='original', pilimit=50, **({'rvprop': 'content', 'rvslots': 'main'} if content else {}))
+        renamed = {r['from']: r['to'] for k in ('normalized', 'redirects') for r in q.get(k, [])}
+        by_title = {p['title']: p for p in q.get('pages', []) if not p.get('missing')}
+        for t in titles[i:i + 40]:
+            end = t
+            for _ in range(3):
+                end = renamed.get(end, end)
+            if end in by_title:
+                found[t] = by_title[end]
+    return found
+
+
+def text_of(page):
+    try:
+        return page['revisions'][0]['slots']['main']['content']
+    except (KeyError, IndexError):
+        return ''
+
+
+# ---- lookups -------------------------------------------------------------
+
+def usable(page):
+    src = page.get('original', {}).get('source', '')
+    return bool(src) and not src.lower().split('/revision')[0].endswith('.svg') and 'disambiguation' not in page.get('pageprops', {})
+
+
+def find_posters(games):
+    wanted = {t: CONFIG['wikipedia'].get(t, t.replace('’', "'")) for t in games}
+    found = pages('wikipedia', wanted.values(), content=False)
+    return {t: {'url': found[w]['original']['source'], 'page': 'wikipedia:' + found[w]['title']}
+            for t, w in wanted.items() if w in found and usable(found[w])}
+
+
+def names_for(character):
+    base = re.sub(r'^(the|adult|young|grown-up) ', '', character, flags=re.I)
+    base = re.sub(r' (as a|in the) .*$', '', base)
+    return list(dict.fromkeys([character[0].upper() + character[1:], base[0].upper() + base[1:], 'The ' + base]))
+
+
+def find_characters(games, known):
+    todo = {}
+    for title, g in games.items():
+        for c in g['characters']:
+            pick = CONFIG['characters'].get(title, {}).get(c) or CONFIG['characters'].get('*', {}).get(c)
+            if pick == '-':
+                known.pop(title + '|' + c, None)
+            elif title + '|' + c not in known or (pick and known[title + '|' + c].get('page') != pick):
+                todo[title, c] = pick
+    by_wiki = {}
+    for (title, c), pick in todo.items():
+        if pick and pick.startswith('http'):
+            known[title + '|' + c] = {'url': pick, 'page': pick, 'sure': True}
+            continue
+        for w in [pick.split(':', 1)[0]] if pick else wikis_for(title, games[title]['studio']):
+            by_wiki.setdefault(w, []).append((title, c, pick))
+    best = {}
+    for w, wants in by_wiki.items():
+        print(f'{w}: {len(wants)} characters', flush=True)
+        ask = {}
+        for title, c, pick in wants:
+            t = bare(title)
+            ask[title, c] = [pick.split(':', 1)[1]] if pick else [
+                f'{n}{extra}' for n in names_for(c) for extra in ('', ' (character)', f' ({t})')]
+        found = pages(w, [n for names in ask.values() for n in names])
+        for title, c, pick in wants:
+            options = [(found[n], n) for n in ask[title, c] if n in found and usable(found[n])]
+            if not pick and not any(mentions(p, title) for p, _ in options) and w not in dead:
+                q = api(w, list='search', srsearch=f'{names_for(c)[-2] if len(names_for(c)) > 1 else c} {bare(title)}', srlimit=6)
+                word = norm(max(names_for(c)[0].split(), key=len))
+                hits = [s['title'] for s in q.get('search', []) if word in norm(s['title']) and '/' not in s['title']]
+                more = pages(w, hits) if hits else {}
+                options += [(more[h], h) for h in hits if h in more and usable(more[h])]
+            for rank, (p, _) in enumerate(options):
+                body = text_of(p)
+                sure = bool(pick) or mentions(p, title)
+                score = 100 * sure + 30 * bool(re.search(r'\{\{[^}]*(voice|actor|species|gender|portray)', body, re.I | re.S)) - rank
+                old = best.get((title, c))
+                order = wikis_for(title, games[title]['studio'])
+                score -= 8 * (order.index(w) if w in order else 0)
+                if not old or score > old[0]:
+                    best[title, c] = score, {'url': p['original']['source'], 'page': w + ':' + p['title'], 'sure': sure}
+    for (title, c), (_, hit) in best.items():
+        known[title + '|' + c] = hit
+    return known
+
+
+def mentions(page, title):
+    return norm(bare(title)) in norm(text_of(page))
+
+
+SKIP = re.compile(r'poster|logo|title|cover|concept|dvd|blu.?ray|vhs|wallpaper|promo|banner|render|toy|plush|game|book|lego\d|park|ride|cast|premiere|credit|sketch|art|storyboard|behind|disneyland|merch|icon|trailer|card|menu|spot|icon|animatic|deleted', re.I)
+FRAME = re.compile(r'screencaps|screenshot|screen.?cap|movie-\d|\d{3,5}\.(jpe?g|png|webp)', re.I)
+
+
+def find_stills(games, known):
+    for title, g in games.items():
+        if title in known or title in CONFIG['skipStills']:
+            continue
+        t = CONFIG['wikipedia'].get(title, title).replace('’', "'")
+        names = list(dict.fromkeys([bare(title), t]))
+        shots = []
+        for w in wikis_for(title, g['studio']):
+            if w in dead or shots:
+                continue
+            for name in [x + s for x in names for s in ('/Gallery', ' (film)/Gallery', '/Screenshots', ' (Gallery)', '')]:
+                q = api(w, titles=name, redirects=1, generator='images', gimlimit=500, prop='imageinfo', iiprop='url|size|mime')
+                for f in q.get('pages', []):
+                    info = (f.get('imageinfo') or [{}])[0]
+                    x, y = info.get('width', 0), info.get('height', 1)
+                    if x >= 900 and 1.6 < x / y < 2.5 and 'gif' not in info.get('mime', 'gif') and not SKIP.search(f['title'][5:]):
+                        shots.append((not FRAME.search(f['title']), f['title'], info['url'], w + ':' + name))
+                if len(shots) > 3:
+                    break
+        frames = [s for s in shots if not s[0]]
+        shots = sorted(frames if len(frames) > 3 else shots)
+        # Skip the opening logos and the ending, then spread the picks out.
+        picks = [shots[int(len(shots) * p)] for p in (.2, .4, .6, .8)] if len(shots) > 4 else shots
+        known[title] = [{'url': s[2], 'page': s[3], 'file': s[1]} for s in picks]
+        print(f'stills {title}: {len(shots)}', flush=True)
+    return known
+
+
+# ---- files ---------------------------------------------------------------
+
+def sized(url, width):
+    if 'static.wikia.nocookie.net' not in url:
+        return url
+    base, _, tail = url.partition('/revision/latest')
+    return f'{base}/revision/latest/scale-to-width-down/{width}' + ('?' + tail.split('?', 1)[1] if '?' in tail else '')
+
+
+def kind(data):
+    if data[:3] == b'\xff\xd8\xff':
+        return 'jpg'
+    if data[:8] == b'\x89PNG\r\n\x1a\n':
+        return 'png'
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        return 'webp'
+
+
+def save(url, folder, width, files):
+    "Download once and return the path inside pictures/"
+    if url in files and (OUT / files[url]).exists():
+        return files[url]
+    try:
+        data = fetch(sized(url, width))
+    except Exception as e:
+        print(f'  ! {url}: {e}'[:200])
+        return None
+    ext = kind(data)
+    if not ext:
+        print('  ! not a picture:', url[:150])
+        return None
+    # Neutral numbered names, so a file name never gives an answer away.
+    n = 1 + max([int(p.stem) for p in (OUT / folder).glob('*') if p.stem.isdigit()], default=0)
+    (OUT / folder).mkdir(parents=True, exist_ok=True)
+    name = f'{folder}/{n}.{ext}'
+    (OUT / name).write_bytes(data)
+    files[url] = name
+    time.sleep(.05)
+    return name
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    memo = OUT / 'found.json'
+    found = {'posters': {}, 'characters': {}, 'stills': {}, 'files': {}}
+    if memo.exists():
+        found.update(json.loads(memo.read_text('utf-8')))
+    if '--again' in sys.argv:
+        found.update(posters={}, characters={}, stills={})
+    keep = lambda: memo.write_text(json.dumps(found, indent=1, ensure_ascii=False), 'utf-8')
+    games = read_game()
+    if any(t not in found['posters'] for t in games):
+        found['posters'].update(find_posters(games))
+        keep()
+    find_characters(games, found['characters'])
+    keep()
+    find_stills(games, found['stills'])
+    keep()
+    everyone = [(t, c) for t, g in games.items() for c in g['characters']]
+    missing = [f'{t} | {c}' for t, c in everyone if f'{t}|{c}' not in found['characters']]
+    unsure = [f'{t} | {c} -> ' + found['characters'][f'{t}|{c}']['page'] for t, c in everyone
+              if not found['characters'].get(f'{t}|{c}', {'sure': 1})['sure']]
+    report = [f'{len(games)} titles, {len(found["posters"])} posters, {sum(bool(found["stills"].get(t)) for t in games)} with stills',
+              f'{len(everyone)} characters, {len(missing)} missing, {len(unsure)} to double check', '',
+              'NO POSTER', *[t for t in games if t not in found['posters']], '', 'NO STILLS',
+              *[t for t in games if not found['stills'].get(t)], '', 'MISSING CHARACTERS', *missing, '', 'DOUBLE CHECK', *unsure]
+    (OUT / 'report.txt').write_text('\n'.join(report), 'utf-8')
+    print('\n'.join(report[:2]))
+    if '--find' in sys.argv:
+        return
+    files = found['files']
+    result = {'posters': {}, 'characters': {}, 'stills': {}}
+    for i, (title, g) in enumerate(games.items()):
+        if title in found['posters']:
+            result['posters'][title] = save(found['posters'][title]['url'], 'posters', 500, files)
+        cast = {c: save(found['characters'][f'{title}|{c}']['url'], 'characters', 420, files)
+                for c in g['characters'] if f'{title}|{c}' in found['characters']}
+        result['characters'][title] = {c: f for c, f in cast.items() if f}
+        shots = [save(s['url'], 'stills', 800, files) for s in found['stills'].get(title, [])]
+        result['stills'][title] = [s for s in shots if s]
+        if i % 10 == 9:
+            print(f'{i + 1} of {len(games)} titles', flush=True)
+            keep()
+    keep()
+    use_own(games, result)
+    result['posters'] = {t: f for t, f in result['posters'].items() if f}
+    (OUT / 'pictures.js').write_text('pictures=' + json.dumps(result, ensure_ascii=False, separators=(',', ':')) + '\n', 'utf-8')
+    write_pack(result)
+    print('Done:', sum(1 for p in OUT.rglob('*') if p.suffix in ('.jpg', '.png', '.webp')), 'pictures')
+
+
+def write_pack(result):
+    "One file for a phone or tablet: Settings > Open picture pack. real.js reads it."
+    used = [*result['posters'].values()]
+    used += [f for cast in result['characters'].values() for f in cast.values()]
+    used += [f for shots in result['stills'].values() for f in shots]
+    files, at = {}, 0
+    for f in dict.fromkeys(used):
+        size = (OUT / f).stat().st_size
+        ext = f.rsplit('.', 1)[1].lower()
+        files[f] = [at, size, 'image/' + {'jpg': 'jpeg'}.get(ext, ext)]
+        at += size
+    index = json.dumps({**result, 'files': files}, ensure_ascii=False).encode()
+    with open(ROOT / 'William.pictures', 'wb') as pack:
+        pack.write(b'WPIC' + struct.pack('>I', len(index)) + index)
+        for f in files:
+            pack.write((OUT / f).read_bytes())
+    print(f'William.pictures: {(ROOT / "William.pictures").stat().st_size / 1e6:.0f} MB')
+
+
+def use_own(games, result):
+    "pictures/mine/Shrek - Donkey.jpg or pictures/mine/Shrek 2.jpg beats anything found."
+    for p in sorted((OUT / 'mine').glob('*')) if (OUT / 'mine').exists() else []:
+        if p.suffix.lower() not in ('.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'):
+            continue
+        for title, g in games.items():
+            if norm(p.stem) == norm(title):
+                result['posters'][title] = 'mine/' + p.name
+            for c in g['characters']:
+                if norm(p.stem) == norm(title + c):
+                    result['characters'].setdefault(title, {})[c] = 'mine/' + p.name
+
+
+if __name__ == '__main__':
+    main()
