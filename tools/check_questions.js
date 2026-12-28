@@ -32,7 +32,7 @@ for(const [title,items] of Object.entries(perTitle)){
  for(const x of items)for(const y of known){
   const a=plain(x.choices[0])
   if(x!==y&&a.length>3&&` ${plain(y.text)} `.includes(` ${a} `))problems.push(`${title} | "${y.text}" gives away "${x.text}"`)
-  if(x!==y&&a===plain(y.choices[0])&&x.key<y.key)problems.push(`${title} | "${x.text}" and "${y.text}" have the same answer`)
+  if(x!==y&&a===plain(y.choices[0])&&(!items.includes(y)||x.key<y.key))problems.push(`${title} | "${x.text}" and "${y.text}" have the same answer`)
  }
 }
 for(const p of problems)console.log(p)

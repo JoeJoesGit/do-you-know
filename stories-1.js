@@ -14,12 +14,12 @@ What kind of car is Sally?A Porsche/A Jeep/A Beetle/A fire engine
 What was Doc before he came to town?A race car/A police car/A taxi/An ambulance
 Which famous old road runs through town?Route 66/Route 95/Ocean Drive/Main Street
 Who wins the Piston Cup at the end?Chick Hicks/The King/Doc Hudson/Mater
-What does Lightning do just before the finish line?Stops to help The King/Changes his tires/Honks at the crowd/Takes a wrong turn
+What does Lightning do just before the finish line in the last race?Stops to help The King/Changes his tires/Honks at the crowd/Takes a wrong turn
 `)
 stories('Shrek 2',['Wikipedia · Plot','https://en.wikipedia.org/wiki/Shrek_2#Plot'],`
 What party are Shrek and Fiona invited to?A royal ball/A birthday party/A pool party/A tea party
 Who is Prince Charming’s mother?Fairy Godmother/Queen Lillian/Dragon/Cinderella
-What do Shrek and his friends steal from the factory?A magic potion/A golden crown/A flying carpet/A treasure map
+Who helps Shrek and Donkey at the potion factory?Puss in Boots/Gingy/Pinocchio/Prince Charming
 What does Shrek turn into after his drink?A human/A frog/A knight/A dragon
 What is the giant gingerbread man called?Mongo/Gingy/Crumbs/Biscuit
 What does Shrek find in Fiona’s old room?Her diary/Her crown/Her sword/Her piano
@@ -29,7 +29,7 @@ When does the potion’s magic run out?At midnight/At noon/At sunrise/At teatime
 stories('Moana',['Wikipedia · Plot','https://en.wikipedia.org/wiki/Moana_(2016_film)#Plot'],`
 What is the name of Moana’s island?Motunui/Te Fiti/Lalotai/Berk
 What did Maui steal long ago?The heart of Te Fiti/The chief’s boat/The moon/Tamatoa’s shell
-What does Gramma Tala show Moana in the hidden cave?Old boats/Gold coins/A sleeping dragon/A giant drum
+What does Gramma Tala show Moana in the hidden cave?Old boats/Gold coins/A sleeping dragon/A stone castle
 What are the little Kakamora pirates dressed in?Coconuts/Seaweed/Feathers/Banana leaves
 Who chooses Moana for the big adventure?The ocean/The moon/Her father/Tamatoa
 What does Maui teach Moana to do?Find her way at sea/Climb trees/Play the drums/Catch crabs
@@ -37,10 +37,10 @@ Who is Te Kā really?Te Fiti/Gramma Tala/Tamatoa/Moana’s mother
 What does Moana become at the end?The chief/A demigod/A pirate/A queen
 `)
 stories('Kung Fu Panda',['Wikipedia · Plot','https://en.wikipedia.org/wiki/Kung_Fu_Panda_(film)#Plot'],`
-What kind of animal is Po’s dad?A goose/A panda/A rabbit/A pig
+What kind of animal is Mr. Ping, the dad who raises Po?A goose/A panda/A rabbit/A pig
 What kind of animal is Oogway?A tortoise/A frog/A crane/A lizard
 What are Shifu’s five best students called?The Furious Five/The Fast Five/The Brave Bunch/The Kung Fu Kids
-What does Po see when he opens the Dragon Scroll?Nothing at all/A treasure map/A secret recipe/A drawing of a dragon
+What is written on the Dragon Scroll?Nothing/A secret recipe/A list of names/A magic spell
 What does Shifu use to help Po learn kung fu?Food/Music/Toys/Books
 What is the secret ingredient in the special soup?There isn’t one/Dragon pepper/Peach juice/Golden rice
 Which special move does Po use to beat Tai Lung?Wuxi Finger Hold/Flying Noodle Kick/Thunder Belly Roll/Dragon Tail Spin
@@ -52,22 +52,22 @@ Who is Hiccup’s father?Stoick/Gobber/Fishlegs/Snotlout
 What does Hiccup make to help Toothless fly?A new tail fin/A pair of wings/A big balloon/A metal helmet
 What is Gobber’s job?Blacksmith/Fisherman/Baker/Farmer
 How does Toothless get his name?His teeth can hide away/He is a baby/He eats only soup/He lost a fight
-What is the giant dragon at the nest called?The Red Death/The Night Fury/The Green Giant/The Ice Beast
-Which two dragon students are twins?Ruffnut and Tuffnut/Fishlegs and Snotlout/Hiccup and Astrid/Gobber and Stoick
+What do the dragons bring to the giant dragon at the nest?Food/Gold/Water/Firewood
+Which two Vikings in Hiccup’s training class are twins?Ruffnut and Tuffnut/Fishlegs and Snotlout/Hiccup and Astrid/Gobber and Stoick
 Who takes a secret ride on Toothless with Hiccup?Astrid/Snotlout/Stoick/Fishlegs
 `)
 stories('Despicable Me',['Wikipedia · Plot','https://en.wikipedia.org/wiki/Despicable_Me_(film)#Plot'],`
 Which famous landmark gets stolen at the start?A pyramid/The Eiffel Tower/Big Ben/The Statue of Liberty
 What are the three girls selling?Cookies/Lemonade/Flowers/Balloons
 What does Gru pretend to be when he adopts the girls?A dentist/A teacher/A firefighter/A chef
-Where does Gru take the girls to have fun?An amusement park/A zoo/A swimming pool/A toy factory
+Where does Gru end up having fun with the girls?An amusement park/A zoo/A swimming pool/A toy factory
 What do the girls give Gru to help pay for his plan?Their piggy bank/Their toy box/Their bikes/Their shoes
 What show are the girls going to be in?A ballet recital/A magic show/A school play/A talent contest
-What does the moon do after Gru shrinks it?Grows big again/Turns green/Melts away/Breaks in half
+What does Vector steal from Gru?A shrink ray/A jetpack/A robot/A treasure map
 Where does Gru ask for money?The Bank of Evil/The Royal Palace/The Pirate Bank/The Villain Shop
 `)
 stories('Ice Age',['Wikipedia · Plot','https://en.wikipedia.org/wiki/Ice_Age_(2002_film)#Plot'],`
-What do the friends find by the river?A human baby/A dinosaur egg/A treasure chest/A lost puppy
+Where do Manny and Sid first meet the baby?By a waterfall/In a forest/On a mountain/In a cave
 What kind of animal is Manny?A mammoth/A bison/A rhino/A moose
 Why is Sid all alone at the start?His family left without him/He is hiding from Scrat/He lost a race/He was asleep in a tree
 Who is the leader of Diego’s pack?Soto/Roshan/Zeke/Buck
@@ -79,7 +79,7 @@ What present does Manny get at the end?A necklace/A warm hat/A blanket/A pair of
 stories('Coco',['Wikipedia · Plot','https://en.wikipedia.org/wiki/Coco_(2017_film)#Plot'],`
 What is Miguel’s family not allowed to have?Music/Pets/Candy/Books
 Which holiday is it when Miguel’s adventure starts?Day of the Dead/Christmas/Valentine’s Day/Easter
-Where does Miguel go when he plays the special guitar?The Land of the Dead/The bottom of the sea/The moon/A haunted castle
+Where do Miguel’s skeleton relatives take him?The Land of the Dead/The bottom of the sea/The moon/A haunted castle
 What must Miguel get before sunrise?His family’s blessing/A magic key/A golden guitar/A concert ticket
 What does Héctor want Miguel to take home for him?His photo/His hat/His shoes/His letter
 Who really wrote Ernesto’s famous songs?Héctor/Miguel/Mamá Imelda/Dante
@@ -94,5 +94,5 @@ What kind of animal is Mr. Big?A shrew/A polar bear/An elephant/A lion
 What are Night Howlers?Flowers/Songs/Owls/Police cars
 Who is the secret villain?Bellwether/Mayor Lionheart/Flash/Mrs. Otterton
 What do Judy and Nick put in the dart gun to trick the villain?Blueberries/Carrots/Jelly beans/Grapes
-What job does Nick get at the end?Police officer/Mayor/Ice cream seller/Bus driver
+Where do Judy and Nick record the villain’s confession?A museum/A train station/A school/A restaurant
 `)

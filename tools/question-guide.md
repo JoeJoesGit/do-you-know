@@ -11,6 +11,10 @@ The player is a child who loves these movies and notices wrong answers. Most tit
 - Wording is short and plain. Set it in the movie, without "in the film" or "according to".
 - Four answers, right one first, all of the same kind and about the same length. Wrong answers are believable and clearly wrong. Avoid a wrong answer that is also partly true.
 - Nothing sad or scary for its own sake, such as deaths, and nothing adult. For films made for grown-ups, keep to harmless facts.
+- Think of the whole scene. A wrong answer that is also there makes the question unfair.
+- Ask about what happens in the right order. Do not squeeze several events into one cause.
+- Existing questions count too, for the animal limit, repeated answers and giveaways. The checker misses paraphrases, so read them.
+- Use names a child hears in the movie, not ones found only in reference books. Say which one when a family has two dads or a sequel changes things.
 - Check the exact version named in the title. A sequel, remake or book may differ.
 
 **Sources.** Open a page that states the fact and record that page. The plot section of the Wikipedia article is usually enough. Do not write from memory and attach a link you did not read. If no page you can open confirms a fact, leave the question out. Fewer good questions beat a full set.
