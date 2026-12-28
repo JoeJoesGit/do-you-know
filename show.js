@@ -167,16 +167,62 @@ function roundComplete(){
  <div class="row"><button class="small" onclick="revisit(position)">‹ Previous</button><button class="small" onclick="beginRound(movieRound)">Play again</button></div>
  </section>`,'complete',q?.m)
 }
+// ---- keeping similar questions apart ----
+// "Who voices Flik?", "Which character does Dave Foley voice?" and Flik's picture
+// are nearly one question. Names in the question and its answer show what it is
+// about, so nothing needs tagging by hand when a movie is added.
+const plainWords=new Set(['The','Mr','Mrs','Dr','Young','Adult'])
+function topics(x){
+ if(!x.topics){
+  const text=x.text.replace(/^\S+/,'')+' '+x.choices[0]
+  const names=(text.match(/\p{Lu}[\p{L}ʻ]+|\d+/gu)||[]).filter(w=>!plainWords.has(w))
+  x.topics={names:[...new Set(names)],style:[x.type,x.text.split(' ').slice(0,2).join(' '),'movie '+x.m.id]}
+ }
+ return x.topics
+}
+const farApart=4
+// Pick the question whose names, style and movie have rested the longest for how
+// many are left. Earlier rounds count too, since he may switch question types.
+function pickNext(deck){
+ const known=new Map([...bank,...pool].map(x=>[x.key,x]))
+ const ago=new Map(),left=new Map()
+ save.recent.slice(-40).reverse().forEach((k,i)=>{
+  const x=known.get(k)
+  if(x)for(const t of [...topics(x).names,...topics(x).style])if(!ago.has(t))ago.set(t,i+1)
+ })
+ for(const x of deck)for(const t of [...topics(x).names,...topics(x).style])left.set(t,(left.get(t)||0)+1)
+ const rest=x=>Math.min(...topics(x).names.map(t=>ago.get(t)??Infinity))
+ function score(x){
+  let s=1
+  for(const t of [...topics(x).names,...topics(x).style]){
+   const n=left.get(t)
+   if(n<deck.length&&ago.has(t))s=Math.min(s,ago.get(t)*n/deck.length)
+  }
+  // Names matter most. A question about someone he just had only comes up last.
+  return s+Math.min(rest(x),farApart)
+ }
+ const best=items=>items.map(x=>[x,score(x)]).reduce((a,b)=>b[1]>a[1]?b:a)[0]
+ const order=new Map(save.recent.map((k,i)=>[k,i]))
+ // Oldest first, so the ones he had longest ago win a tie.
+ function longestAgo(){
+  const seen=deck.filter(x=>order.has(x.key)).sort((a,b)=>order.get(a.key)-order.get(b.key))
+  return best(seen.slice(0,Math.ceil(seen.length/2)))
+ }
+ const unseen=deck.filter(x=>!order.has(x.key))
+ if(unseen.length){
+  const fresh=best(mix(unseen))
+  if(rest(fresh)>=farApart||unseen.length===deck.length)return fresh
+  // Only the same few names are new. Space them out with ones he has had.
+  const old=longestAgo()
+  return rest(old)>rest(fresh)?old:fresh
+ }
+ return longestAgo()
+}
 function next(){
  if(position+1<trail.length)return revisit(position+1)
  const deck=remaining(pool)
  if(!deck.length)return roundComplete()
- const seen=new Set(save.recent),unseen=deck.filter(x=>!seen.has(x.key))
- if(unseen.length)q=mix(unseen)[0]
- else{
-  const index=new Map(save.recent.map((k,i)=>[k,i]))
-  q=deck.reduce((a,b)=>index.get(a.key)<index.get(b.key)?a:b)
- }
+ q=pickNext(deck)
  save.recent=[...save.recent.filter(x=>x!=q.key),q.key].slice(-bank.length)
  persist()
  options=mix([q.choices[0],...mix(q.choices.slice(1)).slice(0,3)])
