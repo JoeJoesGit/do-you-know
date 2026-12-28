@@ -95,7 +95,7 @@ function tileFor(m,group){
 let filter='All',query='',previous=0
 function pick(back=false,shelf='All'){
  if(!back){query='';previous=0;filter=shelf}
- page(`<h1>Pick a Movie</h1><input id="search" placeholder="Movie or character" aria-label="Movie or character" oninput="showMovies()"><div class="row" id="filters"></div><div id="latestMix"></div><div id="askRow">${askButton()}</div><div class="list" id="movies"></div>`)
+ page(`${askButton()}<h1>Pick a Movie</h1><input id="search" placeholder="Movie or character" aria-label="Movie or character" oninput="showMovies()"><div class="row" id="filters"></div><div id="latestMix"></div><div class="list" id="movies"></div>`)
  $('search').value=query
  showMovies()
  window.scrollTo(0,previous)
@@ -127,7 +127,6 @@ function showMovies(){
  const sorted=[...tiles].sort((a,b)=>a.name.localeCompare(b.name))
  const html=sorted.map(x=>x.entries?tileFor(x.entries.find(m=>m.name===x.name)||x.entries[0],x.id):tileFor(x))
  $('movies').innerHTML=html.join('')||'<div style="grid-column:1/-1"><p>Try another title.</p>'+askButton(query.trim())+'</div>'
- $('askRow').hidden=!tiles.size
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('#movies .movie'))previous=scrollY
