@@ -683,3 +683,323 @@ What is Vandevere’s amusement park called?Dreamland/Wonder World/Fun City/Star
 What does Colette perform on high above the crowd?A trapeze/A tightrope/A trampoline/A balance beam
 Which country do Dumbo and his mother return to?India/Brazil/Australia/Canada
 `)
+
+stories("Astro Boy (2009)", ["Wikipedia", "https://en.wikipedia.org/wiki/Astro_Boy_(film)#Plot"], `
+Where does Metro City float?Above Earth/Inside a volcano/Under the sea/Around the moon
+What color is the energy core that powers Astro?Blue/Red/Green/Yellow
+Whose memories does Dr. Tenma give his new robot?Toby’s/Cora’s/President Stone’s/Dr. Elefun’s
+Where does Astro wake up among discarded robots?A junkyard/A toy shop/A school/A museum
+Which animal does Trashcan act like?A dog/A horse/A cat/A monkey
+How does Astro get Zog working again?He shares his energy/He turns a key/He changes a tire/He replaces a wire
+`)
+
+stories("The Cat in the Hat (2003)", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Cat_in_the_Hat_(2003_film)#Plot"], `
+Which room must Sally and Conrad stay out of before the party?The living room/The kitchen/The bathroom/The attic
+What does Mrs. Kwan do before the Cat arrives?Falls asleep/Bakes cookies/Goes shopping/Makes a phone call
+What colors are the stripes on the Cat’s hat?Red and white/Blue and green/Black and yellow/Pink and purple
+Which pet objects to the Cat’s idea of fun?The fish/The hamster/The parrot/The rabbit
+Where do Thing 1 and Thing 2 pop out of?A red crate/A blue suitcase/A green cupboard/A yellow barrel
+What does the crab lock grab when Conrad opens it?The dog’s collar/The Cat’s bow tie/Sally’s sleeve/Conrad’s shoe
+`)
+
+stories("Jumanji: The Next Level", ["Wikipedia", "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level#Plot"], `
+Which holiday break brings the friends back together?Christmas/Thanksgiving/Easter/Halloween
+Who stays behind at first and asks Alex for help?Bethany/Fridge/Martha/Eddie
+Which relative of Spencer gets pulled into the game with Milo?His grandfather/His uncle/His brother/His cousin
+What treasure must the team get back from Jurgen?The Falcon Jewel/The Jaguar’s Eye/The Golden Crown/The Silver Sword
+Which birds chase the players in a stampede?Ostriches/Flamingos/Peacocks/Penguins
+What does the magic water let the players do?Switch bodies/Stop time/Read minds/Become invisible
+`)
+
+stories("Jumanji: Welcome to the Jungle", ["Wikipedia", "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle#Plot"], `
+What does the board game turn into for Alex?A video game/A puzzle book/A deck of cards/A toy train
+Why are the four students together after class?Detention/Band practice/A science fair/Drama club
+What must the players put back on the statue to break the curse?A jewel/A crown/A shield/A golden key
+What do the marks on the players’ arms count?Lives left/Coins earned/Miles traveled/Days passed
+What can Van Pelt control with his magic power?The animals/The weather/The rivers/The stars
+What kind of hideout does Alex show the group?A treehouse/A hotel/A castle/A lighthouse
+`)
+
+stories("Alvin and the Chipmunks", ["Wikipedia", "https://en.wikipedia.org/wiki/Alvin_and_the_Chipmunks_(film)#Plot"], `
+Where do the brothers live before their home gets cut down?In a fir tree/In an oak tree/In a palm tree/In an apple tree
+Which city are the brothers taken to?Los Angeles/Chicago/Boston/Seattle
+What does Dave dream of writing?Songs/Novels/News stories/Plays
+Which holiday do the brothers sing about when they practice with Dave?Christmas/Halloween/Easter/Thanksgiving
+What does Dave offer the brothers in return for performing?Food and a home/Bikes and helmets/Toys and games/Tickets and popcorn
+Why do the boys go quiet when Dave first asks them to perform for Ian?Stage fright/Sore throats/A secret promise/A missing drum
+`)
+
+stories("Alvin and the Chipmunks: The Squeakquel", ["Wikipedia", "https://en.wikipedia.org/wiki/Alvin_and_the_Chipmunks:_The_Squeakquel#Plot"], `
+Where is Dave performing when he gets hurt?Paris/Rome/Tokyo/Berlin
+Who looks after the boys once Aunt Jackie goes to the hospital?Toby/Ian/Claire/Dr. Rubin
+How do the girls get to Ian’s building?They mail themselves/They take a taxi/They ride bikes/They walk there
+What is the girls’ singing group called?The Chipettes/The Chippers/The Nutty Notes/The Tiny Trio
+What does the principal want to raise money for?Music classes/A swimming pool/A playground/New computers
+What team does Alvin join at school?Football/Baseball/Basketball/Hockey
+`)
+
+stories("Alvin and the Chipmunks: Chipwrecked", ["Wikipedia", "https://en.wikipedia.org/wiki/Alvin_and_the_Chipmunks:_Chipwrecked#Plot"], `
+What kind of vacation does Dave take the singers on?A cruise/A camping trip/A ski trip/A safari
+What bird does Ian dress up as?A pelican/A parrot/A penguin/A puffin
+What carries the kids out to sea in the wind?A kite/A balloon/A parachute/A sailboat
+What bites Simon and changes how he acts?A spider/A snake/A mosquito/A lizard
+What does Simon find behind the waterfall and give to Jeanette?A gold bracelet/A silver ring/A pearl necklace/A diamond crown
+Why do the kids start making a raft?They spot an active volcano/They see a passing ship/They want to go fishing/They plan a race
+`)
+
+stories("Cloudy with a Chance of Meatballs 2", ["Wikipedia", "https://en.wikipedia.org/wiki/Cloudy_with_a_Chance_of_Meatballs_2#Plot"], `
+Who hires Flint after the big food storm?Chester V/Brent/Earl/Manny
+What does Flint’s machine start making this time?Living food creatures/Talking cars/Flying robots/Giant toys
+How does Flint’s dad take the group back to the island?By fishing boat/By helicopter/By submarine/By hot air balloon
+Which food does Tim make friends with?Pickles/Carrots/Olives/Peas
+What kind of animal is Barb?An orangutan/A gorilla/A lemur/A chimpanzee
+What does Sam report on for a living?The weather/Sports/Fashion/Music
+`)
+
+stories("Night at the Museum", ["Wikipedia", "https://en.wikipedia.org/wiki/Night_at_the_Museum#Plot"], `
+What job does Larry take at the museum?Night guard/Tour guide/Gift shop clerk/Art teacher
+What does Dexter take from Larry after ruining the instructions?His keys/His shoes/His wallet/His lunch
+What does the big stone head like to chew?Gum/Carrots/Popcorn/Crackers
+What brings the exhibits to life each night?A golden tablet/A silver bell/A magic clock/A painted shield
+`)
+
+stories("Night at the Museum: Battle of the Smithsonian", ["Wikipedia", "https://en.wikipedia.org/wiki/Night_at_the_Museum:_Battle_of_the_Smithsonian#Plot"], `
+Who calls Larry to warn him about the trouble at the Smithsonian?Jedediah/Teddy/Nick/Cecil
+Which animal takes the magic tablet to the Smithsonian?A monkey/A lion/A horse/An elephant
+Where do Larry and Amelia hide from the soldiers?Inside a photograph/Inside a piano/Inside a submarine/Inside a tent
+What does Kahmunrah trap the tiny cowboy in?An hourglass/A snow globe/A bottle/A birdcage
+`)
+
+stories("Night at the Museum: Secret of the Tomb", ["Wikipedia", "https://en.wikipedia.org/wiki/Night_at_the_Museum:_Secret_of_the_Tomb#Plot"], `
+Which country is the tablet first found in?Egypt/Italy/China/Peru
+Who does the new caveman think Larry is?His father/His brother/His teacher/His son
+Which museum does Larry visit with Nick?The British Museum/The Louvre/The Prado/The Smithsonian
+What does Lancelot think he has found when he takes the tablet?The Holy Grail/A treasure map/A secret door/A royal crown
+Where does Tilly lock Larry and Laaa?The staff break room/The gift shop/The ticket booth/The basement
+What gives the tablet its power back?Moonlight/Firelight/Sunlight/Lightning
+`)
+
+stories("The Greatest Showman", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Greatest_Showman#Plot"], `
+What was Barnum’s father’s job?Tailor/Baker/Carpenter/Barber
+What do the girls suggest adding to their dad’s quiet museum?Something alive/More paintings/More statues/Bigger signs
+What does Anne swing on in the show?A trapeze/A giant bell/A rope ladder/A tire swing
+Which queen does the troupe meet?Queen Victoria/Queen Elizabeth/Queen Anne/Queen Mary
+What does Barnum use to house the show when he starts again?A big tent/A train station/A palace/A ship
+How does Barnum arrive at his daughters’ dance recital?On an elephant/On a bicycle/In a carriage/On a horse
+`)
+
+stories("Open Season 2", ["Wikipedia", "https://en.wikipedia.org/wiki/Open_Season_2#Plot"], `
+What does Elliot accidentally crack before the wedding?His antlers/His glasses/His front tooth/His hoof
+Who is Elliot getting ready to marry?Giselle/Bobbie/Maria/Rosie
+What does Mr. Weenie follow away from the forest?A trail of dog biscuits/A row of flags/A line of ants/A string of lights
+Who leads the forest friends on their rescue mission?Boog/Ian/Fifi/Bob
+What does Buddy try to take off Mr. Weenie?A collar/A leash/A sweater/A muzzle
+Where are the owners taking their pets for a holiday?Pet Paradiso/Puppy Palace/Bone Beach/Paw Park
+`)
+
+stories("Open Season 3", ["Wikipedia", "https://en.wikipedia.org/wiki/Open_Season_3#Plot"], `
+What does Boog want to do with his friends when he wakes up in spring?Take a trip/Build a dam/Plant a garden/Start a band
+Where does Boog meet his look-alike?At a circus/At a zoo/At a school/At a ski lodge
+What does Doug want to be in the forest?King/Teacher/Chef/Doctor
+What does Boog ride that gives away who he is to Ursa?A unicycle/A skateboard/A scooter/A motorcycle
+How do Mr. Weenie and his friends spot Boog from far away?In a TV ad/In a newspaper/In a photo album/On a billboard
+What do the pets use to get away after being caught?An RV/A train/A boat/A tractor
+`)
+
+stories("Toy Story of Terror!", ["Wikipedia", "https://en.wikipedia.org/wiki/Toy_Story_of_Terror!#Plot"], `
+Who are Bonnie and her mom on their way to visit?Bonnie’s grandma/Bonnie’s teacher/Bonnie’s uncle/Bonnie’s cousin
+Why do they have to stop for the night?A flat tire/A snowstorm/A closed bridge/An empty gas tank
+What are the toys doing in the trunk?Watching a movie/Playing cards/Telling jokes/Building a fort
+Which toy disappears first at the motel?Mr. Potato Head/Buzz Lightyear/Jessie/Rex
+What kind of animal is Mr. Jones?An iguana/A snake/A turtle/A gecko
+Why does the motel manager collect other people’s toys?To sell them online/To open a museum/To give them to his son/To fix broken parts
+`)
+
+stories("Toy Story That Time Forgot", ["Wikipedia", "https://en.wikipedia.org/wiki/Toy_Story_That_Time_Forgot#Plot"], `
+What does Trixie wish Bonnie would let her be at playtime?A dinosaur/A princess/A teacher/A puppy
+Which holiday has just passed when Bonnie visits Mason?Christmas/Easter/Halloween/Thanksgiving
+What do the kids play with instead of the toys at first?A video game/A puzzle/A deck of cards/A train set
+What is the big new toy set in Mason’s playroom called?Battlesaurs/Space Rangers/Dragon Knights/Jungle Giants
+Which two friends get taken prisoner while Trixie and Rex get ready to fight?Woody and Buzz/Jessie and Bullseye/Hamm and Slinky/Barbie and Ken
+Who finally switches off the game so the children notice the toys?Reptillus Maximus/The Cleric/Angel Kitty/Bonnie
+`)
+
+stories("The Emoji Movie", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Emoji_Movie#Plot"], `
+What is the city inside Alex’s phone called?Textopolis/Pixel Park/Icon Island/Message Town
+What makes Gene different from most other emojis?He can make many faces/He can stop time/He can change size/He can fly
+Who is Alex trying to send a message to when things go wrong?Addie/Mary/Smiler/Jailbreak
+Who rescues Gene from the bots before they go looking for a hacker?Hi-5/Mel/Alex/Smiler
+Which game do the three friends escape into before the dance app?Candy Crush/Angry Birds/Fruit Ninja/Cut the Rope
+What does Jailbreak reveal she really is?A princess/A pirate/A nurse/A detective
+`)
+
+stories("Charlotte's Web (2006)", ["Wikipedia", "https://en.wikipedia.org/wiki/Charlotte's_Web_(2006_film)#Plot"], `
+What does Fern name the little pig she saves?Wilbur/Samuel/Homer/Golly
+Where does Fern hide her new pet at school?In her desk/In her locker/In a lunchbox/In a coat pocket
+What kind of animal is Templeton?A rat/A rabbit/A squirrel/A mole
+How does Charlotte show the farmers that her friend is special?Weaves words in her web/Writes in the mud/Draws on the barn/Sings to the family
+What prize does the little pig receive at the fair?A bronze medal/A blue ribbon/A gold cup/A silver crown
+What does the little pig bring home from the fair with a friend’s help?Charlotte’s egg sac/A sack of corn/A basket of apples/A box of toys
+`)
+
+stories("Barnyard", ["Wikipedia", "https://en.wikipedia.org/wiki/Barnyard_(film)#Plot"], `
+When do the farm animals act like people?When humans aren’t looking/When the farmer calls/Only at sunrise/Only in winter
+What kind of animal is Pip?A mouse/A rabbit/A squirrel/A hamster
+Why does Otis ask his dad to take his turn on watch?To go to a party/To take a nap/To enter a race/To visit the city
+What does Ben say he saw the stars do when he found Otis?Dance/Turn green/Disappear/Fall into a pond
+What do the animals ride home after facing the coyotes?Motorcycles/Tractors/Bicycles/Horses
+Who is Daisy’s new calf named after?Otis’s dad/The farmer/Otis’s best friend/The mailman
+`)
+
+stories("An Extremely Goofy Movie", ["Wikipedia", "https://en.wikipedia.org/wiki/An_Extremely_Goofy_Movie#Plot"], `
+Why does Goofy go back to college?He needs a degree/He wants to teach/He won a scholarship/He wants to coach
+What sport brings Max to Bradley’s attention?Skateboarding/Swimming/Tennis/Basketball
+Why does Max turn down Bradley’s invitation?His friends can’t join/He has to move away/He has a new job/He dislikes sports
+What job does Sylvia have on campus?Librarian/Coach/Nurse/Cook
+What does Bradley use to shine light in Max’s eyes?A pocket mirror/A flashlight/A camera/A laser pointer
+What does Goofy overhear the Gammas planning to do?Cheat in the games/Cancel the games/Change their name/Switch schools
+`)
+
+stories("A Goofy Movie", ["Wikipedia", "https://en.wikipedia.org/wiki/A_Goofy_Movie#Plot"], `
+Which pop star does Max copy at the school assembly?Powerline/Powerhouse/Lightning/Flash
+Who does Max invite to watch the concert on TV with him?Roxanne/Stacey/Goofy/Pete
+What does Goofy want to do with Max at Lake Destiny?Go fishing/Go skiing/Go sailing/Go skating
+Who turns up at camp and keeps the Goofs in their car overnight?Bigfoot/Principal Mazur/Donald Duck/Mickey Mouse
+What does Max secretly change while his dad sleeps?The route on the map/The time on the clock/The car’s color/The radio station
+Where does the runaway car take Max and Goofy?Down a river/Through a tunnel/Into a cornfield/Across a glacier
+`)
+
+stories("Woody Woodpecker (2017)", ["Wikipedia", "https://en.wikipedia.org/wiki/Woody_Woodpecker_(2017_film)#Plot"], `
+What does Lance plan to build in the forest?A house/A hotel/A factory/A theater
+Who left Lance the land near the Canadian border?His grandfather/His sister/His uncle/His mother
+What is Samantha’s job?Park ranger/School nurse/News reporter/Shopkeeper
+What snack does Tommy share with Woody when they meet?Peanut butter cookies/Chocolate muffins/Apple slices/Cheese crackers
+What does Woody want every day in return for letting the builders work?Food/Money/Music/New tools
+What does Woody play at the Firefly Festival?Drums/Guitar/Piano/Trumpet
+`)
+
+stories("The Little Rascals", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Little_Rascals_(film)#Plot"], `
+Who is president of the boys’ club?Spanky/Alfalfa/Waldo/Butch
+What do the boys call their first racing kart?The Blur/The Comet/The Rocket/The Flash
+What happens to the clubhouse when the boys try to split up the couple?It burns down/It blows away/It floods/It rolls downhill
+What kind of dance is Darla practicing when Alfalfa visits?Ballet/Tap/Hula/Salsa
+What do the boys need to buy to rebuild their clubhouse?Lumber/Bricks/Steel beams/Stone blocks
+Who steals the boys’ first racer?Butch and Woim/Porky and Buckwheat/Alfalfa and Waldo/Stymie and Darla
+`)
+
+stories("The Smurfs", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Smurfs_(film)#Plot"], `
+What opens a way from the Smurfs’ world into ours?A blue moon/A shooting star/A rainbow/A lightning bolt
+Which city do the Smurfs land in?New York/Paris/Chicago/Seattle
+How does Patrick bring Clumsy home without knowing it?In a box/In a pocket/In a backpack/In a hat
+What does Gargamel grab to catch the Smurfs in the toy store?A leaf blower/A butterfly net/A fishing rod/A toy truck
+What helps Gargamel escape from jail?A swarm of flies/A flock of birds/A team of mice/A line of ants
+What does Papa use to work out when the Smurfs can go home?A toy telescope/A compass/A stopwatch/A magnifying glass
+`)
+
+stories("The Smurfs 2", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Smurfs_2#Plot"], `
+What are the Smurfs secretly planning for Smurfette?A surprise party/A camping trip/A race/A parade
+Which famous landmark does Gargamel use to open a portal?The Eiffel Tower/Big Ben/The Statue of Liberty/The Leaning Tower of Pisa
+What does Gargamel call Vexy and Hackus as a pair?The Naughties/The Sneakies/The Grumblers/The Tricksters
+What color are the two troublemakers before they become Smurfs?Gray/Green/Purple/Orange
+Why does Gargamel send Vexy through the opening instead of going himself?He is too big/He is asleep/He is lost/He is too cold
+What gift does Gargamel offer Smurfette at the hotel?A tiny dragon wand/A gold necklace/A silver mirror/A toy castle
+`)
+
+stories("Harry and the Hendersons", ["Wikipedia", "https://en.wikipedia.org/wiki/Harry_and_the_Hendersons#Plot"], `
+What kind of trip have the Hendersons just been on when they meet Harry?Camping/Skiing/Sailing/Sightseeing in a city
+Which city are the Hendersons driving home to?Seattle/Boston/Miami/Dallas
+Where does George put Harry for the drive home?On the car roof/In the back seat/In the trunk/In a trailer
+Where does George find Harry inside the house that night?The kitchen/The bathroom/The attic/The basement
+What does George use to try to get Harry back into the car?Food/A whistle/A flashlight/A blanket
+Where has George already met the expert who comes to dinner?At a museum/At a bank/At a school/At a gas station
+`)
+
+stories("Anastasia", ["Wikipedia", "https://en.wikipedia.org/wiki/Anastasia_(1997_film)#Plot"], `
+Who gives little Anastasia a necklace at the ball?Her grandmother/Her sister/Her father/Her aunt
+How does a servant boy help the two royals escape the palace?Opens a hidden door/Lowers a rope/Builds a raft/Digs a tunnel
+What name does Anastasia go by when she leaves the orphanage?Anya/Sophie/Marie/Tatiana
+What does the young traveler name her puppy?Pooka/Bartok/Vlad/Dimitri
+Which city is named on the necklace?Paris/London/Rome/Vienna
+What sort of animal is Rasputin’s helper Bartok?A bat/A raven/A rat/A lizard
+`)
+
+stories("The Tale of Despereaux", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Tale_of_Despereaux_(film)#Plot"], `
+What food is the kingdom of Dor famous for?Soup/Pie/Cheese/Bread
+Which part of Despereaux is unusually big when he is born?His ears/His paws/His nose/His teeth
+What would Despereaux rather do with books than chew them?Read them/Hide them/Paint them/Stack them
+Who does Despereaux promise to tell the end of a story to?Princess Pea/King Philip/Chef Andre/Roscuro
+Why does the mouse council send Despereaux away?He is too brave/He steals food/He sleeps in class/He breaks a window
+What color is the thread used to lower Despereaux into the dungeon?Red/Blue/Yellow/Green
+`)
+
+stories("An American Tail", ["Wikipedia", "https://en.wikipedia.org/wiki/An_American_Tail#Plot"], `
+What does Papa believe America has none of?Cats/Birds/Dogs/Horses
+What separates Fievel from his family on the voyage?A thunderstorm/A pirate attack/A thick fog/A broken anchor
+What does Fievel float in to reach New York?A bottle/A bucket/A shoe/A basket
+What kind of bird is Henri?A pigeon/A seagull/A sparrow/A parrot
+Which guard makes friends with Fievel and lets him go?Tiger/Warren/Tony/Henri
+What do the mice build to chase their enemies away?A giant mechanical mouse/A huge wooden dog/A noisy toy train/A wind-up lion
+`)
+
+stories("An American Tail: Fievel Goes West", ["Wikipedia", "https://en.wikipedia.org/wiki/An_American_Tail:_Fievel_Goes_West#Plot"], `
+What does Tanya dream of becoming?A singer/A painter/A teacher/A doctor
+What is the cowboy mouse who talks the families into moving?A puppet/A statue/A wind-up toy/A shadow
+How does the family travel west from the city?By train/By stagecoach/By ship/By balloon
+Where does Chula leave Fievel all alone?In the desert/In a forest/On an island/In a cave
+What town does the family move to?Green River/Red Rock/Silver Creek/Gold Canyon
+What carries Fievel the last part of the way to town?A tumbleweed/A wagon/A kite/A log
+`)
+
+stories("The Jungle Book (2016)", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Jungle_Book_(2016_film)#Plot"], `
+Which animals raise Mowgli as one of their own?Wolves/Tigers/Elephants/Monkeys
+Where does Bagheera plan to take Mowgli for safety?The man-village/A desert island/A snowy mountain/A hidden palace
+How does Kaa show Mowgli a memory from when he was a baby?She hypnotizes him/She draws him a picture/She sings him a song/She shows him a mirror
+What does Mowgli collect to thank Baloo for saving him?Honey/Mangoes/Coconuts/Bananas
+What does Mowgli use to pull the baby elephant out of a ditch?Vines/A ladder/A net/A blanket
+What do the animals mean when they talk about the red flower?Fire/Sunset/Lightning/Lava
+`)
+
+stories("Antz", ["Wikipedia", "https://en.wikipedia.org/wiki/Antz#Plot"], `
+Who does Z work with before he joins the army?The digging crew/The palace guards/The royal cooks/The flying scouts
+What do Z and Princess Bala do together the night they meet?Dance/Swim/Race/Play cards
+Who agrees to trade places with Z?Weaver/Cutter/Mandible/Chip
+What sticks the two travelers to the bottom of a shoe?Chewing gum/Honey/Glue/Sticky tape
+What turns out to be the real Insectopia?A trash can/A picnic basket/A flowerpot/A candy shop
+What starts filling the new tunnel as the ants finish digging?Water/Sand/Leaves/Snow
+`)
+
+stories("Chicken Little", ["Wikipedia", "https://en.wikipedia.org/wiki/Chicken_Little_(2005_film)#Plot"], `
+How does Chicken Little warn the town at the start?Rings the school bell/Blows a trumpet/Beats a drum/Turns on a siren
+What does Chicken Little’s dad think fell from the tree?An acorn/A nest/A leaf/A pine cone
+What does Fish wear to help him breathe on land?A water-filled helmet/A wet scarf/A magic necklace/A special backpack
+Which sport does Chicken Little play to make his dad proud?Baseball/Soccer/Hockey/Football
+Where does the strange piece of sky really belong?On a spaceship/On a clock tower/On a weather balloon/On an airplane
+What crop do the friends run through to escape the aliens?Corn/Wheat/Pumpkins/Carrots
+`)
+
+stories("Rock Dog", ["Wikipedia", "https://en.wikipedia.org/wiki/Rock_Dog#Plot"], `
+What does Bodi’s dad expect him to do when he grows up?Guard the village/Run a bakery/Teach school/Drive a taxi
+Which animals dress up to look like guard dogs?Sheep/Goats/Rabbits/Foxes
+What falls from a plane and lets Bodi hear rock music?A radio/A record player/A phone/A television
+What instrument does Bodi make by changing an old one?A guitar/A flute/A trumpet/A violin
+How does Bodi travel to the city?By bus/By train/By bicycle/By plane
+Who does Bodi hope will give him lessons at the mansion?Angus Scattergood/Fleetwood Yak/Germur/Linnux
+`)
+
+stories("Peter Rabbit", ["Wikipedia", "https://en.wikipedia.org/wiki/Peter_Rabbit_(film)#Plot"], `
+How is Benjamin related to Peter?His cousin/His brother/His uncle/His nephew
+What do the rabbits sneak into Mr. McGregor’s garden to take?Vegetables/Easter eggs/Sandwiches/Biscuits
+What does Bea enjoy doing?Painting pictures/Making pottery/Writing songs/Baking pies
+What does Peter go back to get after leaving it in the garden?His jacket/His shoes/His hat/His scarf
+Which department does Thomas work in at Harrods?Toys/Furniture/Shoes/Sports
+What gift from Bea does Thomas drop into the river?Binoculars/A watch/A camera/A compass
+`)
+
+stories("The Polar Express", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Polar_Express_(film)#Plot"], `
+Where is the train headed on Christmas Eve?The North Pole/The South Pole/New York/London
+How does the boy stop the train so Billy can get on?Pulls the emergency brake/Waves a red flag/Blows the whistle/Blocks the tracks
+What warm drink do the children get on board?Hot chocolate/Apple cider/Tea/Warm milk
+What blows away when the boy tries to give it back to the girl?Her ticket/Her scarf/Her hat/Her glove
+Which animals are standing on the tracks before the steep hill?Caribou/Moose/Polar bears/Wolves
+Why does the boy lose his gift on the way home?His pocket has a hole/He trades it for a toy/He leaves it on a seat/He drops it out a window
+`)
