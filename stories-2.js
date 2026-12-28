@@ -488,11 +488,11 @@ What does Shredder wear over his mouth?A metal mask/A red scarf/A leather strap/
 
 stories("All Grown Up!", ["Wikipedia", "https://en.wikipedia.org/wiki/All_Grown_Up!"], `
 What hobby does Tommy take up as he gets older?Making movies/Collecting stamps/Fixing cars/Playing drums
-What color is Dil’s hair?Red/Black/Purple/Green
+What color is Dil’s hair?Orange/Black/Purple/Green
 Which talent does Susie work hard at?Singing/Skating/Swimming/Juggling
 Which sport does Lil love to play?Soccer/Hockey/Tennis/Baseball
 Who is Phil’s twin?Lil/Kimi/Susie/Angelica
-Who is Chuckie’s younger sister?Kimi/Angelica/Susie/Lil
+Who is Chuckie’s younger stepsister?Kimi/Angelica/Susie/Lil
 `)
 
 stories("The Lion King 1½", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Lion_King_1%C2%BD"], `
@@ -900,7 +900,7 @@ stories("The Smurfs 2", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Smurfs_
 What are the Smurfs secretly planning for Smurfette?A surprise party/A camping trip/A race/A parade
 Which famous landmark does Gargamel use to open a portal?The Eiffel Tower/Big Ben/The Statue of Liberty/The Leaning Tower of Pisa
 What does Gargamel call Vexy and Hackus as a pair?The Naughties/The Sneakies/The Grumblers/The Tricksters
-What color are the two troublemakers before they become Smurfs?Gray/Green/Purple/Orange
+What does the secret formula turn the Naughties into?Real Smurfs/Tiny frogs/Stone statues/Little birds
 Why does Gargamel send Vexy through the opening instead of going himself?He is too big/He is asleep/He is lost/He is too cold
 What gift does Gargamel offer Smurfette at the hotel?A tiny dragon wand/A gold necklace/A silver mirror/A toy castle
 `)
