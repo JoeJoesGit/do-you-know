@@ -31,7 +31,7 @@ function checkPanel(){
  <p>${q.m.name}</p><p>${q.text}</p>
  ${done?'<p>Game answer <strong>'+q.choices[0]+'</strong></p>':''}
  ${saved?'<p>'+(storageOK?'You can find this in Settings under Questions to check.':'Storage unavailable. Share it before leaving.')+'</p><div class="row"><button class="prime" onclick="sendFlags(true)">Share question</button><button onclick="undoFlag()">Undo flag</button></div><div id="shareStatus" role="status"></div>':
- '<div class="row"><button class="prime" onclick="flagTurn()">I think it’s wrong</button></div><p>Save it here to check later. Nothing gets sent.</p>'}
+ '<div class="row"><button class="prime" onclick="flagTurn()">I think it’s wrong</button></div><p>'+(sync?'Joe will take a look.':'Save it here to check later. Nothing gets sent.')+'</p>'}
  <button onclick="$('award').close()">Back to game</button>`)
 }
 function flagTurn(){

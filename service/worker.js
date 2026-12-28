@@ -1,0 +1,137 @@
+// Saves William's progress and feedback. Runs on Cloudflare Workers with a D1
+// database bound as DB and one secret, KEYS, such as "william:KEY test:KEY view:KEY".
+// See README.md beside this file. No keys or addresses belong in the repository.
+const site='https://joejoesgit.github.io'
+const tables=[
+ 'CREATE TABLE IF NOT EXISTS counts(player TEXT,device TEXT,kind TEXT,id TEXT,n INTEGER,PRIMARY KEY(player,device,kind,id)) WITHOUT ROWID',
+ 'CREATE TABLE IF NOT EXISTS marks(player TEXT,kind TEXT,id TEXT,at INTEGER,value TEXT,PRIMARY KEY(player,kind,id)) WITHOUT ROWID',
+ 'CREATE TABLE IF NOT EXISTS devices(player TEXT,device TEXT,seen INTEGER,PRIMARY KEY(player,device)) WITHOUT ROWID'
+]
+let ready
+function prepare(db){
+ ready??=db.batch(tables.map(sql=>db.prepare(sql))).catch(e=>{ready=null;throw e})
+ return ready
+}
+const keysOf=env=>Object.fromEntries(String(env.KEYS||'').trim().split(/\s+/).map(x=>x.split(':')))
+
+const text=(s,max)=>typeof s==='string'&&s.length<=max
+function validCounts(counts){
+ return counts&&typeof counts==='object'&&!Array.isArray(counts)&&Object.entries(counts).every(([k,n])=>/^[a-z]+\|/.test(k)&&k.length<600&&Number.isSafeInteger(n)&&n>=0&&n<1e9)
+}
+function validMarks(marks){
+ return Array.isArray(marks)&&marks.length<=5000&&marks.every(m=>text(m.kind,20)&&/^[a-z]+$/.test(m.kind)&&text(m.id,600)&&Number.isSafeInteger(m.at)&&text(m.value,60000))
+}
+
+// Every device only ever raises its own counts, so a repeated or late save
+// changes nothing and two devices cannot overwrite each other.
+async function saveProgress(request,env){
+ const body=await request.text()
+ if(body.length>3e6)return {status:413}
+ let data
+ try{data=JSON.parse(body)}catch{return {status:400}}
+ const player=Object.entries(keysOf(env)).find(([name,key])=>name!=='view'&&key&&key===data.key)?.[0]
+ if(!player)return {status:403}
+ const {device,counts={},marks=[]}=data
+ if(!text(device,40)||!/^[\w-]{8,}$/.test(device)||!validCounts(counts)||!validMarks(marks))return {status:400}
+ const db=env.DB
+ await prepare(db)
+ const work=data.look?[]:[db.prepare('INSERT INTO devices VALUES(?,?,?) ON CONFLICT DO UPDATE SET seen=excluded.seen').bind(player,device,Date.now())]
+ if(Object.keys(counts).length)work.push(db.prepare(`INSERT INTO counts
+  SELECT ?,?,substr(key,1,instr(key,'|')-1),substr(key,instr(key,'|')+1),value FROM json_each(?) WHERE true
+  ON CONFLICT DO UPDATE SET n=excluded.n WHERE excluded.n>n`).bind(player,device,JSON.stringify(counts)))
+ if(marks.length)work.push(db.prepare(`INSERT INTO marks
+  SELECT ?,value->>'kind',value->>'id',value->>'at',value->>'value' FROM json_each(?) WHERE true
+  ON CONFLICT DO UPDATE SET at=excluded.at,value=excluded.value WHERE excluded.at>at`).bind(player,JSON.stringify(marks)))
+ if(work.length)await db.batch(work)
+ if(!data.pull)return {status:200,body:{ok:true}}
+ // Only what the game shows: totals, bests, and which questions came up.
+ const [mine,others,shared]=await db.batch([
+  db.prepare("SELECT kind||'|'||id AS k,n FROM counts WHERE player=? AND device=? AND kind IN('w','m','t','b')").bind(player,device),
+  db.prepare("SELECT kind||'|'||id AS k,CASE kind WHEN 'b' THEN max(n) ELSE sum(n) END AS n FROM counts WHERE player=? AND device<>? AND kind IN('w','m','t','b','seen','right') GROUP BY kind,id").bind(player,device),
+  db.prepare("SELECT kind,id,at,value FROM marks WHERE player=? AND kind IN('like','flag','ask')").bind(player)
+ ])
+ const table=r=>Object.fromEntries(r.results.map(x=>[x.k,x.n]))
+ return {status:200,body:{ok:true,mine:table(mine),others:table(others),marks:shared.results}}
+}
+
+// Pages for the Google Sheet. Titles first, then one row per line.
+const pages={
+ days:[['Day','Minutes played','Times opened','Questions finished','Questions new to him','Failed saves'],
+  `SELECT id,round(sum(iif(kind='time',n,0))/60.0,1),sum(iif(kind='open',n,0)),sum(iif(kind='done',n,0)),sum(iif(kind='new',n,0)),sum(iif(kind='fail',n,0))
+   FROM counts WHERE player=?1 AND kind IN('time','open','done','new','fail') GROUP BY id ORDER BY id DESC`],
+ movies:[['Movie or show','Questions in the game','Questions he has had','Not seen yet','Times asked','Answered correctly','Needed another guess','Asked for the answer','Stars'],
+  `WITH played AS(SELECT substr(id,1,instr(id,'|')-1) movie,count(DISTINCT iif(kind='seen',id,NULL)) had,sum(iif(kind='seen',n,0)) seen,sum(iif(kind='right',n,0)) ok,sum(iif(kind='miss',n,0)) miss,sum(iif(kind='show',n,0)) shown
+    FROM counts WHERE player=?1 AND kind IN('seen','right','miss','show') GROUP BY 1),
+   stars AS(SELECT id movie,sum(n) n FROM counts WHERE player=?1 AND kind='m' GROUP BY id),
+   game AS(SELECT j.key movie,j.value total FROM marks,json_each(marks.value) j WHERE player=?1 AND marks.kind='bank')
+   SELECT g.movie,g.total,coalesce(had,0),max(0,g.total-coalesce(had,0)),coalesce(seen,0),coalesce(ok,0),coalesce(miss,0),coalesce(shown,0),coalesce(s.n,0)
+   FROM game g LEFT JOIN played p ON p.movie=g.movie LEFT JOIN stars s ON s.movie=g.movie ORDER BY 5 DESC,1`],
+ activities:[['Activity','Times started'],
+  "SELECT id,sum(n) FROM counts WHERE player=?1 AND kind='mode' GROUP BY id ORDER BY 2 DESC"],
+ questions:[['Movie or show','Question','Game answer','Times asked','Answered correctly','Needed another guess','Asked for the answer','Wrong answer he picked most'],
+  `WITH q AS(SELECT id,sum(iif(kind='seen',n,0)) seen,sum(iif(kind='right',n,0)) ok,sum(iif(kind='miss',n,0)) miss,sum(iif(kind='show',n,0)) shown
+    FROM counts WHERE player=?1 AND kind IN('seen','right','miss','show') GROUP BY id HAVING miss+shown>0),
+   picks AS(SELECT m.id,j.value pick,sum(c.n) n FROM marks m,json_each(m.value,'$.options') j JOIN counts c ON c.player=?1 AND c.kind='pick' AND c.id=m.id||'|'||j.value WHERE m.player=?1 AND m.kind='q' GROUP BY 1,2)
+   SELECT m.value->>'movie',m.value->>'text',m.value->>'answer',seen,ok,miss,shown,coalesce((SELECT pick||' ('||n||')' FROM picks WHERE picks.id=q.id ORDER BY n DESC LIMIT 1),'')
+   FROM q JOIN marks m ON m.player=?1 AND m.kind='q' AND m.id=q.id ORDER BY miss+shown DESC,1,2`],
+ reports:[['Date','Movie or show','Question','Game answer','His last wrong guess','Picture','Status'],
+  "SELECT value->>'$.report.date',value->>'$.report.movie',value->>'$.report.question',value->>'$.report.answer',value->>'$.report.picked',value->>'$.report.picture',iif(value->>'$.on','To check','Checked or taken back') FROM marks WHERE player=?1 AND kind='flag' ORDER BY value->>'$.on' DESC,at DESC"],
+ requests:[['Date','Movie he asked for'],
+  "SELECT value->>'date',value->>'text' FROM marks WHERE player=?1 AND kind='ask' ORDER BY at DESC"]
+}
+const stamp=ms=>ms?new Date(ms).toISOString().slice(0,16).replace('T',' ')+' UTC':'Never'
+async function summary(db,player){
+ const one=sql=>db.prepare(sql).bind(player)
+ const [a,b,c,d,e]=(await db.batch([
+  one("SELECT sum(iif(kind='w',n,0)) stars,count(DISTINCT iif(kind='seen',id,NULL)) had,max(iif(kind='time',id,NULL)) last FROM counts WHERE player=? AND kind IN('w','seen','time')"),
+  one('SELECT count(*) n,max(seen) seen FROM devices WHERE player=?'),
+  one("SELECT sum(j.value) n FROM marks,json_each(marks.value) j WHERE player=? AND marks.kind='bank'"),
+  one("SELECT round(sum(iif(kind='time',n,0))/60.0) minutes,sum(iif(kind='new',n,0)) fresh,count(DISTINCT iif(kind='time',id,NULL)) days FROM counts WHERE player=? AND kind IN('time','new') AND id>date('now','-7 days')"),
+  one("SELECT sum(kind='flag' AND value->>'$.on') flags,sum(kind='ask') asks FROM marks WHERE player=? AND kind IN('flag','ask')")
+ ])).map(r=>r.results[0])
+ const left=Math.max(0,(c.n||0)-a.had)
+ return [['What','Now'],['Stars',a.stars||0],['Last day he played',a.last||'Not yet'],['Game last checked in',stamp(b.seen)],
+  ['Days played, last 7 days',d.days],['Minutes played, last 7 days',d.minutes||0],
+  ['Questions in the game',c.n||0],['Questions he has not had yet',left],['New questions used, last 7 days',d.fresh||0],
+  ['Weeks until he has seen them all',d.fresh?Math.round(left/d.fresh):'Not enough play yet'],
+  ['Answers he says are wrong, to check',e.flags||0],['Movies he asked for',e.asks||0],['Devices connected so far',b.n],
+  ['This page made',stamp(Date.now())]]
+}
+const cell=v=>'"'+String(v??'').replace(/^(?=[=+@-]\D)/,"'").replaceAll('"','""').replace(/\s+/g,' ')+'"'
+const csv=rows=>rows.map(r=>r.map(cell).join(',')).join('\n')
+async function view(path,env){
+ const [,key,player,file='']=path.match(/^\/view\/([\w-]+)\/(\w+)\/(\w+)\.\w+$/)||[]
+ const keys=keysOf(env)
+ if(!keys.view||key!==keys.view||player==='view'||!keys[player])return new Response('Not found',{status:404})
+ await prepare(env.DB)
+ const headers={'content-type':'text/csv; charset=utf-8','cache-control':'no-store'}
+ if(file==='summary')return new Response(csv(await summary(env.DB,player)),{headers})
+ if(file==='backup'){
+  const all=await env.DB.batch(['counts','marks','devices'].map(t=>env.DB.prepare(`SELECT * FROM ${t} WHERE player=?`).bind(player)))
+  return Response.json({made:new Date(),player,counts:all[0].results,marks:all[1].results,devices:all[2].results},{headers:{'cache-control':'no-store'}})
+ }
+ const page=Object.hasOwn(pages,file)&&pages[file]
+ if(!page)return new Response('Not found',{status:404})
+ const rows=await env.DB.prepare(page[1]).bind(player).raw()
+ return new Response(csv([page[0],...rows]),{headers})
+}
+
+export default {
+ async fetch(request,env){
+  const {pathname}=new URL(request.url)
+  const origin=request.headers.get('origin')||''
+  const headers={'access-control-allow-origin':origin===site||/^http:\/\/localhost:\d+$/.test(origin)?origin:site,vary:'origin','cache-control':'no-store'}
+  try{
+   if(request.method==='POST'&&pathname==='/save'){
+    const {status,body={ok:false}}=await saveProgress(request,env)
+    return Response.json(body,{status,headers})
+   }
+   if(request.method==='GET'&&pathname.startsWith('/view/'))return await view(pathname,env)
+   if(pathname==='/')return new Response(env.DB&&env.KEYS?'Ready':'Not set up yet: '+[!env.DB&&'the database binding DB',!env.KEYS&&'the secret KEYS'].filter(Boolean).join(' and ')+' is missing')
+   return new Response('Not found',{status:404})
+  }catch(e){
+   console.error(e)
+   return Response.json({ok:false},{status:500,headers})
+  }
+ }
+}

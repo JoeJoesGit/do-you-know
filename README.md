@@ -2,11 +2,11 @@
 
 [Play on GitHub Pages](https://joejoesgit.github.io/do-you-know/)
 
-Open index.html directly to play locally. No build, services, accounts or API keys required. GitHub Pages publishes the main branch from the repository root.
+Open index.html directly to play locally. No build, accounts or API keys required. Saving online is optional and described below. GitHub Pages publishes the main branch from the repository root.
 
 Previous steps back through the current round and restores the original answer choices. Skip and Next follow that same path forward. A skipped question can still earn a star. Replaying an already credited turn cannot add to the score or trophies. Starting a new round clears this navigation history.
 
-After a guess or reveal, use Check this answer → I think it’s wrong. Settings → Questions to check lets you review, share or copy the list. Reports are stored locally and included in backups. Nothing is submitted to GitHub. Search YouTube opens results in a new tab with movie-specific search terms. Only the search terms go to YouTube, not the review list.
+After a guess or reveal, use Check this answer → I think it’s wrong. Settings → Questions to check lets you review, share or copy the list. Reports are stored locally and included in backups. Nothing is submitted to GitHub. On a device connected for online saving they are also sent to the family's own service. Search YouTube opens results in a new tab with movie-specific search terms. Only the search terms go to YouTube, not the review list.
 
 The root game uses the same save as the two former previews. Their links redirect here. The first build is archived in classic/.
 
@@ -39,9 +39,18 @@ This repository and its website are public, so posters, characters and film stil
 
 real.js uses the pictures and adds the Who Is This and Name That Scene rounds. Without pictures the game looks as it did before.
 
+## Saving online
+
+sync.js sends progress and feedback to a small Cloudflare service, service/worker.js, but only on devices that opened a private link once. Everyone else plays exactly as before and nothing leaves their device. service/README.md covers setup and what is collected. Keep the service address, keys and links out of this repository.
+
+- The game always saves on the device first. If the service cannot be reached, play goes on and the rest is sent later.
+- Each device keeps its own share of the stars, and the total is the sum. save.others holds the share from other devices.
+- A private link looks like `#save=address/key`. It can carry the pictures too: `#pictures=key&save=address/key`.
+- To count something new, call track(kind, id) and add a page or column in service/worker.js.
+
 ## Keeping progress
 
-Stars and medals live in the current browser on this site. Private browsing, clearing data or changing browsers can lose progress. Use My trophies → Save a copy and keep the JSON file somewhere safe. On another device use Settings → Load a copy. This keeps the higher value of each counter to avoid double counting. It does not synchronize devices. Do not commit save files.
+Stars and medals live in the current browser on this site. Private browsing, clearing data or changing browsers can lose progress. Use My trophies → Save a copy and keep the JSON file somewhere safe. On another device use Settings → Load a copy. This keeps the higher value of each counter to avoid double counting. Loading a copy does not synchronize devices. Do not commit save files.
 
 Settings → Choose pictures starts an optional picture round. Select a batch of your own pictures with character names matching the cast list. Matching ignores punctuation, case and spaces. Pictures stay in the current tab and are not uploaded.
 

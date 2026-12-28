@@ -99,6 +99,7 @@ function deal(name,items){
  return decks[name].pop()
 }
 function showStage(i,html){
+ if(i!==6||round.seconds==null)track('mode',i===7?'Did You Know?':programs[i][0])
  const bar=i===7?'<h2>Did You Know?</h2>':`<button class="small" onclick="shows()">‹ Shows</button><h2>${programs[i][0]}</h2>${i===6?'':`<button class="small" onclick="programs[${i}][3]()">Skip ›</button>`}`
  page(`<section id="studio"><div class="showbar">${bar}</div>
  <div id="set">${html}</div><div role="status" id="message"></div><div id="again"></div></section>`)

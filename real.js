@@ -118,7 +118,7 @@ new MutationObserver(changes=>{
 }).observe(document.body,{childList:true,subtree:true})
 
 function takeKey(){
- const sent=location.hash.match(/^#pictures=([\w-]{43})$/)?.[1]
+ const sent=location.hash.match(/[#&]pictures=([\w-]{43})(?=&|$)/)?.[1]
  if(sent){
   try{localStorage.setItem(pictureKey,sent)}catch{}
   // The address keeps the key: a home screen icon made now will carry it.
@@ -142,10 +142,11 @@ async function start(){
   document.head.append(css)
   await new Promise(resolve=>{
    const script=document.createElement('script')
-   script.src='game-shows.js?v=1'
+   script.src='game-shows.js?v=2'
    script.onload=script.onerror=resolve
    document.body.append(script)
   })
  }
  home()
+ startSaving()
 }
