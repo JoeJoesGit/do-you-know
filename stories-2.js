@@ -359,3 +359,327 @@ What job does the mayor give Rango?Sheriff/Banker/Doctor/Teacher
 What is the town running out of?Water/Gold/Grain/Firewood
 What do the bandits ride through the air?Bats/Hawks/Dragonflies/Butterflies
 `)
+
+stories("Grown Ups", ["Wikipedia", "https://en.wikipedia.org/wiki/Grown_Ups_(film)"], `
+Which sport do the friends play together as kids?Basketball/Football/Baseball/Hockey
+Where does Lenny rent a house for the weekend?By a lake/On a mountain/In a city/On a ranch
+Which holiday falls during the families’ weekend together?Fourth of July/Thanksgiving/New Year’s Day/Halloween
+What does Roxanne design?Clothes/Cars/Buildings/Gardens
+Where does Lenny want his boys to play?Outside/In the attic/In the basement/In the kitchen
+What do the kids use to make telephones?Cups and string/Boxes and tape/Cans and buttons/Forks and rubber bands
+`)
+
+stories("Grown Ups 2", ["Wikipedia", "https://en.wikipedia.org/wiki/Grown_Ups_2"], `
+What animal surprises Lenny in his bedroom?A deer/A moose/A raccoon/A fox
+What does Lenny use to lure the visitor outside?A stuffed toy/A bag of carrots/A whistle/A bowl of cereal
+What does Lenny drive the kids to school in?A school bus/A tractor/A fire truck/A taxi
+What dance does Becky perform at her recital?Ballet/Tap/Salsa/Hula
+What special day does Kurt remember that Deanne forgets?Their anniversary/A new house/A promotion/Their retirement
+What does Kurt suggest Lenny do to welcome summer?Throw a party/Go camping/Have a parade/Take a cruise
+`)
+
+stories("The Sheep Detectives", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Sheep_Detectives"], `
+What kind of books does George read to his flock?Mysteries/Cookbooks/Fairy tales/Travel guides
+Where does the flock live with George?On a farm/In a zoo/At a palace/On a ship
+Which season was the little lamb born in?Winter/Spring/Summer/Fall
+What can the sheep choose to do when something upsets them?Forget about it/Change color/Turn invisible/Stop time
+Where did George rescue Sebastian from?A carnival/A mine/A train station/A boat
+What is Tim’s job in the village?Police officer/School teacher/Bus driver/Shopkeeper
+`)
+
+stories("SpongeBob SquarePants (TV)", ["Wikipedia", "https://en.wikipedia.org/wiki/SpongeBob_SquarePants"], `
+What is SpongeBob’s usual job?Fry cook/Mail carrier/Bus driver/Bank teller
+Where does Patrick live?Under a rock/In a shell/In a lighthouse/Inside a ship
+What sound does Gary make?A meow/A bark/A moo/A chirp
+What does Sandy wear to breathe underwater?A diving suit/A raincoat/A life jacket/A cape
+What is the restaurant across from the Krusty Krab called?The Chum Bucket/The Coral Café/The Salty Spoon/The Sea Shack
+What does Mrs. Puff teach SpongeBob to drive?A boat/A train/A tractor/A plane
+`)
+
+stories("Leap! (US)", ["Wikipedia", "https://en.wikipedia.org/wiki/Ballerina_(2016_film)"], `
+What does Félicie dream of becoming?A ballerina/A painter/A doctor/A violinist
+Which city do the two friends run away to?Paris/Rome/London/Madrid
+What does Victor love to do?Invent things/Write poems/Paint portraits/Bake cakes
+Who lets Félicie stay with her after the guard catches her?Odette/Camille/Régine/The postman
+What does Camille throw out of the window?A music box/A doll/A mirror/A suitcase
+How does Félicie get into the school?She uses another girl’s name/She wins a raffle/She buys a ticket/She passes a written test
+`)
+
+stories("Happy Feet Two", ["Wikipedia", "https://en.wikipedia.org/wiki/Happy_Feet_Two"], `
+What does Erik have trouble doing at the start?Dancing/Swimming/Sleeping/Seeing
+What can Sven do that amazes the penguins?Fly/Turn invisible/Change color/Glow in the dark
+Who follows Will when he leaves the swarm?Bill/Ramón/Lovelace/Atticus
+What traps the penguins behind walls of ice?An iceberg/A ship/A volcano/A fishing net
+What food do Mumble and the kids bring to the trapped group?Fish/Berries/Seaweed/Seeds
+What makes the humans leave before they can help?A blizzard/A heat wave/An earthquake/A flood
+`)
+
+stories("Paul Blart: Mall Cop 2", ["Wikipedia", "https://en.wikipedia.org/wiki/Paul_Blart:_Mall_Cop_2"], `
+Which city does Paul visit for the convention?Las Vegas/Seattle/Miami/Boston
+Who travels with Paul on this trip?His daughter/His brother/His uncle/His cousin
+Which workers are meeting at the convention?Security guards/Doctors/Teachers/Firefighters
+What good news does Maya keep quiet at first?She got into college/She won a car/She got a puppy/She won a race
+Which instrument is a man playing while Paul faces a bird in the garden?Piano/Violin/Flute/Trumpet
+What do the thieves plan to replace with copies?Works of art/Gold medals/Old books/Rare coins
+`)
+
+stories("Paul Blart: Mall Cop", ["Wikipedia", "https://en.wikipedia.org/wiki/Paul_Blart:_Mall_Cop"], `
+What does Paul ride around the mall?A Segway/A skateboard/A bicycle/A scooter with pedals
+What does Paul want to be at the start?A state trooper/A firefighter/A baseball player/A lifeguard
+What does Stuart sell?Pens/Watches/Shoes/Cameras
+What do Paul and Leon eat in a contest?Nachos/Pies/Hot dogs/Pancakes
+What are the thieves dressed as when they start their plan?Santa’s helpers/Construction workers/Sports fans/Marching musicians
+What does Paul spot that tells him Amy is still inside?Her car/Her scarf/Her lunch bag/Her bike
+`)
+
+stories("The Simpsons", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Simpsons"], `
+Which town do the Simpsons live in?Springfield/Riverdale/Hill Valley/Bedrock
+Where does Homer usually work?A power plant/A bakery/A hospital/A toy factory
+What does Maggie often have in her mouth?A pacifier/A whistle/A spoon/A toothbrush
+Where does Bart write lines in the opening?On a chalkboard/On a sidewalk/On a fence/On a mirror
+What instrument does Lisa usually play?Saxophone/Trumpet/Violin/Harp
+What does the family try to sit on together in the opening?A couch/A bench/A swing/A rug
+`)
+
+stories("The Ant Bully", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Ant_Bully_(film)"], `
+What does Lucas take his anger out on in the yard?An anthill/A birdhouse/A mailbox/A picnic table
+What is Zoc’s special job?Wizard/Chef/Builder/Guard
+Where does Zoc put the potion while Lucas sleeps?In his ear/On his knee/On his toes/On his elbow
+What happens to Lucas after the potion works?He shrinks/He turns blue/He floats/He becomes invisible
+Who volunteers to train Lucas?Hova/The Queen/Steve/Tiffany
+What does Lucas use to drive away the wasps?A firecracker/A fan/A whistle/A bucket of sand
+`)
+
+stories("Planet 51", ["Wikipedia", "https://en.wikipedia.org/wiki/Planet_51"], `
+What color are the people who live on Planet 51?Green/Purple/Orange/Blue
+What is Chuck’s job back on Earth?Astronaut/Dentist/Reporter/Farmer
+Where does Lem work when he meets Chuck?A planetarium/A bakery/A bank/A train station
+What does Chuck need Lem’s help getting back to?His spacecraft/His submarine/His castle/His race car
+Which animal does Rover act like?A dog/A rabbit/A parrot/A snake
+What kind of shop does Skiff work in?Comic book shop/Flower shop/Furniture store/Shoe shop
+`)
+
+stories("Scooby-Doo (2002)", ["Wikipedia", "https://en.wikipedia.org/wiki/Scooby-Doo_(film)"], `
+What does the gang do after arguing at the start?Splits up/Starts a band/Opens a café/Goes camping
+What is the vacation spot called?Spooky Island/Ghost Mountain/Mystery Beach/Shadow Lake
+Who does Shaggy fall for on the trip?Mary Jane/Daphne/Velma/Luna
+What is Shaggy’s new friend allergic to?Dogs/Flowers/Dust/Peanuts
+Which old ride does the gang explore together?A haunted house/A Ferris wheel/A carousel/A log flume
+What shape is the strange object Daphne finds?A pyramid/A ball/A cube/A star
+`)
+
+stories("Scooby-Doo 2: Monsters Unleashed", ["Wikipedia", "https://en.wikipedia.org/wiki/Scooby-Doo_2:_Monsters_Unleashed"], `
+What is on display at the museum from the gang’s old cases?Monster costumes/Treasure maps/Secret letters/Gold coins
+Which two friends sneak out in disguise to question Wickles?Shaggy and Scooby/Fred and Velma/Daphne and Fred/Velma and Daphne
+Who does Velma have a crush on?Patrick/Wickles/Fred/Shaggy
+What does Wickles want to build at the old mines?An amusement park/A shopping mall/A sports stadium/A hotel
+Where does the gang hide when the monsters take over town?Their old clubhouse/A train station/A bakery/A treehouse
+What does the gang plan to change on the control panel?The wiring/The paint/The handle/The screen size
+`)
+
+stories("Teenage Mutant Ninja Turtles (1987 series)", ["Wikipedia", "https://en.wikipedia.org/wiki/Teenage_Mutant_Ninja_Turtles_(1987_TV_series)"], `
+Which city do the Turtles protect?New York/Chicago/Boston/Miami
+Where do the brothers live underground?In the sewers/In a coal mine/In a subway station/In a parking garage
+What strange stuff changes the brothers?Glowing ooze/Magic dust/Blue fog/Golden rain
+Who are the brothers named after?Artists/Astronauts/Kings/Explorers
+What is April’s job?News reporter/School nurse/Bus driver/Firefighter
+What does Shredder wear over his mouth?A metal mask/A red scarf/A leather strap/A black bandana
+`)
+
+stories("All Grown Up!", ["Wikipedia", "https://en.wikipedia.org/wiki/All_Grown_Up!"], `
+What hobby does Tommy take up as he gets older?Making movies/Collecting stamps/Fixing cars/Playing drums
+What color is Dil’s hair?Red/Black/Purple/Green
+Which talent does Susie work hard at?Singing/Skating/Swimming/Juggling
+Which sport does Lil love to play?Soccer/Hockey/Tennis/Baseball
+Who is Phil’s twin?Lil/Kimi/Susie/Angelica
+Who is Chuckie’s younger sister?Kimi/Angelica/Susie/Lil
+`)
+
+stories("The Lion King 1½", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Lion_King_1%C2%BD"], `
+What are Timon and Pumbaa doing as the story starts?Watching a movie/Playing cards/Cooking dinner/Building a raft
+What job does Timon have when he starts daydreaming?Keeping watch/Gathering food/Teaching the kids/Counting supplies
+Who tells Timon to look beyond what he sees?Rafiki/Uncle Max/Ma/Simba
+What landmark does Timon head toward on his journey?Pride Rock/A snowy peak/A volcano/A giant arch
+What do Ma and Uncle Max dig beneath the hyenas?Tunnels/A pond/A well/A moat
+Where does Timon catch up with Pumbaa and make peace?In the desert/In a swamp/In a cave/On an island
+`)
+
+stories("The Lion King II: Simba's Pride", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Lion_King_II:_Simba%27s_Pride"], `
+Who goes along to keep an eye on young Kiara?Timon and Pumbaa/Zazu and Rafiki/Nuka and Vitani/Simba and Nala
+Where does Kiara meet the other cub for the first time?The Outlands/A jungle/A beach/A mountaintop
+What do the cubs escape from in the river?Crocodiles/Hippos/Snakes/Sharks
+What does Simba think the cubs are doing when they play?Fighting/Hunting/Dancing/Sleeping
+Who rescues Kiara from the fire?Kovu/Scar/Nuka/Zazu
+What does Simba do for the Outsiders after the battle?Welcomes them back/Sends them away/Builds them a wall/Gives them a new island
+`)
+
+stories("The Lion King (2019)", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Lion_King_(2019_film)"], `
+Who holds up baby Simba for everyone to see?Rafiki/Zazu/Scar/Nala
+Where does Scar tempt the cubs to explore?An elephant graveyard/A waterfall/A sandy beach/A bamboo forest
+What animals stampede through the gorge?Wildebeest/Elephants/Zebras/Rhinos
+What does Hakuna Matata mean?No worries/Good morning/Be brave/Hurry home
+What does Nala ask grown-up Simba to do?Return home/Stay at the oasis/Find a new jungle/Look for treasure
+Where does Simba see his father’s spirit?In the night sky/In a cave/In the flames/In a tree
+`)
+
+stories("Gulliver's Travels (2010)", ["Wikipedia", "https://en.wikipedia.org/wiki/Gulliver%27s_Travels_(2010_film)"], `
+Where does Gulliver work at the newspaper?In the mailroom/In the kitchen/In the photo studio/At the front desk
+What does Darcy ask Gulliver to investigate?Missing ships/Hidden treasure/Strange lights/Lost cities
+What catches Gulliver while he sleeps at sea?A storm/A fishing net/A giant squid/A pirate crew
+What is the island where Gulliver washes up called?Lilliput/Neverland/Atlantis/Treasure Island
+How big are the islanders compared with Gulliver?Much smaller/Twice as tall/Just as tall/Ten times taller
+Where does Gulliver first meet Horatio?In a cave/In a garden/On a ship/At a ball
+`)
+
+stories("Sherlock Gnomes", ["Wikipedia", "https://en.wikipedia.org/wiki/Sherlock_Gnomes"], `
+Which city do the gnomes move to?London/Paris/Dublin/Rome
+What falls on Moriarty at the museum?A dinosaur skeleton/A giant clock/A marble statue/A chandelier
+What is Juliet busy fixing up when Gnomeo wants her attention?The garden/A car/A fountain pen/A bicycle
+How does Benny call Gnomeo to warn him?On a walkie-talkie/On a toy phone/With a drum/With a bell
+Where does Moriarty trap the missing gnomes for his big plan?Tower Bridge/Big Ben/London Zoo/Buckingham Palace
+What does Watson use to save Sherlock from falling?A hook in his cane/A fishing net/A parachute/A long scarf
+`)
+
+stories("Garfield and Friends", ["Wikipedia", "https://en.wikipedia.org/wiki/Garfield_and_Friends"], `
+What color is Garfield’s fur?Orange/Gray/White/Brown
+Which kitten often comes over to annoy Garfield?Nermal/Booker/Sheldon/Wade
+What does Liz do for a living?Vet/Teacher/Dentist/Chef
+Where do Orson and his friends live?On a farm/In a castle/At a zoo/On a boat
+What does Orson love to do on the farm?Read books/Race cars/Play drums/Build robots
+What does Wade wear around his middle?An inner tube/A tool belt/A scarf/A grass skirt
+`)
+
+stories("Garfield: The Movie", ["Wikipedia", "https://en.wikipedia.org/wiki/Garfield:_The_Movie"], `
+Why does Jon keep taking Garfield to the vet?To see Liz/To buy toys/To learn first aid/To visit a puppy
+How does Garfield feel when Odie first moves in?Jealous/Grateful/Relieved/Proud
+What does Odie do on stage that impresses Happy?Dances/Plays drums/Sings/Juggles
+What does Happy want Odie to appear on?Television/Radio/A cereal box/A postage stamp
+What does Garfield hit with a ball to start the big mess?A lamp/A mirror/A clock/A vase
+Who finds Odie after he runs away?Mrs. Baker/Jon/Liz/Happy
+`)
+
+stories("DuckTales (1987)", ["Wikipedia", "https://en.wikipedia.org/wiki/DuckTales_(1987_TV_series)"], `
+What does Donald join before leaving the boys with their uncle?The Navy/The circus/The fire department/The police
+What kind of hat does Scrooge usually wear?A top hat/A baseball cap/A cowboy hat/A straw hat
+What is Launchpad’s job?Pilot/Butler/Chef/Doctor
+Which coin does Magica keep trying to steal?The Number One Dime/A gold dollar/A lucky penny/A silver quarter
+Who leads the Beagle Boys on many of their schemes?Ma Beagle/Webby/Mrs. Beakley/Goldie
+How is Webby related to Mrs. Beakley?Her granddaughter/Her sister/Her aunt/Her cousin
+`)
+
+stories("Dinosaur", ["Wikipedia", "https://en.wikipedia.org/wiki/Dinosaur_(2000_film)"], `
+Where does Aladar hatch?On an island/In a desert/In a volcano/On a snowy peak
+What animals raise Aladar?Lemurs/Wolves/Monkeys/Elephants
+How does the family reach the mainland?They swim/They fly/They cross a bridge/They ride a raft
+Where is the herd trying to go?The Nesting Grounds/The Frozen Lake/The Great Valley/The Rocky Coast
+What do Aladar and Baylene dig for in the dry lake bed?Water/Eggs/Roots/Crystals
+Where does the group take shelter from the rain?In a cave/Under a tree/Behind a waterfall/Under a fallen log
+`)
+
+stories("Rugrats Go Wild", ["Wikipedia", "https://en.wikipedia.org/wiki/Rugrats_Go_Wild"], `
+Who does Tommy pretend to be on his make-believe safari?Nigel Thornberry/Stu Pickles/Chuckie Finster/Donnie Thornberry
+What tips the families’ boat over?A huge wave/A whale/A reef/A waterspout
+What do the families climb onto to stay afloat?A life raft/A surfboard/A log/A floating door
+Who do the grown-ups pick to lead them on the island?Betty/Stu/Didi/Chas
+What animal are the Thornberrys trying to film?A clouded leopard/A Bengal tiger/A giant panda/A mountain gorilla
+What does Eliza think Spike means by his babies at first?Puppies/Kittens/Baby birds/Baby monkeys
+`)
+
+stories("Rugrats in Paris: The Movie", ["Wikipedia", "https://en.wikipedia.org/wiki/Rugrats_in_Paris:_The_Movie"], `
+What is Stu asked to fix at the park?A Reptar robot/A roller coaster/A giant clock/A train
+What job does Coco want at the company?President/Costume designer/Tour guide/Singer
+Who overhears Coco telling her boss a lie?Angelica/Tommy/Chuckie/Phil
+In Kira’s story, who brings out Reptar’s gentle side?A princess/A wizard/A knight/A pirate
+What does Jean-Claude drive when he chases the babies?Robosnail/A race car/A steam train/A tank
+Who does Chas marry back home?Kira/Coco/Betty/Lulu
+`)
+
+stories("Bedknobs and Broomsticks", ["Wikipedia", "https://en.wikipedia.org/wiki/Bedknobs_and_Broomsticks"], `
+How many children come to stay with Miss Price?Three/Two/Four/Six
+What is Miss Price secretly learning to be?A witch/A pilot/A detective/A nurse
+What does Miss Price put her traveling spell on?A bedknob/A doorknob/A button/A teapot
+Which city do the children visit to find the professor?London/Paris/Rome/Berlin
+What pulls the bed out of the water?A bear/A lion/A seal/A monkey
+Which game does Mr. Browne referee?Soccer/Tennis/Baseball/Basketball
+`)
+
+stories("What's New, Scooby-Doo?", ["Wikipedia", "https://en.wikipedia.org/wiki/What%27s_New,_Scooby-Doo%3F"], `
+What does the gang travel around doing?Solving mysteries/Playing concerts/Entering races/Selling toys
+What breed of dog is Scooby?Great Dane/Beagle/Poodle/Boxer
+Which pair is always looking for something to eat?Shaggy and Scooby/Fred and Daphne/Velma and Fred/Daphne and Velma
+What does Fred like to build to catch the villains?Traps/Boats/Towers/Bridges
+What does Velma need to see clearly?Glasses/Binoculars/A telescope/A microscope
+Who is usually behind the monster mask?A person in disguise/A real ghost/A space alien/A talking animal
+`)
+
+stories("Scoob!", ["Wikipedia", "https://en.wikipedia.org/wiki/Scoob!"], `
+Where do young Shaggy and Scooby first become friends?Venice Beach/Central Park/Times Square/Mount Rushmore
+On which holiday do the five friends first get together?Halloween/Christmas/Thanksgiving/Easter
+What does the thief in the haunted house dress up as?A ghost/A witch/A vampire/A mummy
+Where do Shaggy and Scooby go after the meeting goes badly?A bowling alley/A skating rink/A movie theater/A swimming pool
+What special trick can the little robots do?Change shape/Read minds/Freeze time/Grow fur
+Who is Dick Dastardly trying to rescue?Muttley/Dynomutt/Fred/Blue Falcon
+`)
+
+stories("Surf's Up 2: WaveMania", ["Wikipedia", "https://en.wikipedia.org/wiki/Surf%27s_Up_2:_WaveMania"], `
+What does Cody teach the kids to do?Surf/Skate/Dive/Sail
+Who runs a rival school on the island?Tank/Chicken Joe/Paige/Hunter
+Why does Chicken Joe take a break from his world tour?To visit Pen Gu Island/To buy a boat/To open a restaurant/To write a book
+What is the team Cody has admired since childhood called?The Hang 5/The Wave Riders/The Big Splash/The Sea Stars
+What does Cody throw for his heroes at his home?A party/A contest/A concert/A parade
+Why is Mr. McMahon looking for a replacement?He is retiring/He is moving to a city/He is starting a band/He is joining another team
+`)
+
+stories("Babe: Pig in the City", ["Wikipedia", "https://en.wikipedia.org/wiki/Babe:_Pig_in_the_City"], `
+What is Farmer Hoggett trying to fix when he has an accident?A pump/A tractor/A fence/A barn door
+Why does Esme want Babe to perform at the fair?To save the farm/To buy a car/To pay for a party/To win a holiday
+Where do Babe and Esme stay after missing their flight?A hotel/A tent/A school/A houseboat
+What kind of act do the apes invite Babe to join?A clown act/A magic show/A puppet show/A juggling contest
+How does the dog Babe saves from the canal thank him?Offers to guard him/Brings him a medal/Finds him a boat/Teaches him to swim
+Which friend flies to the city to find Babe?Ferdinand/Rex/Duchess/Old Major
+`)
+
+stories("Hotel Transylvania 3: Summer Vacation", ["Wikipedia", "https://en.wikipedia.org/wiki/Hotel_Transylvania_3:_Summer_Vacation"], `
+How are the monsters traveling when Van Helsing finds them at the start?By train/By bus/By plane/By carriage
+Who plans the family vacation?Mavis/Drac/Johnny/Dennis
+What is the cruise ship called?Legacy/Harmony/Adventure/Starlight
+What job does Ericka have on board?Captain/Chef/Lifeguard/Magician
+How is Van Helsing related to Ericka?Her great-grandfather/Her younger brother/Her great-uncle/Her oldest son
+What does Johnny use to calm the Kraken?Upbeat music/A giant snack/A magic mirror/A bubble bath
+`)
+
+stories("Bambi II", ["Wikipedia", "https://en.wikipedia.org/wiki/Bambi_II"], `
+What season is it when the Great Prince starts caring for Bambi?Winter/Summer/Spring/Fall
+Who scares the groundhog back into his hole?Ronno/Thumper/Flower/Bambi
+Who picks Mena to take care of Bambi?Friend Owl/Ronno/Faline/Flower
+Which animal does Bambi run into while practicing being brave?A porcupine/A moose/A badger/A beaver
+What does Bambi leap over that impresses his dad?A deep ravine/A fallen tree/A high fence/A log pile
+What does Bambi get to join his father on as they grow closer?Forest patrols/Swimming lessons/Racing contests/Fishing trips
+`)
+
+stories("The Water Horse: Legend of the Deep", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Water_Horse:_Legend_of_the_Deep"], `
+Which lake does Angus live beside?Loch Ness/Lake Superior/Lake Tahoe/Lake Victoria
+What is Angus collecting when he finds something unusual in a tide pool?Seashells/Coins/Seaweed/Feathers
+What does the little creature hatch from?A large egg/A giant pearl/A round stone/A wooden box
+What does Angus name his new friend?Crusoe/Gulliver/Oliver/Nemo
+What job does Lewis come to do at the house?Handyman/Cook/Driver/Tutor
+How does Angus ride across the water with his new friend?On his back/In a rowboat/On a raft/In a basket
+`)
+
+stories("Pete's Dragon (2016)", ["Wikipedia", "https://en.wikipedia.org/wiki/Pete%27s_Dragon_(2016_film)"], `
+What animals chase Pete before the dragon saves him?Wolves/Bears/Wild boars/Cougars
+What color is the dragon’s fur?Green/Blue/Red/Purple
+Where does Pete get the idea for the name Elliot?His favorite book/A road sign/A song/A cereal box
+What is Grace’s job?Park ranger/Nurse/Teacher/Pilot
+What kind of home do Pete and Elliot share in the woods?A treehouse/A log cabin/A tent/A cave
+Who does Elliot carry to safety when the bridge breaks?Grace and Jack/Pete and Natalie/Gavin and Pete/Jack and Gavin
+`)
+
+stories("Dumbo (2019)", ["Wikipedia", "https://en.wikipedia.org/wiki/Dumbo_(2019_film)"], `
+Which animals had Medici already sold when Holt came home?Horses/Lions/Giraffes/Monkeys
+What does Medici want Holt to hide about the baby elephant?His big ears/His long tail/His pink feet/His short trunk
+What helps Dumbo feel ready to fly?A feather/A bell/A balloon/A ribbon
+What is Vandevere’s amusement park called?Dreamland/Wonder World/Fun City/Star Park
+What does Colette perform on high above the crowd?A trapeze/A tightrope/A trampoline/A balance beam
+Which country do Dumbo and his mother return to?India/Brazil/Australia/Canada
+`)
