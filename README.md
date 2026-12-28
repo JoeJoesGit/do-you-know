@@ -23,6 +23,7 @@ Film title|🎬|Role:Actor/Role 2:Actor 2/Role 3:Actor 3/Role 4:Actor 4|Where is
 - For quotes, start with a double quote and end the line of dialogue with punctuation followed by a space and the speaker. Use short, unambiguous lines.
 - Check the exact version of the movie. Keep existing titles stable because they identify progress. Test locally before pushing.
 - Most initial answers were authored from general knowledge. Record checked evidence in sources.js with cite or citeVoice. Use the exact title, question and answer. Prefer credits, official studio materials or a timestamp from the relevant release. Review lists and shared reports show the matching references. A YouTube search is not a citation.
+- The game spaces out questions about the same person, using the capitalized names in each question and its answer. A movie with only a cast still feels repetitive, so give each one several questions about the story, places and things too.
 - bank.js generates questions, show.js handles play and saves, and case.js defines the award goals.
 - themes.js lists the theme backgrounds. fx.js maps movies to scenery. library.js groups franchises and pictures.js adds the animal and movie identification rounds.
 
