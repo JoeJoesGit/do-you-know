@@ -76,8 +76,8 @@ const pages={
    FROM q JOIN marks m ON m.player=?1 AND m.kind='q' AND m.id=q.id ORDER BY miss+shown DESC,1,2`],
  reports:[['Date','Movie or show','Question','Game answer','His last wrong guess','Picture','Status'],
   "SELECT value->>'$.report.date',value->>'$.report.movie',value->>'$.report.question',value->>'$.report.answer',value->>'$.report.picked',value->>'$.report.picture',iif(value->>'$.on','To check','Checked or taken back') FROM marks WHERE player=?1 AND kind='flag' ORDER BY value->>'$.on' DESC,at DESC"],
- requests:[['Date','Movie he asked for'],
-  "SELECT value->>'date',value->>'text' FROM marks WHERE player=?1 AND kind='ask' ORDER BY at DESC"]
+ requests:[['Date','Movie he asked for','Status','Change it'],
+  "SELECT value->>'date',value->>'text',coalesce(value->>'off','On his list'),id FROM marks WHERE player=?1 AND kind='ask' ORDER BY value->>'off' IS NOT NULL,value->>'date' DESC,id"]
 }
 const stamp=ms=>ms?new Date(ms).toISOString().slice(0,16).replace('T',' ')+' UTC':'Never'
 async function summary(db,player){
@@ -87,19 +87,19 @@ async function summary(db,player){
   one('SELECT count(*) n,max(seen) seen FROM devices WHERE player=?'),
   one("SELECT sum(j.value) n FROM marks,json_each(marks.value) j WHERE player=? AND marks.kind='bank'"),
   one("SELECT round(sum(iif(kind='time',n,0))/60.0) minutes,sum(iif(kind='new',n,0)) fresh,count(DISTINCT iif(kind='time',id,NULL)) days FROM counts WHERE player=? AND kind IN('time','new') AND id>date('now','-7 days')"),
-  one("SELECT sum(kind='flag' AND value->>'$.on') flags,sum(kind='ask') asks FROM marks WHERE player=? AND kind IN('flag','ask')")
+  one("SELECT sum(kind='flag' AND value->>'$.on') flags,sum(kind='ask' AND value->>'$.off' IS NULL) asks FROM marks WHERE player=? AND kind IN('flag','ask')")
  ])).map(r=>r.results[0])
  const left=Math.max(0,(c.n||0)-a.had)
  return [['What','Now'],['Stars',a.stars||0],['Last day he played',a.last||'Not yet'],['Game last checked in',stamp(b.seen)],
   ['Days played, last 7 days',d.days],['Minutes played, last 7 days',d.minutes||0],
   ['Questions in the game',c.n||0],['Questions he has not had yet',left],['New questions used, last 7 days',d.fresh||0],
   ['Weeks until he has seen them all',d.fresh?Math.round(left/d.fresh):'Not enough play yet'],
-  ['Answers he says are wrong, to check',e.flags||0],['Movies he asked for',e.asks||0],['Devices connected so far',b.n],
+  ['Answers he says are wrong, to check',e.flags||0],['Movies on his request list',e.asks||0],['Devices connected so far',b.n],
   ['This page made',stamp(Date.now())]]
 }
 const cell=v=>'"'+String(v??'').replace(/^(?=[=+@-]\D)/,"'").replaceAll('"','""').replace(/\s+/g,' ')+'"'
 const csv=rows=>rows.map(r=>r.map(cell).join(',')).join('\n')
-async function view(path,env){
+async function view(path,env,origin){
  const [,key,player,file='']=path.match(/^\/view\/([\w-]+)\/(\w+)\/(\w+)\.\w+$/)||[]
  const keys=keysOf(env)
  if(!keys.view||key!==keys.view||player==='view'||!keys[player])return new Response('Not found',{status:404})
@@ -113,12 +113,37 @@ async function view(path,env){
  const page=Object.hasOwn(pages,file)&&pages[file]
  if(!page)return new Response('Not found',{status:404})
  const rows=await env.DB.prepare(page[1]).bind(player).raw()
+ if(file==='requests')for(const row of rows)row[3]=`${origin}/request/${key}/${player}/${row[3]}`
  return new Response(csv([page[0],...rows]),{headers})
+}
+
+// The Sheet links here so Joe can take a request off his list, or put it back.
+// Opening the page changes nothing, because Sheets and chat apps preview links.
+const html=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`)
+async function changeRequest(request,path,env){
+ const [,key,player,id]=path.match(/^\/request\/([\w-]+)\/(\w+)\/([\w-]+)$/)||[]
+ const keys=keysOf(env)
+ if(!keys.view||key!==keys.view||player==='view'||!keys[player])return new Response('Not found',{status:404})
+ await prepare(env.DB)
+ const row=await env.DB.prepare("SELECT at,value FROM marks WHERE player=? AND kind='ask' AND id=?").bind(player,id).first()
+ if(!row)return new Response('Not found',{status:404})
+ const {off,...ask}=JSON.parse(row.value)
+ let gone=!!off
+ if(request.method==='POST'){
+  gone=(await request.formData()).get('to')==='off'
+  await env.DB.prepare("UPDATE marks SET at=?,value=? WHERE player=? AND kind='ask' AND id=?")
+   .bind(Math.max(Date.now(),row.at+1),JSON.stringify(gone?{...ask,off:'Taken off'}:ask),player,id).run()
+ }
+ return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Movie request</title>
+<style>body{font:20px/1.5 system-ui;max-width:28em;margin:3em auto;padding:0 1em}button{font:inherit;padding:.6em 1.2em}</style>
+<h1>${html(ask.text)}</h1><p>${gone?'This is off his list. His phone catches up the next time he opens the game.':'This is on his list of movies he asked for.'}</p>
+<form method="post"><button name="to" value="${gone?'on':'off'}">${gone?'Put it back on his list':'Take it off his list'}</button></form></html>`,
+  {headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer'}})
 }
 
 export default {
  async fetch(request,env){
-  const {pathname}=new URL(request.url)
+  const {pathname,origin:self}=new URL(request.url)
   const origin=request.headers.get('origin')||''
   const headers={'access-control-allow-origin':origin===site||/^http:\/\/localhost:\d+$/.test(origin)?origin:site,vary:'origin','cache-control':'no-store'}
   try{
@@ -126,7 +151,8 @@ export default {
     const {status,body={ok:false}}=await saveProgress(request,env)
     return Response.json(body,{status,headers})
    }
-   if(request.method==='GET'&&pathname.startsWith('/view/'))return await view(pathname,env)
+   if(request.method==='GET'&&pathname.startsWith('/view/'))return await view(pathname,env,self)
+   if(['GET','POST'].includes(request.method)&&pathname.startsWith('/request/'))return await changeRequest(request,pathname,env)
    if(pathname==='/')return new Response(env.DB&&env.KEYS?'Ready':'Not set up yet: '+[!env.DB&&'the database binding DB',!env.KEYS&&'the secret KEYS'].filter(Boolean).join(' and ')+' is missing')
    return new Response('Not found',{status:404})
   }catch(e){

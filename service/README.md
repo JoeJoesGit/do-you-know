@@ -13,7 +13,7 @@ worker.js runs on Cloudflare Workers with a D1 database. It creates its own tabl
 The Worker's address then says Ready, or names what is missing.
 
 - Private link for a device: `https://joejoesgit.github.io/do-you-know/#save=NAME.workers.dev/KEY`, with the key of the player. Use `test` for trying things out, so it never mixes with real progress.
-- Pages for a Google Sheet: `=IMPORTDATA("https://NAME.workers.dev/view/VIEWKEY/william/days.csv")`. The others are summary, movies, activities, questions, reports and requests.
+- Pages for a Google Sheet: `=IMPORTDATA("https://NAME.workers.dev/view/VIEWKEY/william/days.csv")`. The others are summary, movies, activities, questions, reports and requests. Each request has a link that takes it off his list.
 - Full backup: `https://NAME.workers.dev/view/VIEWKEY/william/backup.json`
 - To cancel a link, change its key in `KEYS`. Every device of that player then needs the new link.
 

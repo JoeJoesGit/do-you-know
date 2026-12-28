@@ -399,3 +399,10 @@ header .premiere, .orbit header .premiere{
  .board .clue.face{width:min(52vw,22svh)}
  .answer .face{width:54px;height:54px}
 }
+/* Its own color, so it reads as something different from the filters. */
+button.ask{background:linear-gradient(#ff7fc0,#c91f7d);color:white;border-color:#ffd9ee;box-shadow:inset 0 4px 0 #fff5,0 5px 0 #6d0f45;text-shadow:0 1px 3px #6d0f45;overflow-wrap:anywhere}
+.orbit button.ask{background:linear-gradient(#b48bff,#6a35d9);border-color:#e6d9ff;box-shadow:inset 0 3px #fff6,0 5px #35158a;text-shadow:0 1px 3px #35158a}
+main>.ask{margin-top:10px}
+#wish{margin-bottom:12px}
+#wishNote{margin-top:14px}
+.asked p,#wishNote{overflow-wrap:anywhere}

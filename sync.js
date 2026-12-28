@@ -86,6 +86,7 @@ function gatherMarks(){
   if(m.kind==='like'&&!likes.has(m.id)&&on('like',m.id))noteMark('like',m.id,{on:0})
   if(m.kind==='flag'&&!flags.has(m.id)&&on('flag',m.id))noteMark('flag',m.id,{on:0,report:JSON.parse(m.value).report})
  }
+ for(const {id,text,date} of requests())if(inGame(text))noteMark('ask',id,{text,date,off:'In the game'})
  const size={}
  for(const x of bank)if(!x.photo)size[x.m.name]=(size[x.m.name]||0)+1
  noteMark('bank','all',size)
@@ -246,24 +247,32 @@ function savingStatus(){
 }
 
 // ---- asking for a movie ----
-const asked=()=>Object.values(sync?.marks||{}).filter(m=>m.kind==='ask').sort((a,b)=>b.at-a.at).map(m=>JSON.parse(m.value).text)
+// A request leaves his list when a movie of that name joins the game, or when
+// Joe takes it off from the Sheet. Both set off, and every device follows.
+const plainTitle=s=>norm(s.replace(/^the /i,''))
+const inGame=text=>library.find(m=>plainTitle(m.name)===plainTitle(text))
+const requests=()=>Object.values(sync?.marks||{}).filter(m=>m.kind==='ask').map(m=>({...m,...JSON.parse(m.value)})).filter(r=>!r.off)
+const asked=()=>requests().sort((a,b)=>b.at-a.at).map(r=>r.text)
 function askButton(title=''){
- return sync?`<button class="${title?'prime':'small'}" id="askMovie" onclick="${title?"sendAsk($('search').value)":'askPage()'}">${title?'Ask for “'+escapeHTML(title)+'”':'Ask for a movie'}</button>`:''
+ return sync?`<button class="ask" onclick="${title?"sendAsk($('search').value)":'askPage()'}">${title?'Ask for “'+escapeHTML(title)+'”':'Ask for a movie'}</button>`:''
 }
 function askPage(){
+ const list=asked()
  page(`<h1>Ask for a Movie</h1><section class="card"><p>Which movie should be in the game?</p>
  <input id="wish" maxlength="100" placeholder="Movie name" aria-label="Movie name" enterkeyhint="send" onkeydown="if(event.key==='Enter')sendAsk(this.value)">
  <button class="prime" onclick="sendAsk($('wish').value)">Ask for this movie</button><div id="wishNote" role="status"></div></section>
- ${asked().length?'<section class="card"><h2>You asked for</h2>'+asked().map(t=>'<p>'+escapeHTML(t)+'</p>').join('')+'</section>':''}
- <button onclick="pick()">Pick a Movie</button>`)
+ <button onclick="pick()">Back to Pick a Movie</button>
+ ${list.length?'<section class="card asked"><h2>You asked for</h2>'+list.map(t=>'<p>'+escapeHTML(t)+'</p>').join('')+'</section>':''}`)
 }
 function sendAsk(value){
  const text=value.trim().replace(/\s+/g,' ').slice(0,100)
  if(!text)return $('wish')?.focus()
- if(!asked().some(t=>norm(t)===norm(text)))noteMark('ask',crypto.randomUUID(),{text,date:today()})
+ const here=inGame(text)
+ if(!here&&!asked().some(t=>norm(t)===norm(text)))noteMark('ask',crypto.randomUUID(),{text,date:today()})
  keepSync()
  saveSoon()
  askPage()
- $('wishNote').textContent='Got it! Joe will see that you asked for '+text+'.'
+ if(here)$('wishNote').innerHTML=`<p>${escapeHTML(here.name)} is already in the game!</p><button onclick="movie(${here.id})">Go to it</button>`
+ else $('wishNote').textContent='Got it! Joe will see that you asked for '+text+'.'
  sfx('correct')
 }
