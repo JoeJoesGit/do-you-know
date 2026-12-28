@@ -41,7 +41,7 @@ function fire(target,prize=false){
    color:colors[i%7],star:i%6==0,life:.68+Math.random()*.84}
  })
  function frame(now){
-  const t=(now-start)/1000
+  const t=Math.max(0,now-start)/1000
   ctx.clearRect(0,0,innerWidth,innerHeight)
   if(!save.motion||t>1.55||!c.isConnected)return
   if(t<.32){

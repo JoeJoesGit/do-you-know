@@ -224,6 +224,13 @@ async function startSaving(){
   return
  }
  const online=reply.others['w|']||0
+ // Each browser keeps its own stars, so a link opened in the wrong one finds none.
+ if(!save.wins&&!online){
+  present(`<h2>No stars here</h2><p>Is this the browser William plays in? If he already has stars, they are in another browser. Tap “Not now”, then open the link there.</p>
+ <div class="row"><button class="prime" onclick="$('award').close()">Not now</button><button id="linkEmpty">Start from 0 stars</button></div>`)
+  $('linkEmpty').onclick=()=>finishLink(link,true)
+  return
+ }
  const ask=save.wins>0&&(switching||Object.keys(reply.others).length>0)
  if(!ask)return finishLink(link,true)
  present(`<h2>Connect this device</h2><p>Saved online: ${online} stars.<br>On this device: ${save.wins} stars.</p>
