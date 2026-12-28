@@ -900,7 +900,7 @@ stories("The Smurfs 2", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Smurfs_
 What are the Smurfs secretly planning for Smurfette?A surprise party/A camping trip/A race/A parade
 Which famous landmark does Gargamel use to open a portal?The Eiffel Tower/Big Ben/The Statue of Liberty/The Leaning Tower of Pisa
 What does Gargamel call Vexy and Hackus as a pair?The Naughties/The Sneakies/The Grumblers/The Tricksters
-What does the secret formula turn the Naughties into?Real Smurfs/Tiny frogs/Stone statues/Little birds
+What does the secret formula turn Vexy and Hackus into?Real Smurfs/Tiny frogs/Stone statues/Little birds
 Why does Gargamel send Vexy through the opening instead of going himself?He is too big/He is asleep/He is lost/He is too cold
 What gift does Gargamel offer Smurfette at the hotel?A tiny dragon wand/A gold necklace/A silver mirror/A toy castle
 `)
