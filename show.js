@@ -5,7 +5,15 @@ try{
  const data=JSON.parse(own||localStorage.getItem(original))
  if(data)Object.assign(save,data)
  if(!own)save.sound=true
-}catch{}
+}catch{
+ // Set an unreadable save aside, so the next star doesn't overwrite it.
+ try{
+  const unreadable=localStorage.getItem(key)
+  if(unreadable)localStorage.setItem(key+'-unreadable',unreadable)
+ }catch{}
+}
+// Ask the browser not to clear this site when the device runs low on space.
+navigator.storage?.persist?.().catch(()=>{})
 save.likes??=[]
 delete save.count
 let storageOK=true,delay
@@ -26,6 +34,7 @@ window.addEventListener('pageshow',e=>{
 function persist(){
  try{localStorage.setItem(key,JSON.stringify(save))}
  catch{storageOK=false;if($('notice'))$('notice').textContent='Storage unavailable. Save a copy in Settings.'}
+ saveSoon()
 }
 function norm(s){return s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'')}
 const pictureFacts=[
@@ -129,6 +138,7 @@ function beginRound(fromMovie=selected!=null&&selected>=0){
  movieRound=fromMovie
  trail=[]
  position=-1
+ trackRound(pool)
  next()
 }
 function revisit(index){
@@ -172,6 +182,7 @@ function next(){
  options=mix([q.choices[0],...mix(q.choices.slice(1)).slice(0,3)])
  trail.push({q,options,credited:false})
  revisit(trail.length-1)
+ trackTurn('seen')
 }
 function draw(){
  let picture=realPicture(q)
@@ -198,6 +209,7 @@ function check(a,btn){
  if(a===q.choices[0])return finish(true,btn)
  mark(btn,false)
  trail[position].miss=a
+ trackPick(a)
  reviewLink()
  $('feedback').className='retry'
  $('feedback').innerHTML=glyph('no')+'Try another one, William!'
@@ -209,6 +221,7 @@ function finish(win,btn){
  const before=medals()
  const turn=trail[position]
  const earned=win&&!turn.credited
+ trackTurn(win?'right':'show')
  if(earned){
   turn.credited=true
   save.wins++
@@ -254,7 +267,7 @@ function settings(){
  ${settingSwitch('autoTheme','Auto-change theme')}
  ${settingSwitch('motion','Motion and confetti')}
  <button onclick="flagList()">Questions to check (${save.flags.length})</button>
- <h2>Keep your trophies</h2><p>Progress is saved in this browser. Save a copy to bring your trophies to another device.</p>
+ <h2>Keep your trophies</h2><p>Progress is saved in this browser. Save a copy to bring your trophies to another device.</p>${savingStatus()}
  <div class="row"><button onclick="backup()">Save a copy</button><button onclick="$('file').click()">Load a copy</button></div><input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])">
  <h2>Custom picture round</h2><p>Choose pictures named after characters. They stay in this tab.</p><button onclick="$('pics').click()">Choose pictures</button><input id="pics" hidden multiple type="file" accept="image/*" onchange="loadPictures(this.files)"><p id="status"></p></section>`)
 }
