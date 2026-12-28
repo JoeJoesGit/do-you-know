@@ -1003,3 +1003,385 @@ What blows away when the boy tries to give it back to the girl?Her ticket/Her sc
 Which animals are standing on the tracks before the steep hill?Caribou/Moose/Polar bears/Wolves
 Why does the boy lose his gift on the way home?His pocket has a hole/He trades it for a toy/He leaves it on a seat/He drops it out a window
 `)
+
+stories("Disney Classic Holiday Stories",["Internet Animation Database","https://www.intanibase.com/iad_video/video?videoID=4014"],`
+Who hides in the tree Mickey cuts down?Chip and Dale/Donald and Daisy/Goofy and Max/Huey and Louie|Wikipedia · Pluto's Christmas Tree|https://en.wikipedia.org/wiki/Pluto%27s_Christmas_Tree
+What does Dale mistake for a Christmas light?A dog’s nose/A red apple/A bell/A toy train|Wikipedia · Pluto's Christmas Tree|https://en.wikipedia.org/wiki/Pluto%27s_Christmas_Tree
+What does the boy help his old donkey carry?Wood/Hay/Water/Apples|Wikipedia · The Small One|https://en.wikipedia.org/wiki/The_Small_One
+`)
+
+stories("Nickelodeon Puppy Palooza!",["Arlington Heights Memorial Library","https://www.ahml.info/catalog/record/2128732"],`
+Which runaway robot do the pups need to catch?A robot dog/A robot cat/A robot horse/A robot rabbit
+Who helps Dora look for a missing puppy?Boots/Diego/Swiper/Benny
+`)
+
+stories("Looney Tunes",["Wikipedia","https://en.wikipedia.org/wiki/Wile_E._Coyote_and_the_Road_Runner"],`
+Who is Wile E. Coyote always trying to catch?The Road Runner/Porky Pig/Sylvester/Speedy Gonzales
+Which company sends Wile E. most of his gadgets?Acme/Oceanic/Globe/Apex
+`)
+
+stories("Mune: Guardian of the Moon",["Wikipedia","https://en.wikipedia.org/wiki/Mune:_Guardian_of_the_Moon"],`
+What creatures does Necross send to trick Leeyoon?Pale snakes/Black birds/Red spiders/Green frogs
+Where do the friends go to make a new moon?A quarry/A volcano/A castle/A workshop
+`)
+
+stories("Piggy Tales",["Wikipedia","https://en.wikipedia.org/wiki/Piggy_Tales"],`
+What won’t bounce even after lots of jumps?A trampoline/A rubber ball/A spring toy/A pogo stick
+What lands and lets out a tiny alien?A little spaceship/A toy plane/A helicopter/A hot air balloon
+`)
+
+stories("Pixar Short Films Collection Vol. 2",["Wikipedia","https://en.wikipedia.org/wiki/Pixar_Short_Films_Collection,_Volume_2"],`
+In Day & Night, what appears inside Day when he is happy?A rainbow/A snowstorm/A volcano/A tornado|Wikipedia · Day & Night (2010 film)|https://en.wikipedia.org/wiki/Day_%26_Night_(2010_film)
+In Day & Night, where do people watch a movie inside Night?A drive-in theater/A classroom/A living room/A train|Wikipedia · Day & Night (2010 film)|https://en.wikipedia.org/wiki/Day_%26_Night_(2010_film)
+`)
+
+stories("Despicable Me: Minion Madness",["Wikipedia","https://en.wikipedia.org/wiki/Despicable_Me_(franchise)"],`
+In Home Makeover, who might take the girls back to the home for girls?A social worker/A dance teacher/A police officer/A bus driver
+In Orientation Day, how many other Minions does the trio argue with?Two/Four/Six/Eight
+`)
+
+stories("Pixar Short Films Collection Vol. 1",["Wikipedia","https://en.wikipedia.org/wiki/Pixar_Short_Films_Collection,_Volume_1"],`
+In Red’s Dream, what does the clown ride into the ring?A unicycle/A skateboard/A bicycle/A wagon|Wikipedia · Red's Dream|https://en.wikipedia.org/wiki/Red%27s_Dream
+In Red’s Dream, what does the clown try to juggle?Balls/Plates/Rings/Apples|Wikipedia · Red's Dream|https://en.wikipedia.org/wiki/Red%27s_Dream
+`)
+
+stories("The Simpsons Movie",["Wikipedia","https://en.wikipedia.org/wiki/The_Simpsons_Movie"],`
+What does Lisa persuade the town to clean up?The lake/The school/The park/The library
+What free treat distracts Homer on his way to empty the silo?Donuts/Popcorn/Pancakes/Ice cream
+`)
+
+stories("The Cricket on the Hearth (1967)",["Wikipedia","https://en.wikipedia.org/wiki/Cricket_on_the_Hearth_(TV_special)"],`
+What does Caleb make for a living?Toys/Shoes/Clocks/Candles
+What job takes Edward away on a long voyage?Sailor/Baker/Tailor/Carpenter
+What does the little storyteller put in Tackleton’s tea?Black pepper/Honey/Salt/Cinnamon
+What sort of bird is Uriah?A crow/A parrot/A pigeon/A hawk
+`)
+
+stories("Pixar Short Films Collection Vol. 3",["Wikipedia","https://en.wikipedia.org/wiki/Pixar_Short_Films_Collection,_Volume_3"],`
+In Lou, where does the creature live on the playground?In the lost-and-found box/Under the slide/In an old tire/Behind a bench|Wikipedia · Lou (2017 film)|https://en.wikipedia.org/wiki/Lou_(2017_film)
+In Partysaurus Rex, where does Bonnie play with Rex before visiting Grandma?In the bathtub/In the sandbox/In the car/In the kitchen|Wikipedia · Partysaurus Rex|https://en.wikipedia.org/wiki/Partysaurus_Rex
+`)
+
+stories("Cars Toons: Mater's Tall Tales",["Wikipedia","https://en.wikipedia.org/wiki/Cars_Toons"],`
+What job does Mater have at the hospital after rescuing Lightning?Doctor/Cook/Guard/Mechanic
+What does Mater try to jump over in the stadium?A long row of cars/A swimming pool/A train/A river
+What chases Lightning in the bullring in Spain?Bulldozers/Tractors/Fire engines/Taxi cabs
+Where does Mater end up when he tows a Japanese car home?Tokyo/Paris/Rome/London
+What kind of flying friend is Mator?A flying saucer/A helicopter/A jet plane/A balloon
+What does Mater do in the ring as the Tormentor?Wrestles/Dances/Juggles/Sings
+`)
+
+stories("It's the Easter Beagle, Charlie Brown",["Wikipedia","https://en.wikipedia.org/wiki/It's_the_Easter_Beagle,_Charlie_Brown"],`
+Who thinks the Easter Beagle will take care of everything?Linus/Lucy/Marcie/Peppermint Patty
+What does Marcie do with the first batch of eggs?Fries them/Boils them/Bakes them/Paints them
+What does Woodstock get to keep him out of the rain?A birdhouse/A raincoat/An umbrella/A tent
+Why does Lucy hide eggs herself?She wants to win the hunt/She wants to feed the birds/She wants to trick her dog/She wants to save them for lunch
+Who turns out to be the Easter Beagle?Snoopy/Charlie Brown/Schroeder/Franklin
+What does Marcie forget to remove before eating her egg?The shell/A wrapper/A sticker/A ribbon
+`)
+
+stories("The Secret of NIMH 2",["Wikipedia","https://en.wikipedia.org/wiki/The_Secret_of_NIMH_2:_Timmy_to_the_Rescue"],`
+Where does Timmy go to train to be a hero?Thorn Valley/Green Meadow/Willow Hollow/Pine Ridge
+Who does Timmy want to be a hero like?His father/His uncle/His grandfather/His cousin
+Who is upset that his younger brother was chosen instead of him?Martin/Justin/Mr. Ages/Cecil
+Who does Jenny hope to rescue from NIMH?Her parents/Her classmates/Her neighbors/Her sisters
+How do Timmy and Jenny set off on their rescue mission?In a hot air balloon/In a rowboat/On a train/On a bicycle
+Who pretends to be the Great Owl?Jeremy/Justin/Mr. Ages/Timmy
+`)
+
+stories("Madly Madagascar",["Wikipedia","https://en.wikipedia.org/wiki/Madly_Madagascar"],`
+Who suddenly gets lots of attention from the girls at the watering hole?Marty/Alex/Gloria/Mort
+Who are the penguins trying to rescue?Skipper’s doll/A lost cub/A baby seal/A missing lemur
+What does King Julien do with his special discovery?Sells it/Buries it/Throws it away/Freezes it
+`)
+
+stories("A Turtle's Tale: Sammy's Adventures",["Wikipedia","https://en.wikipedia.org/wiki/A_Turtle's_Tale:_Sammy's_Adventures"],`
+What carries Sammy out to sea while he sleeps?A raft/A canoe/A surfboard/A log
+Who does Sammy ask to travel the world with him?Shelly/Vera/Snow/Fluffy
+`)
+
+stories("The Adventures of Ichabod and Mr. Toad",["Wikipedia","https://en.wikipedia.org/wiki/The_Adventures_of_Ichabod_and_Mr._Toad"],`
+What does Cyril pull around the countryside?A cart/A train/A sled/A plow
+What does Mr. Toad trade his grand home for?A motor car/A sailboat/A gold mine/A castle
+Where do Rat and Mole lock Mr. Toad to keep him out of trouble?His bedroom/The cellar/The attic/The kitchen
+What job brings Ichabod to Sleepy Hollow?Schoolteacher/Doctor/Blacksmith/Farmer
+Who competes with Ichabod for Katrina’s attention?Brom Bones/Mr. Van Tassel/Mr. Toad/Mole
+What does the Headless Horseman throw at Ichabod?A carved pumpkin/A bucket/A horseshoe/A sack of flour
+`)
+
+stories("Donkey Xote (Spanish voices)",["Wikipedia","https://en.wikipedia.org/wiki/Donkey_Xote"],`
+What kind of animal does Rucio dream of becoming?A horse/A lion/A bull/A wolf
+Where would Rocinante rather stay than go on adventures?In his stable/On a ship/In a castle/At the market
+Who is Don Quijote searching for at the start?Dulcinea/Sancho/Carrasco/Rucio
+How does the mysterious knight spread his challenge?With letters/With flags/With drums/With a parade
+Which city is the duel supposed to take place in?Barcelona/Madrid/Paris/Rome
+What does Carrasco give Don Quijote for the journey?A suit of armor/A treasure map/A bag of gold/A magic ring
+`)
+
+stories("The Spectacular Spider-Man",["Wikipedia","https://en.wikipedia.org/wiki/The_Spectacular_Spider-Man_(TV_series)"],`
+What gives Peter his powers?A spider bite/A magic stone/A lightning strike/A secret drink
+Which sport does Flash Thompson play at school?Football/Hockey/Tennis/Baseball
+What does Peter sell to the Daily Bugle?Photos/Drawings/Comics/Puzzles
+Who runs the newspaper Peter works for?J. Jonah Jameson/Norman Osborn/Curt Connors/Flash Thompson
+Where does Peter work as an assistant to Dr. Connors?A university lab/A police station/A repair shop/A hospital kitchen
+Which villain does Eddie Brock become?Venom/Electro/Sandman/The Vulture
+`)
+
+stories("The Reef",["Wikipedia","https://en.wikipedia.org/wiki/Shark_Bait_(2006_film)"],`
+Which city does Pi live near before he moves to the reef?Boston/Miami/Seattle/San Diego
+How is Pearl related to Pi?His aunt/His sister/His cousin/His grandma
+What does Cordelia do for a living?Model/Singer/Teacher/Doctor
+What kind of shark is Troy?A tiger shark/A hammerhead/A whale shark/A great white
+Where does Nerissa live?In a shipwreck/In a sandcastle/In a giant shell/In a sunken plane
+What does Cordelia invite Pi to after he helps her?A concert/A race/A picnic/A wedding
+`)
+
+stories("The Reef 2: High Tide",["Wikipedia","https://en.wikipedia.org/wiki/The_Reef_2:_High_Tide"],`
+Who helps Troy escape from the Marines?Ronny/Junior/Nerissa/Pi
+What does Nerissa want Pi to teach the fish?How to defend themselves/How to sing together/How to find treasure/How to build homes
+What does the disguised visitor suggest putting on to attract people?A talent show/A boat race/A treasure hunt/A parade
+Who guards the cave after Pi sets up his trap?Bart and Eddie/Pi and Junior/Troy and Cordelia/Nerissa and Pi
+Where does Nerissa go to call the Sea Dragon?Inside a volcano/Inside a bottle/Under a pier/Behind a waterfall
+Where does the trap send Troy at the end?Onto a ship/Into a lake/Into a cave/Onto a beach
+`)
+
+stories("Scooby-Doo! The Mystery Begins",["Wikipedia","https://en.wikipedia.org/wiki/Scooby-Doo!_The_Mystery_Begins"],`
+How does Scooby get left behind on the way back to the pound?His crate falls off a truck/He jumps off a train/He misses a ferry/He follows a squirrel
+Whose bedroom does Scooby run into during the storm?Shaggy’s/Fred’s/Velma’s/Daphne’s
+What does the school bus hit during the fight?A flagpole/A tree/A mailbox/A fence
+Where do the four students meet for detention?The library/The gym/The cafeteria/The science lab
+Which club does Daphne belong to?Drama club/Chess club/Art club/Science club
+What does the Specter want the gang to find underground?A time capsule/A treasure chest/A secret train/A lost trophy
+`)
+
+stories("Scooby-Doo! Curse of the Lake Monster",["Wikipedia","https://en.wikipedia.org/wiki/Scooby-Doo!_Curse_of_the_Lake_Monster"],`
+Where does the gang get summer jobs?A country club/A theme park/A campsite/A water park
+How is the man who hires the gang related to Daphne?Her uncle/Her brother/Her cousin/Her grandfather
+What animal does Wanda change into the lake monster?A frog/A turtle/A fish/A snake
+What job does the man who photographed the monster have?Lighthouse keeper/Boat captain/Fishing guide/Park ranger
+What powers the witch’s staff?Moonstones/Pearls/Lightning/Seashells
+What does Velma spill on the computer?Green tea/Orange juice/Milk/Lemonade
+`)
+
+stories("Illumination 9 Mini-Movie Collection",["Universal Pictures","https://www.universalpicturesathome.com/movies/illumination-9-mini-movie-collection"],`
+In Training Wheels, what are the kids trying to catch up with?An ice cream truck/A school bus/A parade/A mail truck|Wikipedia · Despicable Me shorts|https://en.wikipedia.org/wiki/Despicable_Me_(franchise)
+In Cro Minion, what does the boss go looking for at lunchtime?A bull/A fish/A duck/A rabbit|Wikipedia · Despicable Me shorts|https://en.wikipedia.org/wiki/Despicable_Me_(franchise)
+`)
+
+stories("How to Train Your Dragon: Homecoming",["Wikipedia","https://en.wikipedia.org/wiki/How_to_Train_Your_Dragon:_Homecoming"],`
+Which holiday are the people of New Berk getting ready for?Snoggletog/Halloween/Easter/Valentine’s Day
+What makes Hiccup’s children afraid of dragons?Some old books/A bad dream/A storm/A broken toy
+What does Astrid suggest putting on to tell the story of the peace?A play/A race/A parade/A puppet film
+Who does Gobber dress up as for the show?Stoick/Hiccup/Tuffnut/Fishlegs
+Where does the Night Fury draw a picture of his old friend?In the sand/In the snow/On a tree/On a wall
+Who catches Hiccup when he falls off the cliff during the show?Toothless/Stormfly/Hookfang/Meatlug
+`)
+
+stories("Dragons: Race to the Edge",["Wikipedia","https://en.wikipedia.org/wiki/List_of_DreamWorks_Dragons_episodes"],`
+Who escapes from prison on Outcast Island?Dagur/Gobber/Johann/Fishlegs
+Where does Hiccup first find the Dragon Eye?On a ship/In a cave/In a castle/Under a tree
+What do the riders need from a Snow Wraith to unlock the device?A tooth/A scale/A claw/A wingtip
+What makes the device light up and show maps?Dragon fire/Moonlight/Lightning/Hot water
+What does the Death Song spit to trap other dragons?Amber/Ice/Mud/Ink
+How do the little Night Terrors scare off enemies together?Form a giant dragon shape/Make a wall of ice/Disappear into the ground/Spray purple smoke
+`)
+
+stories("Dragons: Gift of the Night Fury",["Wikipedia","https://en.wikipedia.org/wiki/Dragons:_Gift_of_the_Night_Fury"],`
+Why does Toothless stay behind when the other dragons first leave Berk?He can’t fly alone/He has a cold/He is guarding a ship/He is asleep
+What gift does Hiccup build for his best friend?An automatic tail fin/A new pair of wings/A bigger saddle/A flying basket
+Which dragon carries Hiccup to the island by accident?Meatlug/Stormfly/Hookfang/Toothless
+What are all the dragons doing on the island?Hatching their eggs/Hunting for treasure/Building a fort/Practicing for a race
+How does Hiccup bring the babies home?On a ship/In a balloon/On a sled/In a cart
+What lost item does Toothless bring back to Hiccup?His helmet/His boot/His shield/His glove
+`)
+
+stories("The Smurfs: A Christmas Carol",["Wikipedia","https://en.wikipedia.org/wiki/The_Smurfs:_A_Christmas_Carol"],`
+What do the Smurfs sing to start the party?Carols/Lullabies/Sea songs/Birthday songs
+Who appears as the Smurf of Christmas Past?Smurfette/Brainy/Hefty/Clumsy
+What present does the unhappy Smurf keep hoping for?A hang glider/A scooter/A kite/A sled
+What does Papa make for the Smurfs every year?New hats/New shoes/New coats/New scarves
+`)
+
+stories("The Smurfs: The Legend of Smurfy Hollow",["Wikipedia","https://en.wikipedia.org/wiki/The_Smurfs:_The_Legend_of_Smurfy_Hollow"],`
+What do the three friends sit around when they get stuck in the forest?A campfire/A picnic table/A fountain/A tree stump
+What prize does Papa offer for the harvest contest?A medal/A crown/A trophy/A ribbon
+Why does Gutsy follow Brainy into the forest?To find his secret patch/To return his lunch/To ask for a map/To teach him a song
+What does Gargamel use to trap the Smurfs?Cages/Nets/Sticky glue/Bottles
+`)
+
+stories("Mars Needs Moms",["Wikipedia","https://en.wikipedia.org/wiki/Mars_Needs_Moms"],`
+What does the Supervisor see Milo’s mom getting him to do?His chores/A magic trick/A dance/A puzzle
+How does Milo follow his mom to Mars?Hides on a spaceship/Flies a plane/Uses a magic door/Rides a comet
+What does Milo slide down while running from the guards?A chute/A rope/A ladder/A giant leaf
+What kind of robot is Two-Cat?A spider/A dog/A bird/A snake
+`)
+
+stories("The Sword in the Stone",["Wikipedia","https://en.wikipedia.org/wiki/The_Sword_in_the_Stone_(1963_film)"],`
+What will the person who pulls out the sword become?King/Knight/Wizard/Blacksmith
+What is Arthur looking for when he meets Merlin?An arrow/A crown/A coin/A key
+Where do Merlin and Arthur swim as fish?In the castle moat/In the ocean/In a fountain/In a well
+What does Merlin make the dishes do by magic?Wash themselves/Turn to gold/Play music/Cook dinner
+`)
+
+stories("Space Chimps",["Wikipedia","https://en.wikipedia.org/wiki/Space_Chimps"],`
+What pulls the space probe across the galaxy?A wormhole/A magnet/A giant net/A tractor beam
+Where does Ham work before the space mission?A circus/A zoo/A school/A fire station
+Who commands the team of chimps?Titan/Luna/Comet/Ham
+What happens to Kilowatt’s head when she gets scared?It lights up/It shrinks/It spins/It turns invisible
+`)
+
+stories("Igor",["Wikipedia","https://en.wikipedia.org/wiki/Igor_(film)"],`
+What weather never seems to end in Malaria?A storm/A heat wave/A sunny spell/A thick fog
+Where do the scientists compete each year?The Evil Science Fair/The Royal Bake-Off/The Robot Olympics/The Castle Races
+What name does Igor give his big creation by accident?Eva/Anna/Lily/Rose
+What does the friendly monster dream of becoming?An actress/A doctor/A pilot/A queen
+`)
+
+stories("All Dogs Go to Heaven",["Wikipedia","https://en.wikipedia.org/wiki/All_Dogs_Go_to_Heaven"],`
+Who greets Charlie when he first gets to Heaven?Annabelle/Flo/Anne-Marie/Carface
+What does Charlie wind back to return to Earth?A pocket watch/A toy car/A music box/A kitchen timer
+What special thing can Anne-Marie do?Talk to animals/Turn invisible/Read minds/Fly
+What food does Charlie bring to the hungry puppies?Pizza/Hamburgers/Pancakes/Sandwiches
+`)
+
+stories("All Dogs Go to Heaven 2",["Wikipedia","https://en.wikipedia.org/wiki/All_Dogs_Go_to_Heaven_2"],`
+How many miracles does Annabelle give the two dogs to use?One/Two/Three/Five
+What does Red give the dogs so people can see them?Magic collars/Golden bells/Special hats/Red capes
+What does David hope to become?A street magician/A singer/A ballplayer/A detective
+Who can talk to David thanks to Charlie’s special gift?Sasha/Annabelle/Carface/Red
+`)
+
+stories("Everyone's Hero",["Wikipedia","https://en.wikipedia.org/wiki/Everyone's_Hero"],`
+What job does Yankee’s dad have at the stadium?Caretaker/Coach/Ticket seller/Umpire
+What does the thief dress up as to steal the lucky bat?A security guard/A ballplayer/A hot dog vendor/A photographer
+What is Babe Ruth’s lucky bat called?Darlin’/Lucky/Sparky/Slugger
+Which city does Yankee travel to so he can return the bat?Chicago/Boston/Miami/Dallas
+`)
+
+stories("Horton Hears a Who! (2008)",["Wikipedia","https://en.wikipedia.org/wiki/Horton_Hears_a_Who!_(film)"],`
+What does Horton teach the animals about?Nature/Music/Math/Art
+What does Horton put the tiny speck on?A flower/A leaf/A feather/A stone
+Which job does JoJo hope he won’t have to take over from his dad?Mayor/Baker/Doctor/Teacher
+What kind of bird does the Kangaroo ask to take the speck away?A vulture/An eagle/A parrot/A hawk
+`)
+
+stories("Bambi",["Wikipedia","https://en.wikipedia.org/wiki/Bambi"],`
+Where does Bambi first spot the Great Prince?In a meadow/On a beach/In a cave/On a cliff
+What does Bambi play in during his first winter?Snow/Mud/Sand/Leaves
+What does Friend Owl mean by becoming twitterpated?Falling in love/Getting sleepy/Learning to fly/Feeling hungry
+What smell wakes Bambi when the hunters return?Smoke/Honey/Flowers/Pine needles
+`)
+
+stories("Babe",["Wikipedia","https://en.wikipedia.org/wiki/Babe_(film)"],`
+What must people guess about Babe at the show?His weight/His age/His name/His birthday
+What does Ferdinand want Babe to help him get rid of?An alarm clock/A radio/A kettle/A doorbell
+Who becomes a mother to Babe?Fly/Rex/Duchess/Maa
+How does Babe get the sheep to cooperate?Asks nicely/Barks loudly/Offers apples/Rings a bell
+`)
+
+stories("Hotel Transylvania",["Wikipedia","https://en.wikipedia.org/wiki/Hotel_Transylvania_(film)"],`
+Which birthday is Dracula’s daughter celebrating when she wants to see the world?Her 118th/Her 18th/Her 100th/Her 80th
+Who dresses up as humans to scare Dracula’s daughter back home?Zombie bellhops/Werewolf pups/Dancing skeletons/Invisible guests
+What job does Dracula say Johnny has when he introduces him?Party planner/Photographer/Waiter/Magician
+What does Dracula show Johnny in his rooms?A painting of his wife/A map of the town/A family cookbook/A treasure chest
+`)
+
+stories("Hotel Transylvania 2",["Wikipedia","https://en.wikipedia.org/wiki/Hotel_Transylvania_2"],`
+What does Dracula keep checking his grandson’s mouth for?Fangs/A loose tooth/Braces/A piece of gum
+Which state do Johnny’s parents live in?California/Florida/Texas/Ohio
+Where does Dracula take the gang to show them where he went as a kid?His summer camp/His first school/His old library/His favorite zoo
+Who is Vlad to Dracula?His father/His brother/His uncle/His cousin
+`)
+
+stories("Hotel Transylvania: Transformania",["Wikipedia","https://en.wikipedia.org/wiki/Hotel_Transylvania:_Transformania"],`
+What is Dracula planning to do after the anniversary party?Retire/Go to school/Start a band/Open a zoo
+What kind of pet is Gigi before Van Helsing tests the ray?A guinea pig/A hamster/A mouse/A rabbit
+What breaks inside the ray when Dracula tries to undo the change?A crystal/A spring/A battery/A mirror
+Which continent do the two travelers head to for a replacement part?South America/Africa/Asia/Australia
+`)
+
+stories("The Secret of NIMH",["Wikipedia","https://en.wikipedia.org/wiki/The_Secret_of_NIMH"],`
+What does Mrs. Brisby’s family live in?A cinder block/A hollow log/A flowerpot/An old boot
+Who gives Mrs. Brisby medicine for her son?Mr. Ages/Justin/Jeremy/Nicodemus
+What farm machine does Auntie Shrew help stop?A tractor/A hay baler/A truck/A lawn mower
+Where is the entrance to the rats’ home?Under a rose bush/Behind a waterfall/Inside a scarecrow/Under a bridge
+`)
+
+stories("Surf's Up",["Wikipedia","https://en.wikipedia.org/wiki/Surf%27s_Up_(film)"],`
+Which famous penguin inspires Cody when he is little?Big Z/Tank/Glen/Mikey
+What animal gives the contestants a ride to the island?A whale/A dolphin/A seal/A shark
+What is Lani’s job on the beach?Lifeguard/Judge/Photographer/Reporter
+What souvenir does Cody think he lost after facing Tank?A necklace/A trophy/A hat/A wristband
+`)
+
+stories("The Rugrats Movie",["Wikipedia","https://en.wikipedia.org/wiki/The_Rugrats_Movie"],`
+Which country is holding the toy contest Stu wants to enter?Japan/Canada/France/Brazil
+Where do the twins want to take the new baby?Back to the hospital/To the park/To the zoo/To the store
+What is the name of Angelica’s missing doll?Cynthia/Barbie/Sally/Polly
+Which animals do the babies meet from a circus train?Monkeys/Lions/Elephants/Bears
+`)
+
+stories("Minions",["Wikipedia","https://en.wikipedia.org/wiki/Minions_(film)"],`
+Why do three Minions leave their tribe to explore the world?To find a new boss/To build a boat/To join a band/To win a race
+Where do the three friends spend the night in New York?A department store/A library/A train station/A museum
+What does Scarlet want the trio to steal from the Queen?Her crown/Her carriage/Her necklace/Her slippers
+What does Herb give the team to help with the big robbery?Inventions/Gold coins/Maps of France/Concert tickets
+`)
+
+stories("Minions: The Rise of Gru",["Wikipedia","https://en.wikipedia.org/wiki/Minions:_The_Rise_of_Gru"],`
+How old is Gru when he goes to the interview?Eleven/Seven/Fifteen/Twenty
+What does Gru take after his interview goes badly?The Zodiac Stone/A golden mask/A magic wand/A silver key
+What does Otto get in a trade that makes Gru upset?A pet rock/A toy car/A bag of candy/A baseball card
+What animals are in the pool when Gru saves Wild Knuckles?Crocodiles/Sharks/Piranhas/Snakes
+`)
+
+stories("Minions & Monsters",["Wikipedia","https://en.wikipedia.org/wiki/Minions_%26_Monsters"],`
+How does Ed talk to his friends?Sign language/Drum beats/Flash cards/Whistling
+What is the bank robber really doing when the Minions chase him?Acting in a movie/Running a race/Training for sports/Playing hide-and-seek
+Where do the Minions move after losing their studio jobs?An empty factory/A fancy hotel/A farm/A lighthouse
+What color is the little creature called Goomi?Green/Orange/Purple/Blue
+`)
+
+stories("Jumanji: Open World",["Wikipedia","https://en.wikipedia.org/wiki/Jumanji:_Open_World"],`
+What is the repairman supposed to fix at Spencer’s house?The heating/The lights/The fridge/The garage door
+Which city do the heroes head toward to find Princess Jewell?Boston/Miami/Seattle/Denver
+How does Tyson scare off the warthogs?Spins his motorcycle/Blows a horn/Waves a flag/Throws a net
+`)
+
+stories("Zathura: A Space Adventure",["Wikipedia","https://en.wikipedia.org/wiki/Zathura:_A_Space_Adventure"],`
+Where does the game send the whole house?Outer space/The ocean/The jungle/A desert
+What happens to Lisa as she gets ready for a date?She freezes/She shrinks/She turns invisible/She grows wings
+What attracts the Zorgons to the house?Heat/Music/Food/Water
+What does the astronaut send out of the house to distract the aliens?A couch/A bed/A table/A fridge
+`)
+
+stories("Rugrats (TV)",["Wikipedia","https://en.wikipedia.org/wiki/Rugrats"],`
+Which two babies are twins?Phil and Lil/Tommy and Chuckie/Dil and Kimi/Angelica and Susie
+What does Chuckie wear to help him see?Glasses/A telescope/A headband/A helmet
+How is Angelica related to Tommy?His cousin/His sister/His aunt/His niece
+Who often stands up for the babies when Angelica bothers them?Susie/Grandpa Lou/Drew/Charlotte
+What is the Pickles family dog called?Spike/Fluffy/Rex/Buster
+When do the babies usually talk to each other?When adults aren’t listening/Only at bedtime/Only on birthdays/When adults ask questions
+`)
+
+stories("Jumanji (TV)",["Wikipedia","https://en.wikipedia.org/wiki/Jumanji_(TV_series)"],`
+Who are the children trying to free from the game?Alan Parrish/Van Pelt/Tribal Bob/Aunt Nora
+What did other players leave in the cave?Toys/Maps/Coins/Shoes
+What lets the friends see what happened in the past?A crystal/A camera/A mirror/A painting
+What does the trapped player pull out of a lion’s paw to get home?A thorn/A nail/A pebble/A hook
+`)
+
+stories("Minions Holiday Special",["Wikipedia","https://en.wikipedia.org/wiki/Despicable_Me_(franchise)"],`
+In Puppy, what becomes the little fellow’s new pet?A flying saucer/A robot dog/A toy truck/A dinosaur
+In Training Wheels, what happens when the little girl tries to keep up with her friends?She falls off her bike/She loses a shoe/She misses the bus/She drops her lunch
+`)
+
+stories("Saturday Morning Minions",["TheTVDB · Season 3","https://thetvdb.com/series/saturday-morning-minions/allseasons/official"],`
+What fruit do Kevin and Stuart fight over?A banana/An apple/An orange/A pear
+How does a Minion get down the hill in Winter Blunderland?On skis/On a sled/On skates/On a bike
+What kind of dance appears in Panic Mechanic?Ballet/Tap/Salsa/Hula
+`)
+
+stories("Minions Mini-Movies",["Wikipedia","https://en.wikipedia.org/wiki/Despicable_Me_(franchise)"],`
+In Post Modern Minion, who praises the surprise artwork?An art critic/A bus driver/A teacher/A doctor
+`)
