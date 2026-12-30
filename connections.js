@@ -11,19 +11,28 @@ const movieNamed=name=>library.find(m=>m.name===name)
 const seriesOf=m=>familyOf.get(m)||m
 
 // ---- who is in what ----
-// castOf: movie -> actor -> role, from the cast questions.
-// alsoIn: actor -> other titles in the game they are in, which no cast question
-// mentions. credits.js fills it, so a wrong answer is never secretly right.
+// castOf: movie -> actor -> role, from the cast questions plus moreRoles.
+// alsoIn: actor -> every other title in the game they are in, small parts too.
+// moreRoles, extraCredits and thinCasts come from credits.js, when it is there.
 const castOf=new Map(),filmsOf=new Map()
+const oneName={'J. K. Simmons':'J.K. Simmons','Sofia Vergara':'Sofía Vergara','Freddie Prinze, Jr.':'Freddie Prinze Jr.'}
+function addRole(m,name,role){
+ const actor=oneName[name]||name
+ if(!castOf.has(m))castOf.set(m,new Map())
+ castOf.get(m).set(actor,role)
+ if(!filmsOf.has(actor))filmsOf.set(actor,new Set())
+ filmsOf.get(actor).add(m)
+}
 for(const x of bank)if(x.type==='Voices'){
  const role=x.text.match(/^Who (?:voices|plays) (.+)\?$/)?.[1]
- if(!role)continue
- if(!castOf.has(x.m))castOf.set(x.m,new Map())
- castOf.get(x.m).set(x.choices[0],role)
- if(!filmsOf.has(x.choices[0]))filmsOf.set(x.choices[0],new Set())
- filmsOf.get(x.choices[0]).add(x.m)
+ if(role)addRole(x.m,x.choices[0],role)
+}
+if(typeof moreRoles==='object')for(const [actor,title,role] of moreRoles){
+ const m=movieNamed(title)
+ if(m&&!castOf.get(m)?.has(actor))addRole(m,actor,role)
 }
 const alsoIn=typeof extraCredits==='object'?extraCredits:{}
+const unsure=new Set(typeof thinCasts==='object'?thinCasts:[])
 const isIn=(actor,m)=>castOf.get(m)?.has(actor)||!!alsoIn[actor]?.includes(m.name)
 // Ways out of a movie: an actor and another movie, never a sequel.
 function waysOut(m){
@@ -59,14 +68,16 @@ function findChain(hops,loop){
 
 // ---- chain questions ----
 function askWho(a,b,actor){
- const others=[...new Set([...mix([...castOf.get(a).keys()]).slice(0,4),...mix([...castOf.get(b).keys()]).slice(0,4)])]
-  .filter(p=>p!==actor&&!(isIn(p,a)&&isIn(p,b)))
- return {text:`Who is in both ${shortName(a.name)} and ${shortName(b.name)}?`,choices:[actor,...mix(others).slice(0,3)],pair:[a,b],
+ const wrong=list=>mix([...new Set(list)].filter(p=>p!==actor&&!(isIn(p,a)&&isIn(p,b))))
+ let others=wrong([a,b].flatMap(m=>mix([...castOf.get(m).keys()]).slice(0,4)))
+ // Two casts that are nearly the same need a few faces from similar movies.
+ if(others.length<3)others=[...new Set([...others,...wrong([...castOf].filter(([m])=>studio(m)===studio(b)).flatMap(([,cast])=>[...cast.keys()]))])]
+ return {text:`Who is in both ${shortName(a.name)} and ${shortName(b.name)}?`,choices:[actor,...others.slice(0,3)],pair:[a,b],
   after:`${actor} is ${castOf.get(a).get(actor)} in ${shortName(a.name)} and ${castOf.get(b).get(actor)} in ${shortName(b.name)}!`}
 }
 function askWhere(a,b,actor,path){
  const used=new Set(path.map(m=>seriesOf(m))),mine=new Set([...filmsOf.get(actor)].map(seriesOf))
- const can=library.filter(m=>castOf.has(m)&&!used.has(seriesOf(m))&&!mine.has(seriesOf(m))&&!isIn(actor,m))
+ const can=library.filter(m=>castOf.has(m)&&!unsure.has(m.name)&&!used.has(seriesOf(m))&&!mine.has(seriesOf(m))&&!isIn(actor,m))
  // Same kind of movie first, one from each series, so the answer does not stand out.
  const near=mix(can.filter(m=>studio(m)===studio(b))),rest=mix(can),others=[],taken=new Set()
  for(const m of [...near,...rest]){
@@ -78,7 +89,7 @@ function askWhere(a,b,actor,path){
   after:`${actor} is ${castOf.get(b).get(actor)} in ${shortName(b.name)}!`}
 }
 function askRole(b,actor){
- const role=castOf.get(b).get(actor),others=[...castOf.get(b)].filter(([p,r])=>p!==actor&&r!==role).map(([,r])=>r)
+ const role=castOf.get(b).get(actor),others=[...new Set(castOf.get(b).values())].filter(r=>r!==role)
  return others.length>2&&{text:`Who is ${actor} in ${shortName(b.name)}?`,choices:[role,...mix(others).slice(0,3)]}
 }
 function chainQuestions({from,path}){
