@@ -1,0 +1,60 @@
+// The public site's front door, index.html.
+// Without the private link it plays the base game, base.html. With the link it
+// opens locked/game, which holds the whole current game, encrypted. It runs as
+// a module so that its names never clash with the game's.
+const doorKey='william-picture-key'
+function privateKey(){
+ const sent=location.hash.match(/[#&]pictures=([\w-]{43})(?=&|$)/)?.[1]
+ if(sent){
+  try{localStorage.setItem(doorKey,sent)}catch{}
+  return sent
+ }
+ try{return localStorage.getItem(doorKey)}catch{}
+}
+async function get(file){
+ for(const pause of [0,1000,3000]){
+  await new Promise(resolve=>setTimeout(resolve,pause))
+  try{
+   const response=await fetch(file,{cache:'no-cache'})
+   if(response.ok)return await response.arrayBuffer()
+  }catch{}
+ }
+}
+async function openGame(data,sent){
+ const bytes=Uint8Array.from(atob(sent.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+ const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt'])
+ const packed=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12))
+ return new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+}
+function add(tag,props){document[tag==='script'?'body':'head'].append(Object.assign(document.createElement(tag),props))}
+function playGame({styles,scripts,extras}){
+ // Files the game loads later by name come from the package too.
+ const urls={}
+ for(const [name,text] of Object.entries(extras))urls[name]=URL.createObjectURL(new Blob([text],{type:name.endsWith('.css')?'text/css':'text/javascript'}))
+ for(const text of styles)add('style',{textContent:text})
+ for(const text of scripts)add('script',{textContent:text.replace(/'([\w-]+\.(?:js|css))\?v=\d+'/g,(all,name)=>urls[name]?`'${urls[name]}'`:all)})
+}
+async function playBase(){
+ const page=await get('base.html')
+ if(!page)return tryAgain()
+ // Written in place, so the address stays the same for both games.
+ const html=new TextDecoder().decode(page)
+ document.open()
+ document.write(html)
+ document.close()
+}
+function tryAgain(){
+ document.querySelector('main').innerHTML='<div style="margin:30vh auto 0;max-width:20em;text-align:center;color:#fff;font:20px/1.5 sans-serif"><p>The game could not load. Check the internet.</p><button style="font:inherit;padding:12px 28px" onclick="location.reload()">Try again</button></div>'
+}
+async function openDoor(){
+ const key=privateKey()
+ if(!key)return playBase()
+ const data=await get('locked/game')
+ // Never swap in the base game over a bad connection: it would look as if
+ // the pictures and new movies were gone.
+ if(!data)return tryAgain()
+ let game
+ try{game=await openGame(data,key)}catch{return playBase()}
+ playGame(game)
+}
+openDoor()
