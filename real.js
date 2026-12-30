@@ -138,7 +138,7 @@ async function start(){
  if(hasReal()){
   const css=document.createElement('link')
   css.rel='stylesheet'
-  css.href='game-shows.css?v=1'
+  css.href='game-shows.css?v=2'
   document.head.append(css)
   await new Promise(resolve=>{
    const script=document.createElement('script')

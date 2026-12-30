@@ -12,8 +12,18 @@ try{
 const announcing=()=>latest.size>0&&Date.now()-premiere<7*86400000
 const isLatest=m=>latest.has(m.name)
 const badge='<b class="newTag"><em aria-hidden="true">★</em> NEW</b>'
+// A little theater marquee that scrolls the names of what was just added.
 function premiereTicket(){
- return announcing()?`<button class="premiere" onclick="pick(false,'New')"><em aria-hidden="true">★</em> ${latest.size} new movies &amp; shows <b aria-hidden="true">›</b></button>`:''
+ if(!announcing())return ''
+ const names=[...latest].sort((a,b)=>a.localeCompare(b)),shown=names.slice(0,10)
+ if(names.length>shown.length)shown.push('and '+(names.length-shown.length)+' more')
+ const line=shown.map(n=>`<span>${escapeHTML(n)}</span>`).join('')
+ // One short title still has to fill the sign.
+ const length=shown.join('').length,copies=Math.ceil(45/length)
+ const half=`<span class="reel">${line}</span>`+`<span class="reel again" aria-hidden="true">${line}</span>`.repeat(copies-1)
+ return `<button class="premiere" onclick="pick(false,'New')" style="--roll:${Math.max(9,Math.round(length*copies*.17))}s">
+ <strong><em aria-hidden="true">★</em> New in the game! <em aria-hidden="true">★</em></strong>
+ <span class="sign"><span class="roll">${half}${half.replaceAll('class="reel"','class="reel again" aria-hidden="true"')}</span></span></button>`
 }
 function mixLatest(){
  selected=-1
