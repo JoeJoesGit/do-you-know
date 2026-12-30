@@ -134,6 +134,9 @@ function play(type,id){
 // Each dealt question owns its credit flag, even when retried via Previous.
 // Only starting a new round resets the set of dealt questions.
 let movieRound=false
+// The chain or similarities being played, from connections.js. That file loads
+// only for devices with the private link.
+let journey=null
 function beginRound(fromMovie=selected!=null&&selected>=0){
  journey=null
  movieRound=fromMovie
@@ -237,7 +240,7 @@ function draw(){
  if(q.photo)picture='<img class="clue" alt="Mystery character" src="'+q.photo+'">'
  if(q.clue!=null)picture=`<button class="clue" aria-label="Enlarge picture. ${q.alt}" onclick="enlarge()" style="${clueStyle(q.clue,q.atlas)}"></button>`
  const poster=!picture&&!q.guess&&!q.heading&&!q.photo&&typeof miniPoster==='function'?miniPoster(q.m):''
- page(`${journeyTop()}<article class="board ${picture?'visual':''}">${picture}<div><h2>${poster}${q.heading||(q.guess?'Name the Movie':q.m.name)}</h2><div class="question">${q.text}</div></div></article>
+ page(`${journey?journeyTop():''}<article class="board ${picture?'visual':''}">${picture}<div><h2>${poster}${q.heading||(q.guess?'Name the Movie':q.m.name)}</h2><div class="question">${q.text}</div></div></article>
  <div class="result"><div id="feedback" role="status"></div></div>
  <div class="answers ${q.posters?'posters':''}">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCDEF'[i]}</b>${q.posters?moviePoster(movieNamed(a)):''}${faces[i]?'<img class="face" alt="" '+realImage(faces[i])+'>':''}<span>${q.posters?shortName(a):a}</span></button>`).join('')}</div>
  <footer id="actions">${previousButton()}
@@ -299,7 +302,7 @@ function finish(win,btn){
  if(earned)sendStar(btn)
  if(q.heading)$('feedback').insertAdjacentHTML('afterend',afterNote())
  else $('feedback').insertAdjacentHTML('afterend',youtubeLink(q))
- journeyStep()
+ if(journey)journeyStep()
  $('reviewLink').replaceChildren()
  $('actions').innerHTML=''
  delay=setTimeout(()=>{

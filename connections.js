@@ -5,7 +5,6 @@
 //
 // While a journey is on, show.js deals its questions in order and draws its
 // extras. Every other part of a turn (stars, reports, saving) stays the same.
-let journey=null
 const shortName=name=>name.replace(/ \((English dub|Disney dub|US|TV|1987 series|Spanish voices)\)$/,'')
 const moviePoster=(m,extra='')=>`<span class="stub ${extra}"><b>${escapeHTML(shortName(m.name))}</b>${posterOf(m)?`<img alt="" ${realImage(posterOf(m))} onerror="this.remove()">`:''}</span>`
 const movieNamed=name=>library.find(m=>m.name===name)
