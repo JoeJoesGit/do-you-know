@@ -115,7 +115,9 @@
   "Surf's Up": "Surf's Up (film)",
   "The Transformers: The Movie (1986)": "The Transformers: The Movie",
   "Transformers (2007)": "Transformers (film)",
-  "Bumblebee": "Bumblebee (film)"
+  "Bumblebee": "Bumblebee (film)",
+  "The Bad Guys": "The Bad Guys (film)",
+  "Playing with Fire": "Playing with Fire (2019 film)"
  },
  "posters": {
   "Jumanji (1995)": "jumanji:Jumanji (film)",
@@ -135,7 +137,10 @@
   "Nickelodeon Puppy Palooza!": "yt:fvnK1EAyO8w/2",
   "The Pebble and the Penguin": "20thcenturyfox:The Pebble and the Penguin",
   "The Care Bears Movie": "carebears:The Care Bears Movie",
-  "Angry Birds Toons": "angrybirds:Angry Birds Toons: The Complete Season One"
+  "Angry Birds Toons": "angrybirds:Angry Birds Toons: The Complete Season One",
+  "The Wild": "disney:The Wild",
+  "The Bad Guys": "dreamworks:The Bad Guys (film)",
+  "Playing with Fire": "paramount:Playing with Fire"
  },
  "wikis": [
   ["Merry Madagascar|Madagascar", ["madagascar", "dreamworks"]],
@@ -303,7 +308,10 @@
   "Transformers: The Last Knight": {"Cade Yeager": "transformers:File:Cade Yeager TLK.jpg", "Vivian": "transformers:File:TF5 47997 2 CC.jpg", "Sir Edmund Burton": "michaelbaystransformers:File:TLK Burton table pose.jpg", "Izabella": "michaelbaystransformers:File:Izabella.PNG", "Merlin": "michaelbaystransformers:File:Merlin TLK.png", "Optimus Prime": "hero:File:!2Optimus Prime.jpg", "Cogman": "hero:File:Cogman.jpg", "Hot Rod": "hero:File:C13F2797-A1B6-4F53-A390-A0C92DEAD9A8.jpeg", "Bumblebee": "michaelbaystransformers:File:Bumblebee 2 (2017).png", "Megatron": "villains:File:Megatron TLK.png"},
   "Bumblebee": {"Charlie": "transformers:File:Charlie Watson.jpg", "Agent Burns": "transformers:File:Burns.jpg", "Memo": "transformers:File:Memo.jpg", "Otis": "transformers:File:Otis Watson.png", "Bumblebee": "hero:File:Bumblebee (Travis Knight).png", "Shatter": "transformers:File:Shatter.jpg", "Dropkick": "transformers:File:Dropkick.jpg", "Optimus Prime": "hero:File:OptimusBB.jpg"},
   "Transformers: Rise of the Beasts": {"Noah": "hero:File:Noah Diaz TFRotB 005.jpg", "Elena": "michaelbaystransformers:File:Elena Wallace.png", "Kris": "michaelbaystransformers:File:Kris Diaz.jpg", "Optimus Prime": "hero:File:PrimeRenderROTB.png", "Mirage": "hero:File:MirageROTB.webp", "Optimus Primal": "hero:File:OptimusPrimalROTB2.jpg", "Airazor": "hero:File:Airazor RotB2.png", "Scourge": "villains:File:L-intro-1686417906.jpg", "Bumblebee": "hero:File:Bumblebee Entrance - ROTB.jpg"},
-  "Transformers One": {"Orion Pax": "hero:File:4k-transformersone-animationscreencaps.com-5774.webp", "D-16": "hero:File:4k-transformersone-animationscreencaps.com-4834.webp", "Elita-1": "hero:File:4k-transformersone-animationscreencaps.com-7455.webp", "B-127": "hero:File:Bee angry at Sentinel's lie.png", "Alpha Trion": "hero:File:AlphaTrion-TransformersOne.png", "Sentinel Prime": "villains:File:4k-transformersone-animationscreencaps.com-8387.webp", "Starscream": "transformers:File:Transformers One - Starscream Render.png"}
+  "Transformers One": {"Orion Pax": "hero:File:4k-transformersone-animationscreencaps.com-5774.webp", "D-16": "hero:File:4k-transformersone-animationscreencaps.com-4834.webp", "Elita-1": "hero:File:4k-transformersone-animationscreencaps.com-7455.webp", "B-127": "hero:File:Bee angry at Sentinel's lie.png", "Alpha Trion": "hero:File:AlphaTrion-TransformersOne.png", "Sentinel Prime": "villains:File:4k-transformersone-animationscreencaps.com-8387.webp", "Starscream": "transformers:File:Transformers One - Starscream Render.png"},
+  "The Wild": {"Samson": "disney:File:Profile - Samson.jpeg", "Ryan": "disney:File:Profile - Ryan.png", "Benny": "disney:File:Profile - Benny (The Wild).jpeg", "Bridget": "disney:File:The-wild-disneyscreencaps com-8860.jpg", "Nigel": "disney:File:The-wild-disneyscreencaps.com-1407.png", "Larry": "disney:File:The-wild-disneyscreencaps.com-1133.png", "Kazar": "disney:File:The-wild-disneyscreencaps.com-6180.jpg"},
+  "The Bad Guys": {"Mr. Wolf": "dreamworks:File:Profile - Mr. Wolf.png", "Mr. Snake": "dreamworks:File:Mr. Snake Profile.jpg", "Ms. Tarantula": "dreamworks:File:Ms. Tarantula Profile.jpg", "Mr. Shark": "dreamworks:File:Mr. Shark Profile.jpg", "Mr. Piranha": "dreamworks:File:Mr. Piranha Profile.jpg", "Professor Marmalade": "dreamworks:File:Professor Marmalade3.jpg", "Diane Foxington": "dreamworks:File:Diane Foxington.png"},
+  "Playing with Fire": {"Supe": "https://s.movieinsider.com/images/playing-with-fire/p/526968_m1563376496.jpg", "Mark": "yt:fd5GlZUpfaM/2", "Rodrigo": "https://image.tmdb.org/t/p/original/99DjIxRMFx7QLv6ijtbNVC4Wx6v.jpg", "Brynn": "yt:fd5GlZUpfaM/3", "Will": "yt:XVz1E14VjTE/1", "Zoey": "yt:XVz1E14VjTE/3", "Dr. Hicks": "yt:uCXcb3kMkKo/2", "Axe": "https://s.movieinsider.com/images/playing-with-fire/p/546944_m1572170940.jpg"}
  },
  "stills": {
   "Babe": ["babe:File:Babe-maa-babe-1995-RYYK4W", "babe:File:5 Babe PIG"],
@@ -406,7 +414,10 @@
   "Transformers: The Last Knight": ["transformers:File:TLK 0h05m36s.jpg", "transformers:File:TLK 0h30m04s.jpg", "transformers:File:TLK 1h20m26s.jpg", "transformers:File:TLK 2h01m34s.jpg"],
   "Bumblebee": ["transformers:File:Bumblebee (Movie) 0h38m38s.jpg", "transformers:File:Bumblebee (Movie) 0h42m55s.jpg", "transformers:File:Bumblebee (Movie) 0h55m16s.jpg", "transformers:File:Bumblebee (Movie) 1h08m58s.jpg"],
   "Transformers: Rise of the Beasts": ["hero:File:Noah and Elena rise of the beasts.png", "hero:File:Noah RoTB 003.jpg", "hero:File:Bee, Prime Arcee ROTB.png", "hero:File:Maximals vsAutobots Transformers 7.jpg"],
-  "Transformers One": ["hero:File:Bots and Cybertronian Deer.jpg", "hero:File:4k-transformersone-animationscreencaps.com-3500.webp", "hero:File:Tumblr l 46951253901888.jpg", "hero:File:MV5BMjkwOTg0YjUtZTJkZS00NDliLTlhNmYtMDliYmE0ZGQwMWU2XkEyXkFqcGc@. V1 QL75 UX1230 .jpg"]
+  "Transformers One": ["hero:File:Bots and Cybertronian Deer.jpg", "hero:File:4k-transformersone-animationscreencaps.com-3500.webp", "hero:File:Tumblr l 46951253901888.jpg", "hero:File:MV5BMjkwOTg0YjUtZTJkZS00NDliLTlhNmYtMDliYmE0ZGQwMWU2XkEyXkFqcGc@. V1 QL75 UX1230 .jpg"],
+  "The Wild": ["disney:File:The-wild-disneyscreencaps.com-604.jpg", "disney:File:2006 the wild 015.jpg", "disney:File:2006 the wild 011-2-.jpg", "disney:File:The Wild - Really Nice Day Ending.png"],
+  "The Bad Guys": ["dreamworks:File:Badguys-animationscreencaps.com-939.webp", "dreamworks:File:Badguys-animationscreencaps.com-4726.webp", "dreamworks:File:Badguys-animationscreencaps.com-10407.webp", "dreamworks:File:The Bad Guys Still7.jpg"],
+  "Playing with Fire": ["https://image.tmdb.org/t/p/w1280/u0br4z6k7fAaSz3BHhlCMcCQWdZ.jpg", "https://image.tmdb.org/t/p/w1280/z2aKvk5gyNx3GDVMJ94UKROlVkD.jpg", "https://image.tmdb.org/t/p/w1280/uPbNVB4bGeXcdZnHXMYFuL5rBLc.jpg", "https://image.tmdb.org/t/p/w1280/qJnEAsF2IXhOBFD5FvamvFxdljV.jpg"]
  },
  "skipStills": {
   "Incredibles 2": ["a7a0506c1f80", "0150e4cbdc56"],
