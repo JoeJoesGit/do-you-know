@@ -22,7 +22,7 @@ function premiereTicket(){
  const length=shown.join('').length,copies=Math.ceil(45/length)
  const half=`<span class="reel">${line}</span>`+`<span class="reel again" aria-hidden="true">${line}</span>`.repeat(copies-1)
  return `<button class="premiere" onclick="pick(false,'New')" style="--roll:${Math.max(9,Math.round(length*copies*.17))}s">
- <strong><em aria-hidden="true">★</em> New in the game! <em aria-hidden="true">★</em></strong>
+ <strong>NEW!</strong>
  <span class="sign"><span class="roll">${half}${half.replaceAll('class="reel"','class="reel again" aria-hidden="true"')}</span></span></button>`
 }
 function mixLatest(){
