@@ -1,7 +1,7 @@
 // Two games about how movies connect.
 // Movie Chains: get from one movie to another, or all the way around, through
 // actors who are in both. Chains are made up on the spot from the cast lists.
-// Similarities: William's idea. Movies that share a detail, asked both ways.
+// Similarities: movies that share a detail, asked both ways.
 //
 // While a journey is on, show.js deals its questions in order and draws its
 // extras. Every other part of a turn (stars, reports, saving) stays the same.
