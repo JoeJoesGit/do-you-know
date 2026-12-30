@@ -136,13 +136,13 @@ async function start(){
  }
  useRealPictures()
  if(hasReal()){
-  for(const href of ['game-shows.css?v=2','connections.css?v=1']){
+  for(const href of ['game-shows.css?v=3','connections.css?v=1']){
    const css=document.createElement('link')
    css.rel='stylesheet'
    css.href=href
    document.head.append(css)
   }
-  for(const src of ['credits.js?v=1','connections.js?v=1','similarities.js?v=1','game-shows.js?v=3'])await new Promise(resolve=>{
+  for(const src of ['credits.js?v=1','connections.js?v=2','similarities.js?v=1','game-shows.js?v=4'])await new Promise(resolve=>{
    const script=document.createElement('script')
    script.src=src
    script.onload=script.onerror=resolve

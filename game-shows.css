@@ -66,7 +66,7 @@ body.cinema #back{background-position:var(--focus,50%) center}
 .cinema .logo strong{color:var(--trim);text-shadow:0 .05em #271547,0 .08em #080224}
 
 .programs{max-width:700px;gap:18px 13px}
-.programs button,.orbit .programs button{border-radius:18px;overflow:hidden;padding:0 0 10px;background:linear-gradient(#64246c,#1c1239);font-size:clamp(17px,5vw,25px)}
+.programs button,.orbit .programs button{position:relative;border-radius:18px;overflow:hidden;padding:0 0 10px;background:linear-gradient(#64246c,#1c1239);font-size:clamp(17px,5vw,25px)}
 .programs img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover;margin-bottom:10px}
 .programs span{display:block;padding:0 5px}
 .programs small{display:block;color:#ffeac2;font:600 14px/1.2 system-ui;margin-top:5px}
@@ -127,3 +127,7 @@ body.cinema.movieSet #back{background-image:var(--movie-bg),var(--wide);backgrou
 @keyframes dvdZoom{0%{transform:translate(var(--x),var(--y)) scale(.4)}35%{transform:rotateY(-13deg)}67%{transform:translateX(8%)}100%{transform:translateZ(745px)}}
 @keyframes dvdHinge{0%,28%{transform:rotateY(0)}75%,100%{transform:rotateY(-133deg)}}
 @keyframes discSpin{from{transform:rotate(-215deg)}to{transform:rotate(0)}}
+
+/* A ribbon across the corner of whatever is new. */
+.newCorner{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:2}
+.newCorner em{position:absolute;top:14px;right:-31px;width:112px;padding:5px 0;rotate:45deg;text-align:center;font:950 14px/1 system-ui;letter-spacing:.08em;color:#501129;text-shadow:none;background:linear-gradient(#fff490,#ffba23);border:solid #fffbd7;border-width:1px 0;box-shadow:0 2px 0 #ae451e,0 3px 8px #1b0439a6}
