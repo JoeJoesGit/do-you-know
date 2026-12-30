@@ -37,7 +37,6 @@ body.cinema #back{background-position:var(--focus,50%) center}
  .cinema[data-view=home] .hub .tile{min-height:15svh;padding:4px 0 7px;font-size:clamp(16px,4.8vw,20px)}
  .cinema[data-view=home] .hub .piece{width:8svh}
  .cinema[data-view=home] .themePicker{margin-top:13px}
- .cinema[data-view=home] .premiere{font-size:clamp(15px,5.9cqw,19px)}
 }
 @media (max-width:480px) and (max-height:600px){
  .cinema[data-view=home] .homeScene{height:21svh}
