@@ -362,30 +362,33 @@ body #back,body.orbit #back{background-image:var(--wide);background-size:cover;b
 #shareStatus:not(:empty){margin:12px auto;padding:10px;background:#100729;border-radius:14px}
 #shareStatus textarea{width:100%;font-size:16px}
 
-/* What's new: a theater marquee that hangs under the logo. */
+/* What's new: one slim row of theater marquee, so the scene below keeps its room. */
 header .premiere{
- position:relative;display:block;width:104cqw;min-height:0;margin:2cqw -2cqw -5px;padding:0 0 9px;
- color:#54152c;background:linear-gradient(#fff6bb,#ffc440 40%,#ff9d2d);
- border:2px solid #fff8c0;border-radius:12px;box-shadow:0 4px #a33b21,0 7px 15px #20021b99;overflow:hidden;text-shadow:none
+ position:relative;display:flex;width:104cqw;min-height:0;margin:2cqw -2cqw -5px;padding:0;
+ background:#1b0a26;border:2px solid #ffc440;border-radius:10px;
+ box-shadow:0 0 0 1px #a33b21,0 3px 10px #20021b99;overflow:hidden
 }
-.premiere strong{display:block;padding:5px 0 4px;font:400 clamp(15px,5.4cqw,24px)/1.1 var(--face);white-space:nowrap}
-.premiere em,.newTag em{font:normal 1.1em/1 system-ui}
-.sign{display:block;position:relative;margin:0 7px;padding:10px 0;background:#1b0a26;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 12px #000}
+.premiere strong{
+ position:relative;z-index:1;flex:none;display:flex;align-items:center;padding:0 17px 0 9px;margin-right:-11px;
+ font:400 clamp(15px,5.2cqw,23px)/1 var(--face);color:white;text-shadow:0 2px #7d0b3c;
+ background:linear-gradient(#ff5c98,#d3165c);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)
+}
+.newTag em{font:normal 1.1em/1 system-ui}
+.sign{display:block;position:relative;flex:1;min-width:0;padding:8px 0;overflow:hidden}
 /* Chasing bulbs along the top and bottom of the sign. */
-.sign:before,.sign:after{content:"";position:absolute;left:0;right:-12px;height:4px;background:radial-gradient(circle,#ffe58a 1.7px,transparent 2.1px) 0 0/12px 4px;animation:chase .9s steps(3) infinite}
-.sign:before{top:3px}
-.sign:after{bottom:3px}
+.sign:before,.sign:after{content:"";position:absolute;left:0;right:-12px;height:4px;background:radial-gradient(circle,#ffe58a 1.5px,transparent 1.9px) 0 0/12px 4px;animation:chase .9s steps(3) infinite}
+.sign:before{top:2px}
+.sign:after{bottom:2px}
 @keyframes chase{to{transform:translateX(-12px)}}
-.roll{display:flex;width:max-content;font:400 clamp(17px,6.2cqw,27px)/1.25 var(--face);color:#ffe56b;text-shadow:0 0 9px #ff9d2d;animation:roll var(--roll) linear infinite}
+.roll{display:flex;width:max-content;font:400 clamp(16px,5.6cqw,25px)/1.25 var(--face);color:#ffe56b;text-shadow:0 0 9px #ff9d2d;animation:roll var(--roll) linear infinite}
 .reel{display:flex;flex:none}
 .reel>span{white-space:nowrap}
 .reel>span:after{content:"★";margin:0 .55em;color:#ff6fa8;font-family:system-ui;font-size:.8em}
 @keyframes roll{to{transform:translateX(-50%)}}
-.orbit header .premiere{margin-top:4cqw;background:linear-gradient(#f6ff89,#49f8da);color:#121953;border-color:white;box-shadow:0 4px #1479a5,0 0 15px #33f6f973}
-.orbit .sign{background:#0b1040}
+.orbit header .premiere{margin-top:4cqw;background:#0b1040;border-color:#49f8da;box-shadow:0 0 15px #33f6f973}
 .orbit .roll{color:#9dfcff;text-shadow:0 0 9px #29b8ff}
 /* With motion off the sign holds still and lists everything. */
-.off .roll{display:block;width:auto;padding:0 8px;font-size:clamp(16px,5.2cqw,24px)}
+.off .roll{display:block;width:auto;padding:0 6px 0 14px;font-size:clamp(14px,4.6cqw,21px)}
 .off .reel{display:block}
 .off .again{display:none}
 .off .reel>span{display:block;white-space:normal}
