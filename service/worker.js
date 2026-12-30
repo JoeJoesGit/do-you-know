@@ -110,11 +110,30 @@ async function view(path,env,origin){
   const all=await env.DB.batch(['counts','marks','devices'].map(t=>env.DB.prepare(`SELECT * FROM ${t} WHERE player=?`).bind(player)))
   return Response.json({made:new Date(),player,counts:all[0].results,marks:all[1].results,devices:all[2].results},{headers:{'cache-control':'no-store'}})
  }
- const page=Object.hasOwn(pages,file)&&pages[file]
- if(!page)return new Response('Not found',{status:404})
- const rows=await env.DB.prepare(page[1]).bind(player).raw()
- if(file==='requests')for(const row of rows)row[3]=`${origin}/request/${key}/${player}/${row[3]}`
- return new Response(csv([page[0],...rows]),{headers})
+ const load=async name=>{
+  const rows=await env.DB.prepare(pages[name][1]).bind(player).raw()
+  if(name==='requests')for(const row of rows)row[3]=`${origin}/request/${key}/${player}/${row[3]}`
+  return [pages[name][0],...rows]
+ }
+ if(file==='now')return livePage(player,await summary(env.DB,player),await Promise.all(Object.keys(sections).map(load)))
+ if(!Object.hasOwn(pages,file))return new Response('Not found',{status:404})
+ return new Response(csv(await load(file)),{headers})
+}
+
+// The same numbers as a page for Joe's phone, read fresh on every opening and
+// again when he comes back to a page left open.
+const sections={days:'Day by day',movies:'Movies and shows',activities:'Activities',requests:'Movies he asked for',reports:'Answers he says are wrong',questions:'Questions he missed'}
+const day=v=>/^\d{4}-\d\d-\d\d$/.test(v)?new Date(v).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'}):v
+const eastern=v=>/ UTC$/.test(v)?new Date(v.replace(' UTC','Z').replace(' ','T')).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):day(v)
+function livePage(player,[,...facts],tables){
+ const show=v=>/^https:/.test(v)?`<a href="${html(v)}">Change it</a>`:html(eastern(v??''))
+ const table=([head,...rows])=>rows.length?`<div><table><tr>${head.map(h=>`<th>${html(h)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(v=>`<td>${show(v)}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p>Nothing yet.</p>'
+ return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${player==='william'?"William's game":'Test player'}</title>
+<style>:root{color-scheme:light dark}body{font:17px/1.45 system-ui;max-width:50em;margin:0 auto;padding:1em}h1{font-size:1.5em}dl div{display:flex;justify-content:space-between;gap:1em;padding:.25em 0}dd{margin:0;font-weight:600;text-align:right}details{border-top:1px solid #8886}summary{padding:.8em 0;font-weight:600;cursor:pointer}details div{overflow-x:auto}table{border-collapse:collapse;font-size:.9em;margin-bottom:1em}th,td{text-align:left;vertical-align:top;padding:.4em .8em .4em 0;border-bottom:1px solid #8884;min-width:4em}</style>
+<h1>${player==='william'?"William's game":'Test player'}</h1><dl>${facts.map(([k,v])=>`<div><dt>${html(k)}</dt><dd>${show(v)}</dd></div>`).join('')}</dl>
+${Object.values(sections).map((title,i)=>`<details><summary>${title} (${tables[i].length-1})</summary>${table(tables[i])}</details>`).join('')}
+<script>const made=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-made>60000)location.reload()})</script></html>`,
+  {headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','referrer-policy':'no-referrer','x-robots-tag':'noindex'}})
 }
 
 // The Sheet links here so Joe can take a request off his list, or put it back.
