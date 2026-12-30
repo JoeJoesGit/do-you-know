@@ -1462,3 +1462,93 @@ What does a magician do to King Pig by accident?Makes him vanish/Makes him tiny/
 Which old toy does King Pig throw away and then want back?His teddy bear/His toy train/His yo-yo/His spinning top
 What food leaves a stain on King Pig’s back?A hot dog/An ice cream/A taco/A jelly doughnut
 `)
+
+stories("The Transformers: The Movie (1986)",["Wikipedia","https://en.wikipedia.org/wiki/The_Transformers:_The_Movie"],`
+What are Hot Rod and Daniel doing together near Autobot City?Fishing/Racing/Swimming/Climbing
+What does Daniel notice in the shuttle?A hole/A flag/A rope/A ladder
+Who carries the Decepticons back into space after the battle at Autobot City?Astrotrain/Soundwave/Starscream/Thundercracker
+What does Unicron offer Megatron in exchange for destroying the Matrix?A new body/A secret base/A new planet/A space bridge
+What two vehicles can Springer turn into?A car and a helicopter/A truck and a jet/A boat and a car/A train and a truck
+How does Wheelie like to talk?In rhymes/In whispers/In riddles/In questions
+How do the Autobots get out of Unicron at the end?Through his eye/Through his ear/Through his hand/Through his foot
+`)
+
+stories("Transformers (2007)",["Wikipedia","https://en.wikipedia.org/wiki/Transformers_(film)"],`
+Where does Captain Witwicky find Megatron frozen in ice?The Arctic Circle/The Alps/The South Pole/The Rocky Mountains
+Which of Captain Witwicky’s things has a map to the AllSpark?His glasses/His compass/His watch/His telescope
+What kind of car does Sam buy as his first car?A Chevrolet Camaro/A Ford Mustang/A Dodge Charger/A Pontiac Firebird
+What does Barricade turn into?A police car/A fire truck/An ambulance/A tow truck
+What do the Autobots want to do with the AllSpark?Rebuild Cybertron/Build a new moon/Make a space bridge/Power a giant ship
+What was built around the AllSpark to hide its energy?Hoover Dam/Golden Gate Bridge/Empire State Building/Grand Central Station
+Which city do the Autobots take the AllSpark to?Mission City/Chicago/New York City/Los Angeles
+`)
+
+stories("Transformers: Revenge of the Fallen",["Wikipedia","https://en.wikipedia.org/wiki/Transformers:_Revenge_of_the_Fallen"],`
+What does Sam start seeing after he touches a piece of the AllSpark?Cybertronian symbols/Maps of Earth/Pictures of planets/Names of Autobots
+Which things come to life in Sam’s house?Kitchen appliances/Musical instruments/Garden tools/Bedroom furniture
+What kind of toy does Wheelie turn into?A monster truck/A racing boat/A little helicopter/A model train
+What kind of aircraft does Jetfire turn into?An SR-71 Blackbird/A Boeing 747/A Chinook helicopter/A space shuttle
+Where does Jetfire teleport Sam and his friends?Egypt/China/India/Mexico
+What happens to the Matrix when Sam first finds it?It turns to dust/It grows bigger/It melts into liquid/It flies away
+Which giant robot do the Constructicons join together to make?Devastator/Demolishor/Grindor/Long Haul
+`)
+
+stories("Transformers: Dark of the Moon",["Wikipedia","https://en.wikipedia.org/wiki/Transformers:_Dark_of_the_Moon"],`
+What is the name of the spaceship that crashes on the Moon?The Ark/The Nemesis/The Odyssey/The Discovery
+What kind of giant creature does Driller look like?A worm/A spider/A crab/A dragon
+How many Pillars do the Autobots find with Sentinel Prime?Five/Three/Seven/Nine
+What does Optimus use to wake up Sentinel Prime?The Matrix of Leadership/A piece of the AllSpark/A tank of Energon/A spare fuel cell
+What does Sentinel Prime turn into?A fire truck/A garbage truck/A cement mixer/A school bus
+Which Decepticon is disguised as Carly’s car?Soundwave/Starscream/Barricade/Laserbeak
+Which planet do the Decepticons try to move with the Pillars?Cybertron/Mars/Jupiter/Saturn
+`)
+
+stories("Transformers: Age of Extinction",["Wikipedia","https://en.wikipedia.org/wiki/Transformers:_Age_of_Extinction"],`
+What kind of work does Cade Yeager do?Inventor/Pilot/Teacher/Farmer
+Which state is Optimus hiding in when Cade finds him?Texas/Florida/Arizona/Nevada
+What is the special metal KSI uses to build its robots called?Transformium/Adamantium/Vibranium/Titanium
+What can Drift turn into besides a sports car?A helicopter/A speedboat/A fighter jet/A motorcycle
+What kind of dinosaur does Grimlock turn into?A Tyrannosaurus/A Triceratops/A Stegosaurus/A Brachiosaurus
+What does Lockdown use to pull things up off the ground?A giant magnet/A giant vacuum/A giant crane/A giant fan
+What do Tessa and Shane use to help free Optimus?A tow truck/A bulldozer/A forklift/A dump truck
+`)
+
+stories("Transformers: The Last Knight",["Wikipedia","https://en.wikipedia.org/wiki/Transformers:_The_Last_Knight"],`
+What do the Knights of Iacon give Merlin to keep hidden?A staff/A crown/A shield/A sword
+What name does Quintessa give Optimus Prime when she takes control of him?Nemesis Prime/Sentinel Prime/Vector Prime/Alpha Prime
+Where does Cade hide the Transformers who need a safe place?A junkyard/A train station/A shopping mall/A boatyard
+Who is Izabella’s little Transformer friend?Sqweeks/Wheelie/Brains/Cogman
+Who works as Sir Edmund Burton’s butler?Cogman/Hot Rod/Drift/Hound
+What kind of work does Vivian do?University professor/Museum guide/Newspaper reporter/Computer programmer
+What does Bumblebee do that helps Optimus break free of Quintessa’s control?Speaks in his own voice/Plays a song on his radio/Shows him an old picture/Flashes his headlights
+`)
+
+stories("Bumblebee",["Wikipedia","https://en.wikipedia.org/wiki/Bumblebee_(film)"],`
+What is Bumblebee called before he meets Charlie?B-127/B-112/B-217/B-172
+What does Optimus send his scout to Earth to do?Set up a base/Find a missing ship/Collect a rare metal/Look for a lost key
+What kind of yellow car does Charlie find?A Volkswagen Beetle/A Chevrolet Corvette/A Ford Mustang/A Mini Cooper
+What special day is it when Uncle Hank gives Charlie the car?Her birthday/Christmas Day/Graduation day/New Year’s Day
+Who is Charlie’s neighbor who agrees to keep her secret?Memo/Ronald/Otis/Jack
+What does Bumblebee learn to use to talk to Charlie?His radio/His headlights/His horn/His windshield wipers
+Which bridge can Charlie and Bumblebee see when they say goodbye?Golden Gate Bridge/Brooklyn Bridge/Tower Bridge/Sydney Harbour Bridge
+`)
+
+stories("Transformers: Rise of the Beasts",["Wikipedia","https://en.wikipedia.org/wiki/Transformers:_Rise_of_the_Beasts"],`
+What can the Transwarp Key open?Portals through time and space/Doors to an underground city/Locks on a spaceship/Secret rooms in a museum
+What kind of car is Mirage disguised as when Noah meets him?A Porsche/A Ferrari/A Lamborghini/A Corvette
+Where does Elena work as an intern?A museum/A library/A newspaper/A hospital
+What bird does the statue Elena studies look like?A falcon/An owl/A parrot/A peacock
+How many pieces was the key split into for safekeeping?Two/Three/Four/Five
+Which country do the Autobots travel to with Noah and Elena?Peru/Brazil/Egypt/Spain
+What animal does Optimus Primal turn into?A gorilla/A rhinoceros/A cheetah/A tiger
+`)
+
+stories("Transformers One",["Wikipedia","https://en.wikipedia.org/wiki/Transformers_One"],`
+What is the underground city where Orion Pax lives called?Iacon/Kaon/Autobot City/Mission City
+What do Orion Pax and D-16 dig for at work?Energon/Gold/Coal/Crystals
+Where does Orion sneak in to learn about the Primes?An archive/A laboratory/A factory/A stadium
+Which miner do Orion and D-16 help during the cave-in?Jazz/Brawn/Ironhide/Ratchet
+What do Orion and D-16 use to enter the race?Jetpacks/Rocket skates/Hoverboards/Flying bikes
+Where do Orion and D-16 first meet B-127?The garbage incinerator/The training room/The repair shop/The loading dock
+What does Alpha Trion give the friends so they can transform?Transformation cogs/Energon cubes/Power crystals/Engine boosters
+`)
