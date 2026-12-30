@@ -1,5 +1,5 @@
 // Title, filter, reference, prompt style and checked facts.
-// Cast rows pair a role with its performer. Scene rows put the answer first.
+// Cast rows pair a role with its performer. A third entry changes play or voice for that row. Scene rows put the answer first.
 const extraTopics=[
  ["Grown Ups","More movies",["Wikipedia","https://en.wikipedia.org/wiki/Grown_Ups_(film)"],"play",[["Lenny","Adam Sandler"],["Eric","Kevin James"],["Kurt","Chris Rock"],["Marcus","David Spade"]]],
  ["Grown Ups 2","More movies",["Wikipedia","https://en.wikipedia.org/wiki/Grown_Ups_2"],"play",[["Lenny","Adam Sandler"],["Eric","Kevin James"],["Roxanne","Salma Hayek"],["Deanne","Maya Rudolph"]]],
@@ -173,6 +173,15 @@ const extraTopics=[
  ["The Pebble and the Penguin","More movies",["Wikipedia","https://en.wikipedia.org/wiki/The_Pebble_and_the_Penguin"],"voice",[["Hubie","Martin Short"],["Marina","Annie Golden"],["Rocko","Jim Belushi"],["Drake","Tim Curry"]],[["Where do Hubie and Marina live?","Antarctica","Alaska","Greenland","Iceland"]]],
  ["The Care Bears Movie","More movies",["Wikipedia","https://en.wikipedia.org/wiki/The_Care_Bears_Movie"],"voice",[["Tenderheart Bear","Billie Mae Richards"],["Love-a-Lot Bear","Georgia Engel"],["Grumpy Bear","Bobby Dermer"],["Brave Heart Lion","Dan Hennessey"],["Mr. Cherrywood","Mickey Rooney"],["the evil spirit","Jackie Burroughs"],["Jason","Sunny Besen Thrasher"]],[["What is the Care Bears’ home in the clouds called?","Care-a-Lot","Bear Village","Rainbow Town","Cloud Castle"]]],
  ["Angry Birds Toons","TV shows",["Wikipedia","https://en.wikipedia.org/wiki/Angry_Birds_Toons"],"Scenes",[["Which holiday brings Bubbles to visit?","Halloween","Christmas","Easter","Thanksgiving"],["What treat is Bubbles crazy about?","Candy","Popcorn","Cheese","Pickles"]]],
+ ["The Transformers: The Movie (1986)","More movies",["Wikipedia","https://en.wikipedia.org/wiki/The_Transformers:_The_Movie"],"voice",[["Optimus Prime","Peter Cullen"],["Hot Rod","Judd Nelson"],["Ultra Magnus","Robert Stack"],["Kup","Lionel Stander"],["Arcee","Susan Blu"],["Grimlock","Gregg Berger"],["Galvatron","Leonard Nimoy"],["Unicron","Orson Welles"]]],
+ ["Transformers (2007)","More movies",["Wikipedia","https://en.wikipedia.org/wiki/Transformers_(film)"],"play",[["Sam Witwicky","Shia LaBeouf"],["Mikaela","Megan Fox"],["Lennox","Josh Duhamel"],["Epps","Tyrese Gibson"],["Agent Simmons","John Turturro"],["Optimus Prime","Peter Cullen","voice"],["Megatron","Hugo Weaving","voice"],["Jazz","Darius McCrary","voice"]]],
+ ["Transformers: Revenge of the Fallen","More movies",["Wikipedia","https://en.wikipedia.org/wiki/Transformers:_Revenge_of_the_Fallen"],"play",[["Sam Witwicky","Shia LaBeouf"],["Mikaela","Megan Fox"],["Leo","Ramon Rodriguez"],["Agent Simmons","John Turturro"],["Lennox","Josh Duhamel"],["Optimus Prime","Peter Cullen","voice"],["Jetfire","Mark Ryan","voice"],["Wheelie","Tom Kenny","voice"]]],
+ ["Transformers: Dark of the Moon","More movies",["Wikipedia","https://en.wikipedia.org/wiki/Transformers:_Dark_of_the_Moon"],"play",[["Sam Witwicky","Shia LaBeouf"],["Carly","Rosie Huntington-Whiteley"],["Dylan Gould","Patrick Dempsey"],["Agent Simmons","John Turturro"],["Epps","Tyrese Gibson"],["Optimus Prime","Peter Cullen","voice"],["Sentinel Prime","Leonard Nimoy","voice"]]],
+ ["Transformers: Age of Extinction","More movies",["Wikipedia","https://en.wikipedia.org/wiki/Transformers:_Age_of_Extinction"],"play",[["Cade Yeager","Mark Wahlberg"],["Tessa Yeager","Nicola Peltz"],["Shane","Jack Reynor"],["Joshua Joyce","Stanley Tucci"],["Optimus Prime","Peter Cullen","voice"],["Hound","John Goodman","voice"],["Drift","Ken Watanabe","voice"],["Crosshairs","John DiMaggio","voice"]]],
+ ["Transformers: The Last Knight","More movies",["Wikipedia","https://en.wikipedia.org/wiki/Transformers:_The_Last_Knight"],"play",[["Cade Yeager","Mark Wahlberg"],["Vivian","Laura Haddock"],["Sir Edmund Burton","Anthony Hopkins"],["Izabella","Isabela Merced"],["Merlin","Stanley Tucci"],["Optimus Prime","Peter Cullen","voice"],["Cogman","Jim Carter","voice"],["Hot Rod","Omar Sy","voice"]]],
+ ["Bumblebee","More movies",["Wikipedia","https://en.wikipedia.org/wiki/Bumblebee_(film)"],"play",[["Charlie","Hailee Steinfeld"],["Agent Burns","John Cena"],["Memo","Jorge Lendeborg Jr."],["Otis","Jason Drucker"],["Bumblebee","Dylan O'Brien","voice"],["Shatter","Angela Bassett","voice"],["Dropkick","Justin Theroux","voice"]]],
+ ["Transformers: Rise of the Beasts","More movies",["Wikipedia","https://en.wikipedia.org/wiki/Transformers:_Rise_of_the_Beasts"],"play",[["Noah","Anthony Ramos"],["Elena","Dominique Fishback"],["Kris","Dean Scott Vazquez"],["Optimus Prime","Peter Cullen","voice"],["Mirage","Pete Davidson","voice"],["Optimus Primal","Ron Perlman","voice"],["Airazor","Michelle Yeoh","voice"],["Scourge","Peter Dinklage","voice"]]],
+ ["Transformers One","More movies",["Wikipedia","https://en.wikipedia.org/wiki/Transformers_One"],"voice",[["Orion Pax","Chris Hemsworth"],["D-16","Brian Tyree Henry"],["Elita-1","Scarlett Johansson"],["B-127","Keegan-Michael Key"],["Alpha Trion","Laurence Fishburne"],["Sentinel Prime","Jon Hamm"],["Starscream","Steve Buscemi"]]],
 ]
 for(const [name,studio,source,style,rows,scenes=[]] of extraTopics){
  const m={name,studio,id:library.length,extra:true}
@@ -182,14 +191,14 @@ for(const [name,studio,source,style,rows,scenes=[]] of extraTopics){
   cite(name,text,choices[0],[source])
  }
  for(const row of rows){
-  const [role,actor]=row
+  const [role,actor,verb=style]=row
   if(style==='Scenes'){
    add(role.startsWith('Who voices ')?'Voices':style,role,row.slice(1))
    continue
   }
   const others=rows.filter(pair=>pair!==row)
-  add('Voices','Who '+style+'s '+role+'?',[actor,...others.map(pair=>pair[1])])
-  add('Characters','Which character does '+actor+' '+style+'?',[role,...others.map(pair=>pair[0])])
+  add('Voices','Who '+verb+'s '+role+'?',[actor,...others.map(pair=>pair[1])])
+  add('Characters','Which character does '+actor+' '+verb+'?',[role,...others.map(pair=>pair[0])])
  }
  for(const [question,...choices] of scenes)add('Scenes',question,choices)
 }
