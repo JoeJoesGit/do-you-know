@@ -1385,3 +1385,80 @@ What kind of dance appears in Panic Mechanic?Ballet/Tap/Salsa/Hula
 stories("Minions Mini-Movies",["Wikipedia","https://en.wikipedia.org/wiki/Despicable_Me_(franchise)"],`
 In Post Modern Minion, who praises the surprise artwork?An art critic/A bus driver/A teacher/A doctor
 `)
+
+stories("The Pebble and the Penguin", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Pebble_and_the_Penguin#Plot"], `
+What does Hubie wish on?A star/A rainbow/A snowflake/A seashell
+What color is Hubie’s special pebble?Green/Red/Yellow/Purple
+What animal chases Hubie after Drake throws him in the water?A leopard seal/A polar bear/A walrus/A swordfish
+What does Hubie float away from home on?A piece of ice/A wooden crate/A big log/A rowboat
+Where is the ship taking the penguins?To a zoo/To a circus/To a museum/To a pet shop
+What is the ship’s name?The Misery/The Fortune/The Voyager/The Dolphin|Don Bluth Wiki · Rocko|https://donbluth.fandom.com/wiki/Rocko
+What kind of penguin is Rocko?A rockhopper/An emperor/A chinstrap/A king penguin
+What does Rocko dream of doing?Flying/Singing/Surfing/Painting
+Who does Hubie make up so that Rocko will help him?Waldo/Walter/Wilbur/Willie
+Where do Hubie and Rocko land after they escape the ship?On a beach/In a harbor/In a swamp/On a farm
+What does Rocko teach Hubie so he can face Drake?How to fight/How to skate/How to sing/How to hide|Don Bluth Wiki · Rocko|https://donbluth.fandom.com/wiki/Rocko
+Which animals attack Hubie and Rocko when they are almost home?Killer whales/Sea lions/Giant squid/Polar bears
+What is Drake’s lair shaped like?A skull/A crown/A fish/A star|TV Tropes|https://www.tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/ThePebbleAndThePenguin
+What happens to Drake’s tower?It falls down/It melts/It floats away/It catches fire
+What does Hubie say when something surprises him?Goodness glaciers!/Great snowballs!/Holy icicles!/Jumping fish!|TV Tropes|https://www.tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/ThePebbleAndThePenguin
+`)
+
+stories("The Care Bears Movie", ["Wikipedia", "https://en.wikipedia.org/wiki/The_Care_Bears_Movie#Plot"], `
+Who does Nicholas work for?A magician/A clown/A baker/A lion tamer
+What does Nicholas find that has a spirit inside?A book/A lamp/A bottle/A mirror
+What do Baby Hugs and Baby Tugs turn on by accident?The Rainbow Rescue Beam/The Cloud Vacuum/The Star Sprinkler/The Snow Machine
+Where do Kim and Jason land instead of the park?The Forest of Feelings/The Valley of Wishes/The Island of Dreams/The Cave of Echoes
+What kind of animal is Bright Heart?A raccoon/A squirrel/A beaver/A fox
+What kind of animal is Cozy Heart?A penguin/A lamb/A kitten/An owl
+Who tells everyone what Secret Bear is trying to say?Friend Bear/Wish Bear/Cheer Bear/Share Bear|TV Tropes|https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/TheCareBearsmovie
+How does Swift Heart free everyone from the grabbing tree?She chews its branches/She tickles its trunk/She sings it to sleep/She digs up its roots|TV Tropes|https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/TheCareBearsmovie
+Who falls out of the boat and into the river?Bedtime Bear/Birthday Bear/Funshine Bear/Good Luck Bear|TV Tropes|https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/TheCareBearsmovie
+What does Lotsa Heart save the boat from?A whirlpool/A waterfall/An iceberg/A sea monster|The Care Bears Movie Revisited|https://asterisk51.blogspot.com/2025/04/the-care-bears-movie-revisited.html
+What do the bears give Jason to help stop the spirit?A key/A sword/A whistle/A lantern|TV Tropes|https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/TheCareBearsmovie
+What power do the bears use together against the spirit?The Care Bear Stare/The Care Bear Song/The Care Bear Dance/The Care Bear Sneeze
+What do Kim and Jason get at the end?New parents/A new puppy/A treehouse/New bicycles
+What appears on the Cousins’ tummies at the end?Symbols/Stripes/Buttons/Pockets|The Care Bears Movie Revisited|https://asterisk51.blogspot.com/2025/04/the-care-bears-movie-revisited.html
+`)
+
+stories("Angry Birds Toons", ["Wikipedia", "https://en.wikipedia.org/wiki/List_of_Angry_Birds_Toons_episodes"], `
+What does King Pig lose so that nobody knows who he is?His crown/His cape/His mustache/His throne
+What happens to pigs who flop at the king’s talent show?They drop through a trap door/They have to mop the floor/They get a pie in the face/They are sent to bed early
+What do the pigs fake to frighten Chuck?Thunder/A ghost/A flood/An earthquake
+What does Chef Pig hide King Pig inside to fool the birds?A giant egg/A giant cake/A treasure chest/A wooden horse
+What does Foreman Pig build from Professor Pig’s stolen plans?A giant robot/A submarine/A rocket ship/A roller coaster
+Which bird is always ahead of Chuck in the big race?Terence/Bomb/The Blues/Bubbles
+How do the pigs get Red to do whatever they want?They hypnotize him/They pay him/They tickle him/They beg him
+What does Chef Pig’s potion turn Red into?A pig/A frog/A fish/A mouse
+When a Blue lands on King Pig’s head, what does he think it is?A wig/A hat/A bow/A pillow
+What does King Pig need pulled out?A tooth/A splinter/A thorn/A whisker
+What do King Pig and Chef Pig both want to build best?Sandcastles/Snowmen/Treehouses/Go-karts
+What does Corporal Pig accidentally make King Pig fall in love with?A cabbage/A pumpkin/A cupcake/A mirror
+What does Chuck use to try to warm the eggs?A magnifying glass/A hair dryer/A campfire/A wool scarf
+Who does Corporal Pig dress up as to trick the Blues?Santa Claus/The Easter Bunny/A pirate/A policeman
+What do two pigs dress up as to scare everyone at the pool?Sharks/Crocodiles/Jellyfish/Lobsters
+What noisy present does Chuck give Matilda?A garden gnome/A cuckoo clock/A drum set/A trumpet
+What does Foreman Pig’s mechanical bird do to lure Matilda away?It sings opera/It tells jokes/It juggles/It bakes pies
+What does Bomb do that makes sleepwalking dangerous?He explodes/He snores/He throws rocks/He breathes fire
+Where do the Blues think Chuck went during hide and seek?To the moon/To the bottom of the sea/To Pig City/To a volcano
+What does Red find out he cannot do?Swim/Dance/Whistle/Ride a bike
+What does Bomb use for a superhero cape?A red blanket/A green leaf/A beach towel/A yellow curtain
+What do the pigs find frozen in the ice?A cave pig/A mammoth/A dinosaur/A pirate ship
+What kind of giant toy scares Pig City?A robot dog/A robot cat/A robot bear/A robot duck
+What does Chuck have as a pretend friend?A rock/A pumpkin/A coconut/A balloon
+What kind of tournament does Bomb enter?Jousting/Archery/Chess/Bowling
+What does Professor Pig’s mixture make King Pig grow?A long beard/A long tail/Giant ears/Green feathers
+Which sport does Matilda wear a pig nose to go and see?Ice hockey/Soccer/Tennis/Basketball
+What does Matilda play in a music battle with a pig?The saxophone/The violin/The piano/The drums
+What shape is the jewel that King Pig sneaks off with?An egg/A heart/A star/A crown
+What color do the Blues paint Chuck’s hair?White/Green/Pink/Purple
+What kind of monster is Count Porcula?A vampire/A werewolf/A mummy/A zombie
+What does Chuck break and then try to fix?The slingshot/The nest/The bridge/The swing
+What do the birds and King Pig fight over at Christmas?A tree/A sled/A stocking/A candy cane
+What do the pigs send to the nest after they kidnap Matilda?A robot that looks like her/A painting of her/A letter from her/A statue of her
+How does Chuck spoil Matilda’s garden photos?He pops up in all of them/He hides her camera/He covers the lens/He squashes the flowers
+What does Chef Pig teach a class to make?Cakes/Pizza/Soup/Sushi
+What does a magician do to King Pig by accident?Makes him vanish/Makes him tiny/Turns him blue/Saws him in half
+Which old toy does King Pig throw away and then want back?His teddy bear/His toy train/His yo-yo/His spinning top
+What food leaves a stain on King Pig’s back?A hot dog/An ice cream/A taco/A jelly doughnut
+`)
