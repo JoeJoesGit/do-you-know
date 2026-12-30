@@ -129,7 +129,10 @@
   "What's New, Scooby-Doo?": "-",
   "Piggy Tales": "-",
   "Saturday Morning Minions": "despicableme:Saturday Morning Minions",
-  "Nickelodeon Puppy Palooza!": "yt:fvnK1EAyO8w/2"
+  "Nickelodeon Puppy Palooza!": "yt:fvnK1EAyO8w/2",
+  "The Pebble and the Penguin": "20thcenturyfox:The Pebble and the Penguin",
+  "The Care Bears Movie": "carebears:The Care Bears Movie",
+  "Angry Birds Toons": "angrybirds:Angry Birds Toons: The Complete Season One"
  },
  "wikis": [
   ["Merry Madagascar|Madagascar", ["madagascar", "dreamworks"]],
@@ -199,7 +202,9 @@
   ["Boss Baby", ["bossbaby"]],
   ["^Hop$", ["hop", "hopmovie"]],
   ["Museum", ["20thcenturyfox"]],
-  ["Spider-Verse|Spectacular", ["marvelanimated"]]
+  ["Spider-Verse|Spectacular", ["marvelanimated"]],
+  ["Pebble and the Penguin", ["donbluth", "warnerbros", "mgm"]],
+  ["Care Bears", ["carebears"]]
  ],
  "characters": {
   "Pokémon: The First Movie (English dub)": {"Ash": "pokemon:Ash Ketchum", "Misty": "pokemon:Misty", "Brock": "pokemon:Brock"},
@@ -282,7 +287,10 @@
   "Planet 51": {"Captain Charles": "planet51:Chuck Baker"},
   "Shrek": {"Pinocchio": "shrek:Pinocchio"},
   "Tangled": {"Pascal": "disney:Pascal"},
-  "Turning Red": {"Priya": "disney:Priya Mangal"}
+  "Turning Red": {"Priya": "disney:Priya Mangal"},
+  "The Pebble and the Penguin": {"Hubie": "donbluth:File:Hubieandpebblegreens.png", "Marina": "mgm:File:Marina.png", "Rocko": "mgm:File:Rocko.png", "Drake": "mgm:File:Drake.png"},
+  "The Care Bears Movie": {"Tenderheart Bear": "carebears:File:Tenderheart Movie.png", "Love-a-Lot Bear": "carebears:File:Lovealot nelvana.jpg", "Grumpy Bear": "carebears:File:Grumpy Movie.png", "Brave Heart Lion": "https://vignette.wikia.nocookie.net/carebears/images/9/9f/CC.png/revision/latest/window-crop/width/220/x-offset/25/y-offset/30/window-width/220/window-height/310", "Mr. Cherrywood": "https://vignette.wikia.nocookie.net/carebears/images/a/a6/F0B0F772-537B-4E15-BEA3-4A13F2660E3A.jpeg/revision/latest/window-crop/width/401/x-offset/205/y-offset/0/window-width/401/window-height/393", "the evil spirit": "carebears:File:Carebears2.png", "Jason": "https://vignette.wikia.nocookie.net/carebears/images/1/18/Secret_Movie.png/revision/latest/window-crop/width/325/x-offset/0/y-offset/0/window-width/325/window-height/430"},
+  "Angry Birds Toons": {"Red": "angrybirds:File:ABToonsRed.png", "Chuck": "angrybirds:File:Toons Chuck.png", "Bomb": "angrybirds:File:ABToons Bomb.png", "Matilda": "angrybirds:File:20130404-matilda..png", "Terence": "angrybirds:File:TerenceToonsNew.png", "The Blues": "angrybirds:File:THE BLUES TOONS copy.png", "Bubbles": "angrybirds:File:ABToons Bubbles.png", "King Pig": "angrybirds:File:KingPigToons-SmileGrin.png", "Corporal Pig": "angrybirds:File:Toons Corporal Pig Angry.png", "Foreman Pig": "angrybirds:File:ForemanPigToons.png", "Chef Pig": "angrybirds:File:Chef Pig Toons.png", "Professor Pig": "angrybirds:File:ProfessorPigToons.png"}
  },
  "stills": {
   "Babe": ["babe:File:Babe-maa-babe-1995-RYYK4W", "babe:File:5 Babe PIG"],
@@ -373,7 +381,10 @@
   "The Spectacular Spider-Man": ["marvelanimated:File:Spider-Man Dodges Spikes SSM", "marvelanimated:File:Spider-Man vs Venom SSM", "marvelanimated:File:Norman Pleads With Spider-Man SSM", "marvelanimated:File:Spider-Man Dives SSM"],
   "Toy Story 3": ["disney:File:Toy-story3-disneyscreencaps.com-308", "disney:File:Toy-story3-disneyscreencaps.com-8690", "disney:File:Toy-story3-disneyscreencaps.com-782", "disney:File:Toy Story 3 Cine-Explore image (486)"],
   "What's New, Scooby-Doo?": ["scoobydoo:File:Scooby Snax (WNSD)", "scoobydoo:File:Scooby-Doo (WNSD)", "scoobydoo:File:Hollywood extras (A Scooby-Doo Valentine)"],
-  "Saturday Morning Minions": ["despicableme:File:2DMinions4", "despicableme:File:SATURDAY MORNING MINIONS - Episode 1- Mini Vacation (Illumination Entertainment) HD", "despicableme:File:SATURDAY MORNING MINIONS - Episode 4 - Slip n Slide (Illumination Entertainment) HD"]
+  "Saturday Morning Minions": ["despicableme:File:2DMinions4", "despicableme:File:SATURDAY MORNING MINIONS - Episode 1- Mini Vacation (Illumination Entertainment) HD", "despicableme:File:SATURDAY MORNING MINIONS - Episode 4 - Slip n Slide (Illumination Entertainment) HD"],
+  "The Pebble and the Penguin": ["warnerbros:File:TPATP 7.jpg", "warnerbros:File:Pebble-penguin-disneyscreencaps.com-234.jpg", "donbluth:File:Pebble-penguin-disneyscreencaps com-5637.jpg", "donbluth:File:Pebble-penguin-disneyscreencaps com-6620.jpg"],
+  "The Care Bears Movie": ["carebears:File:The Care Bears Movie 1.jpg", "carebears:File:Screenshot 2026-10-03 09.36.24.png", "carebears:File:Young Nicholas.jpg", "carebears:File:Friend Movie.png"],
+  "Angry Birds Toons": ["angrybirds:File:5Toons2.jpg", "angrybirds:File:Off Duty Not Working.PNG", "angrybirds:File:704084 498063530273938 963291412 o.png", "angrybirds:File:CRASH TEST PIGGIES ALLMOST GRAB EGGS.jpg"]
  },
  "skipStills": {
   "Incredibles 2": ["a7a0506c1f80", "0150e4cbdc56"],
