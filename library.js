@@ -1,8 +1,10 @@
 // When appending a batch to collection.js, move this marker to its first title.
+// Leave it in place if the last batch is only a few days old.
 const firstAddition='The Pebble and the Penguin'
 const firstIndex=library.findIndex(m=>m.name===firstAddition)
 const latest=new Set(firstIndex<0?[]:library.slice(firstIndex).map(m=>m.name))
-const launchKey='quiz-premiere:'+firstAddition
+// The seven days start over when a newer title joins the batch.
+const launchKey='quiz-premiere:'+library.at(-1).name
 let premiere=Date.now()
 try{
  const saved=Number(localStorage.getItem(launchKey))
@@ -15,7 +17,11 @@ const badge='<b class="newTag"><em aria-hidden="true">★</em> NEW</b>'
 // A little theater marquee that scrolls the names of what was just added.
 function premiereTicket(){
  if(!announcing())return ''
- const names=[...latest].sort((a,b)=>a.localeCompare(b)),shown=names.slice(0,10)
+ // Newest first. A big batch from one series shares a single line.
+ const names=[...new Set(library.filter(isLatest).reverse().map(m=>{
+  const mates=familyOf.get(m)?.entries.filter(isLatest).length
+  return mates>3?mates+' '+familyOf.get(m).label+' movies':m.name
+ }))],shown=names.slice(0,10)
  if(names.length>shown.length)shown.push('and '+(names.length-shown.length)+' more')
  const line=shown.map(n=>`<span>${escapeHTML(n)}</span>`).join('')
  // One short title still has to fill the sign.
@@ -48,7 +54,7 @@ const families=[
  ['Night at the Museum',/^Night at the Museum/],['The Secret of NIMH',/^The Secret of NIMH/],
  ["Surf's Up",/^Surf['’]s Up/],['Ted',/^Ted(?: |$)/],
  ['Paul Blart: Mall Cop',/^Paul Blart/],['The Simpsons',/^The Simpsons/],
- ['Peanuts',/Peanuts|Charlie Brown/],['Angry Birds',/Angry Birds|Piggy Tales/],
+ ['Peanuts',/Peanuts|Charlie Brown/],['Angry Birds',/Angry Birds|Piggy Tales/],['Transformers',/Transformers|^Bumblebee$/],
  ['Scooby-Doo',/Scooby-Doo|^Scoob!/],['Rugrats',/^(The )?Rugrats|^All Grown Up!/],
  ['The Jungle Book',/^The Jungle Book/],['Garfield',/^Garfield/],
  ['Paddington',/^Paddington/],['Dumbo',/^Dumbo/],['Alvin and the Chipmunks',/^Alvin and the Chipmunks/],
