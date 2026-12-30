@@ -48,7 +48,7 @@ const families=[
  ['Night at the Museum',/^Night at the Museum/],['The Secret of NIMH',/^The Secret of NIMH/],
  ["Surf's Up",/^Surf['’]s Up/],['Ted',/^Ted(?: |$)/],
  ['Paul Blart: Mall Cop',/^Paul Blart/],['The Simpsons',/^The Simpsons/],
- ['Peanuts',/Peanuts|Charlie Brown/],['Angry Birds',/Angry Birds|Piggy Tales/],
+ ['Peanuts',/Peanuts|Charlie Brown/],['Angry Birds',/Angry Birds|Piggy Tales/],['Transformers',/Transformers|^Bumblebee$/],
  ['Scooby-Doo',/Scooby-Doo|^Scoob!/],['Rugrats',/^(The )?Rugrats|^All Grown Up!/],
  ['The Jungle Book',/^The Jungle Book/],['Garfield',/^Garfield/],
  ['Paddington',/^Paddington/],['Dumbo',/^Dumbo/],['Alvin and the Chipmunks',/^Alvin and the Chipmunks/],
