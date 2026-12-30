@@ -17,6 +17,8 @@ So a change to the current game reaches the website only after this:
 2. Run `python tools/lock_game.py` on the family computer (needs `pip install cryptography`).
 3. Commit locked/game together with the change.
 
+An open tab looks for a newer locked/game when it comes back on screen, at most every ten minutes, and starts it from the home page, never during a round. old-pages.js does the same for copies from before the lock.
+
 Previous steps back through the current round and restores the original answer choices. Skip and Next follow that same path forward. A skipped question can still earn a star. Replaying an already credited turn cannot add to the score or trophies. Starting a new round clears this navigation history.
 
 After a guess or reveal, use Check this answer → I think it’s wrong. Settings → Questions to check lets you review, share or copy the list. Reports are stored locally and included in backups. Nothing is submitted to GitHub. On a device connected for online saving they are also sent to the family's own service. Search YouTube opens results in a new tab with movie-specific search terms. Only the search terms go to YouTube, not the review list.

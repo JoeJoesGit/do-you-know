@@ -56,5 +56,32 @@ async function openDoor(){
  let game
  try{game=await openGame(data,key)}catch{return playBase()}
  playGame(game)
+ keepCurrent(data)
+}
+// A tab can stay open for days, or come back from memory, with an old game in
+// it. When a newer one is out, start it from the home page, never mid-round.
+function keepCurrent(playing){
+ const same=(a,b)=>{
+  const x=new Uint8Array(a),y=new Uint8Array(b)
+  return x.length===y.length&&x.every((n,i)=>n===y[i])
+ }
+ let newer=false,busy=false,looked=Date.now()
+ async function look(){
+  if(newer||document.hidden||Date.now()-looked<600000)return
+  looked=Date.now()
+  const latest=await get('locked/game')
+  newer=!!latest&&!same(latest,playing)
+ }
+ const resting=()=>document.body.dataset.view==='home'&&!document.hidden&&!document.querySelector('dialog[open]')
+ async function change(){
+  if(!newer||busy||!resting())return
+  busy=true
+  // Only leave a working page when the next one can load.
+  if(await get('locked/game')&&resting())location.reload()
+  else setTimeout(()=>{busy=false},30000)
+ }
+ document.addEventListener('visibilitychange',look)
+ setInterval(look,60000)
+ setInterval(change,1000)
 }
 openDoor()
