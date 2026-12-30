@@ -71,7 +71,7 @@ function fire(target,prize=false){
 const scenery=[
  /Finding|Mermaid|SpongeBob|Luca|Moana|Piper/,
  /Shrek|Brave|Dragon|Tangled|Pony|Beauty and|Aladdin|Hercules|Princess|Gnomeo|Kiki|Spirited|Hoodwinked/,
- /Frozen|Ice Age|Merry Madagascar/,
+ /Frozen|Ice Age|Merry Madagascar|Pebble and the Penguin/,
  /Toy Story|Geri|Luxo|LEGO|Piece by Piece|Shaggy|Bao/,
  /Cars/,
  /Madagascar|Jumanji|Lion King|Croods|Kung Fu|Totoro|Encanto|Bug|Open Season|Turning Red|Tarzan|Mulan|Up|Emperor|Birds/,

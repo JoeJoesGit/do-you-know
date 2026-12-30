@@ -1,5 +1,5 @@
 // When appending a batch to collection.js, move this marker to its first title.
-const firstAddition='Bambi'
+const firstAddition='The Pebble and the Penguin'
 const firstIndex=library.findIndex(m=>m.name===firstAddition)
 const latest=new Set(firstIndex<0?[]:library.slice(firstIndex).map(m=>m.name))
 const launchKey='quiz-premiere:'+firstAddition
