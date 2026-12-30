@@ -97,7 +97,7 @@ const modes=[
  ['Who Said It?',"play('Quotes')"],['Characters',"play('Characters')"],['Surprise Me!','play()'],['Movie Scenes',"play('Scenes')"]
 ]
 function modeTiles(items,extra=''){
- return `<section class="modes ${extra}">${items.map(([name,action,color,icon])=>`<button class="tile t${color}" onclick="${action}">${piece(icon)}<span>${name}</span><b aria-hidden="true">›</b></button>`).join('')}</section>`
+ return `<section class="modes ${extra}">${items.map(([name,action,color,icon,mark=''])=>`<button class="tile t${color}" onclick="${action}">${piece(icon)}<span>${name}</span><b aria-hidden="true">›</b>${mark}</button>`).join('')}</section>`
 }
 function quizTiles(order){
  return modeTiles(order.map(i=>[...modes[i],i,i===6?8:i]))

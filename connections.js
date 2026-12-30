@@ -110,7 +110,7 @@ function chainQuestions({from,path}){
 const trips=[['Short trip',3,false,'3 hops'],['Long trip',5,false,'5 hops'],['All the way around',4,true,'A loop of 4 movies'],['The big loop',6,true,'A loop of 6 movies'],['The giant loop',8,true,'A loop of 8 movies']]
 function chainMenu(){
  journey=null
- page(`<h1>Movie Chains</h1><section class="card"><p>Hop from movie to movie. Each hop is somebody who is in both!</p>
+ page(`<h1>Movie Chains</h1><section class="card"><p>Chain movies together based on which actors they have in common.</p>
  <div class="list">${trips.map(([name,,,what],i)=>`<button onclick="startChain(${i})">${name}<small class="what">${what}</small></button>`).join('')}</div></section>
  <button onclick="shows()">‹ Shows</button>`)
 }

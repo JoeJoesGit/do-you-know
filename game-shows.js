@@ -69,11 +69,20 @@ document.addEventListener('click',event=>{
  document.body.append(box)
  setTimeout(()=>box.remove(),900)
 },true)
+// The new shows wear a NEW corner for seven days, counted on each device from
+// the first time it sees them. For the next new show, change the key.
+let showsSince=Date.now()
+try{
+ const showsKey='quiz-new-shows:Movie Chains',saved=Number(localStorage.getItem(showsKey))
+ if(saved>0&&saved<=showsSince)showsSince=saved
+ else localStorage.setItem(showsKey,String(showsSince))
+}catch{}
+const newCorner=()=>Date.now()-showsSince<7*86400000?'<i class="newCorner"><em>NEW</em></i>':''
 function studioLinks(){
  const backdrop=activeTheme.tint?`<div class="homeScene" aria-hidden="true"><img ${realImage(activeTheme.file)} alt=""></div>`:''
  return backdrop+modeTiles([
   ['Pick a Movie','pick()',0,0],['Quiz Categories','quizCategories()',3,3],
-  ['Game Shows','shows()',1,1],['Did You Know?','facts()',2,8]
+  ['Game Shows','shows()',1,1,newCorner()],['Did You Know?','facts()',2,8]
  ],'hub')
 }
 function quizCategories(){
@@ -96,7 +105,7 @@ const newShows=[
 let clockId,round={},decks={}
 function leaveStudio(){clearInterval(clockId)}
 function shows(){
- page(`<h1>Game Shows</h1><div class="programs">${newShows.map(([name,desc,n,go])=>`<button onclick="${go}"><img ${realImage(still(n))} alt=""><span>${name}<small>${desc}</small></span></button>`).join('')}${programs.map(([name,desc,n],i)=>`<button onclick="programs[${i}][3]()"><img ${realImage(still(n))} alt=""><span>${name}<small>${desc}</small></span></button>`).join('')}</div>`)
+ page(`<h1>Game Shows</h1><div class="programs">${newShows.map(([name,desc,n,go])=>`<button onclick="${go}"><img ${realImage(still(n))} alt=""><span>${name}<small>${desc}</small></span>${newCorner()}</button>`).join('')}${programs.map(([name,desc,n],i)=>`<button onclick="programs[${i}][3]()"><img ${realImage(still(n))} alt=""><span>${name}<small>${desc}</small></span></button>`).join('')}</div>`)
 }
 function deal(name,items){
  if(!decks[name]?.length)decks[name]=mix(items)
