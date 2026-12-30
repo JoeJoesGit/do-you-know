@@ -23,7 +23,8 @@ function trackTurn(what){
  turn.noted??={}
  if(turn.noted[what])return
  turn.noted[what]=true
- if(what==='seen'&&!sync.counts['seen|'+q.key]&&!sync.known?.[q.key])track('new')
+ // Chains are made up on the spot, so they say nothing about questions running out.
+ if(what==='seen'&&q.type!=='Movie Chains'&&!sync.counts['seen|'+q.key]&&!sync.known?.[q.key])track('new')
  track(what,q.key)
  if((what==='right'||what==='show')&&!turn.noted.done){turn.noted.done=true;track('done')}
  if(what==='miss'||what==='show')noteMark('q',q.key,{movie:q.m.name,text:q.text+(q.alt||q.real?' [picture]':''),answer:q.choices[0],options:q.choices.slice(0,60)})

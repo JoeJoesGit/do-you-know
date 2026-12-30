@@ -135,6 +135,7 @@ function play(type,id){
 // Only starting a new round resets the set of dealt questions.
 let movieRound=false
 function beginRound(fromMovie=selected!=null&&selected>=0){
+ journey=null
  movieRound=fromMovie
  trail=[]
  position=-1
@@ -221,28 +222,28 @@ function pickNext(deck){
 function next(){
  if(position+1<trail.length)return revisit(position+1)
  const deck=remaining(pool)
- if(!deck.length)return roundComplete()
- q=pickNext(deck)
+ if(!deck.length)return journey?.kind==='chain'?chainFinale():journey?similarDone():roundComplete()
+ q=journey?.kind==='chain'?pool.find(x=>deck.includes(x)):pickNext(deck)
  save.recent=[...save.recent.filter(x=>x!=q.key),q.key].slice(-bank.length)
  persist()
- options=mix([q.choices[0],...mix(q.choices.slice(1)).slice(0,3)])
+ options=q.all?mix([...q.all,...q.choices.slice(1)]):mix([q.choices[0],...mix(q.choices.slice(1)).slice(0,3)])
  trail.push({q,options,credited:false})
  revisit(trail.length-1)
  trackTurn('seen')
 }
 function draw(){
- let picture=realPicture(q)
- const faces=answerFaces(q,options)
+ let picture=q.pair?`<div class="pair">${q.pair.map(m=>moviePoster(m)).join('')}</div>`:q.heading?'':realPicture(q)
+ const faces=q.heading?[]:answerFaces(q,options)
  if(q.photo)picture='<img class="clue" alt="Mystery character" src="'+q.photo+'">'
  if(q.clue!=null)picture=`<button class="clue" aria-label="Enlarge picture. ${q.alt}" onclick="enlarge()" style="${clueStyle(q.clue,q.atlas)}"></button>`
- const poster=!picture&&!q.guess&&!q.photo&&typeof miniPoster==='function'?miniPoster(q.m):''
- page(`<article class="board ${picture?'visual':''}">${picture}<div><h2>${poster}${q.guess?'Name the Movie':q.m.name}</h2><div class="question">${q.text}</div></div></article>
+ const poster=!picture&&!q.guess&&!q.heading&&!q.photo&&typeof miniPoster==='function'?miniPoster(q.m):''
+ page(`${journeyTop()}<article class="board ${picture?'visual':''}">${picture}<div><h2>${poster}${q.heading||(q.guess?'Name the Movie':q.m.name)}</h2><div class="question">${q.text}</div></div></article>
  <div class="result"><div id="feedback" role="status"></div></div>
- <div class="answers">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCD'[i]}</b>${faces[i]?'<img class="face" alt="" '+realImage(faces[i])+'>':''}<span>${a}</span></button>`).join('')}</div>
+ <div class="answers ${q.posters?'posters':''}">${options.map((a,i)=>`<button class="answer" onclick="check(options[${i}],this)"><b>${'ABCDEF'[i]}</b>${q.posters?moviePoster(movieNamed(a)):''}${faces[i]?'<img class="face" alt="" '+realImage(faces[i])+'>':''}<span>${q.posters?shortName(a):a}</span></button>`).join('')}</div>
  <footer id="actions">${previousButton()}
  <button onclick="finish(false)">Show answer</button><button onclick="next()">Skip ›</button></footer>
  <div id="reviewLink"></div>
- ${selected!=null?'<button class="small" onclick="pick(true)">Change movie</button>':q.clue!=null?'<button class="small" onclick="pictureMenu()">Picture rounds</button>':''}`,'play',q.guess?null:q.m)
+ ${selected!=null?'<button class="small" onclick="pick(true)">Change movie</button>':q.clue!=null?'<button class="small" onclick="pictureMenu()">Picture rounds</button>':''}`,'play',q.guess||q.heading?null:q.m)
 }
 function mark(btn,yes){
  btn.classList.add(yes?'correct':'wrong')
@@ -250,9 +251,19 @@ function mark(btn,yes){
  btn.querySelector('b').innerHTML=glyph(yes?'yes':'no')
  btn.setAttribute('aria-label',btn.textContent+(yes?', correct':', try another'))
 }
+const isRight=a=>q.all?q.all.includes(a):a===q.choices[0]
 function check(a,btn){
  if(done)return
- if(a===q.choices[0])return finish(true,btn)
+ if(isRight(a)){
+  // Some questions have more than one right answer to find.
+  const left=q.all?q.all.length-document.querySelectorAll('.answer.correct').length-1:0
+  if(!left)return finish(true,btn)
+  mark(btn,true)
+  sfx('tap')
+  $('feedback').className='right'
+  $('feedback').innerHTML=glyph('yes')+(left===1?'Yes! One more':'Yes! '+left+' more')
+  return
+ }
  mark(btn,false)
  trail[position].miss=a
  trackPick(a)
@@ -281,12 +292,14 @@ function finish(win,btn){
  $('feedback').className='right'
  $('feedback').innerHTML=win?glyph('yes')+'You got it!'+(earned?'<span class="bonus">+1 star</span>':''):'Here’s the answer'
  document.querySelectorAll('.answer').forEach((b,i)=>{
-  if(options[i]===q.choices[0])mark(b,true)
+  if(isRight(options[i])&&!b.classList.contains('correct'))mark(b,true)
   b.disabled=true
  })
  if(win)fire(btn)
  if(earned)sendStar(btn)
- $('feedback').insertAdjacentHTML('afterend',youtubeLink(q))
+ if(q.heading)$('feedback').insertAdjacentHTML('afterend',afterNote())
+ else $('feedback').insertAdjacentHTML('afterend',youtubeLink(q))
+ journeyStep()
  $('reviewLink').replaceChildren()
  $('actions').innerHTML=''
  delay=setTimeout(()=>{

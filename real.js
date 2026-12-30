@@ -142,7 +142,7 @@ async function start(){
   document.head.append(css)
   await new Promise(resolve=>{
    const script=document.createElement('script')
-   script.src='game-shows.js?v=2'
+   script.src='game-shows.js?v=3'
    script.onload=script.onerror=resolve
    document.body.append(script)
   })
