@@ -1,14 +1,14 @@
 // These are snapshots so a later edit to a question won't rewrite a report.
 function validFlag(r){
  return r&&['key','movie','question','answer','picked','picture','date'].every(k=>typeof r[k]==='string'&&r[k].length<500)
-  &&Array.isArray(r.options)&&r.options.length<=4&&r.options.every(s=>typeof s==='string'&&s.length<200)
+  &&Array.isArray(r.options)&&r.options.length<=6&&r.options.every(s=>typeof s==='string'&&s.length<200)
 }
 function escapeHTML(s){
  return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 }
 function reportForTurn(){
  return {
-  key:q.key,movie:q.m.name,question:q.text,answer:q.choices[0],
+  key:q.key,movie:q.heading||q.m.name,question:q.text,answer:q.choices[0],
   picked:trail[position].miss||'',options:[...options],picture:q.alt||(q.photo?'Custom picture':q.real?.alt||''),
   date:new Date().toLocaleDateString()
  }
@@ -28,7 +28,7 @@ function reviewLink(){
 function checkPanel(){
  const saved=save.flags.find(r=>r.key===q.key)
  present(`<h2>${saved?'Saved for review':'Check this answer'}</h2>
- <p>${q.m.name}</p><p>${q.text}</p>
+ <p>${q.heading||q.m.name}</p><p>${q.text}</p>
  ${done?'<p>Game answer <strong>'+q.choices[0]+'</strong></p>':''}
  ${saved?'<p>'+(storageOK?'You can find this in Settings under Questions to check.':'Storage unavailable. Share it before leaving.')+'</p><div class="row"><button class="prime" onclick="sendFlags(true)">Share question</button><button onclick="undoFlag()">Undo flag</button></div><div id="shareStatus" role="status"></div>':
  '<div class="row"><button class="prime" onclick="flagTurn()">I think it’s wrong</button></div><p>'+(sync?'Joe will take a look.':'Save it here to check later. Nothing gets sent.')+'</p>'}

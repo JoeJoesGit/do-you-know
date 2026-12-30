@@ -41,7 +41,7 @@ for f in dict.fromkeys(used):
     size += len(data)
     ext = f.rsplit('.', 1)[1].lower()
     files[f] = [name, 'image/' + {'jpg': 'jpeg'}.get(ext, ext)]
-keep = {name for name, _ in files.values()} | {'index'}
+keep = {name for name, _ in files.values()} | {'index', 'game'}
 for old in LOCKED.iterdir():
     if old.name not in keep:
         old.unlink()

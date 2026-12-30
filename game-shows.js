@@ -89,10 +89,14 @@ const programs=[
  ['First to Last','Put movies in release order',389,timeline],
  ['Picture Dash','Play at your pace or race the clock',151,dashMenu]
 ]
+const newShows=[
+ ['Movie Chains','Hop from movie to movie',45,'chainMenu()'],
+ ...(similarities.length?[['Similarities','Find what movies share',30,'playSimilar()']]:[])
+]
 let clockId,round={},decks={}
 function leaveStudio(){clearInterval(clockId)}
 function shows(){
- page(`<h1>Game Shows</h1><div class="programs">${programs.map(([name,desc,n],i)=>`<button onclick="programs[${i}][3]()"><img ${realImage(still(n))} alt=""><span>${name}<small>${desc}</small></span></button>`).join('')}</div>`)
+ page(`<h1>Game Shows</h1><div class="programs">${newShows.map(([name,desc,n,go])=>`<button onclick="${go}"><img ${realImage(still(n))} alt=""><span>${name}<small>${desc}</small></span></button>`).join('')}${programs.map(([name,desc,n],i)=>`<button onclick="programs[${i}][3]()"><img ${realImage(still(n))} alt=""><span>${name}<small>${desc}</small></span></button>`).join('')}</div>`)
 }
 function deal(name,items){
  if(!decks[name]?.length)decks[name]=mix(items)

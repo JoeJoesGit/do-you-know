@@ -1552,3 +1552,36 @@ What do Orion and D-16 use to enter the race?Jetpacks/Rocket skates/Hoverboards/
 Where do Orion and D-16 first meet B-127?The garbage incinerator/The training room/The repair shop/The loading dock
 What does Alpha Trion give the friends so they can transform?Transformation cogs/Energon cubes/Power crystals/Engine boosters
 `)
+
+stories("The Wild", ["Wikipedia","https://en.wikipedia.org/wiki/The_Wild"], `
+What does Ryan want to learn to do like his dad?Roar/Hunt/Climb/Swim
+What game do Samson and his friends play after closing time?Turtle curling/Turtle bowling/Turtle racing/Turtle hockey
+What color is the shipping container Ryan climbs into?Green/Blue/Yellow/Red
+What kind of truck gives Samson and his friends a ride?Garbage truck/Moving truck/Delivery truck/Fire truck
+Who gives Samson’s group directions to the docks?Two alligators/Two pigeons/Two raccoons/Two monkeys
+What kind of boat does Samson take from the harbor?A tugboat/A sailboat/A speedboat/A fishing boat
+Where was Samson really born?At a circus/On a farm/At a zoo/On a wildlife reserve
+Which animals help Samson sneak into the volcano?Chameleons/Porcupines/Meerkats/Lemurs
+`)
+
+stories("The Bad Guys", ["Wikipedia","https://en.wikipedia.org/wiki/The_Bad_Guys_(film)"], `
+What is Mr. Snake especially good at?Opening safes/Picking pockets/Cracking computer codes/Making disguises
+What award does the gang plan to steal?The Golden Dolphin/The Golden Eagle/The Golden Lion/The Golden Whale
+Where does Marmalade send the gang to rescue guinea pigs?A research lab/A pet shop/An animal shelter/A school
+What does Wolf rescue from a tree?A cat/A puppy/A rabbit/A parrot
+Who was really dressed as the old lady at the award ceremony?Professor Marmalade/Governor Foxington/Mr. Shark/Chief Luggins
+What was Diane’s secret name when she was a thief?The Crimson Paw/The Scarlet Tail/The Ruby Claw/The Red Mask
+What treat does Snake give Shark at the hideout?A Push Pop/An ice cream sandwich/A candy bar/A jelly donut
+What does Snake swap for the real meteorite?A lamp/A bowling ball/A fishbowl/A paperweight
+`)
+
+stories("Playing with Fire", ["Wikipedia","https://en.wikipedia.org/wiki/Playing_with_Fire_(2019_film)"], `
+What are the firefighters on Supe’s team called?Smokejumpers/Fire rangers/Forest guards/Rescue pilots
+What kind of building does Supe rescue the children from?A cabin/A barn/A motel/A farmhouse
+What job does Supe hope to get?Division commander/Fire inspector/Chief pilot/Training officer
+Which animals does Dr. Hicks want to protect when the firefighters take water?Toads/Turtles/Salamanders/Beavers
+What does Brynn drive when she first tries to leave the station?An ATV/A golf cart/A pickup truck/A dirt bike
+What does Supe ride to catch up with the children on the dirt road?A girl’s bicycle/A boy’s scooter/A park ranger’s horse/A neighbor’s motorcycle
+How old does Zoey turn at her birthday party?Four/Three/Five/Six
+What creature is Supe’s bedtime story about?A yeti/A dragon/A giant/A werewolf
+`)

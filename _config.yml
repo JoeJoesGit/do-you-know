@@ -1,0 +1,32 @@
+# GitHub Pages publishes the front door (index.html, open.js), the base game and
+# locked/. The current game reaches the website only inside locked/game, so its
+# readable files are left out here.
+exclude:
+- game.html
+- bank.js
+- case.js
+- collection.js
+- connections.js
+- credits.js
+- fx.js
+- game-shows.js
+- library.js
+- movies.js
+- pictures.js
+- real.js
+- review.js
+- show.js
+- similarities.js
+- sources.js
+- stories-1.js
+- stories-2.js
+- stories.js
+- sync.js
+- themes.js
+- connections.css
+- game-shows.css
+- show.css
+- service
+- tools
+- README.md
+- ART.md
