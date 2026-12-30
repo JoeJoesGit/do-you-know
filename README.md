@@ -2,7 +2,9 @@
 
 [Play on GitHub Pages](https://joejoesgit.github.io/do-you-know/)
 
-Open index.html directly to play locally. No build, accounts or API keys required. Saving online is optional and described below. GitHub Pages publishes the main branch from the repository root.
+Open base/index.html for the original game or family.html for local development. GitHub Pages publishes main from the repository root. The root page sends visitors without a valid picture link or previously saved picture key to base/. Devices with the key decrypt family.bin.
+
+To update the family release, run `node tools/package-family.mjs` from this folder with the existing private picture link installed locally. Test both paths before publishing. Never commit the link, a decrypted bundle or new private source material. The repository and its history are public. Pages exclusions keep the existing development files off the site but cannot make previously published files private.
 
 Previous steps back through the current round and restores the original answer choices. Skip and Next follow that same path forward. A skipped question can still earn a star. Replaying an already credited turn cannot add to the score or trophies. Starting a new round clears this navigation history.
 

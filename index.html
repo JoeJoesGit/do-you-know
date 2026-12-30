@@ -1,36 +1,41 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#120929">
-<title>William, Do You Know?!</title>
-<link rel="stylesheet" href="show.css?v=13">
-</head>
-<body>
-<script src="themes.js?v=8"></script>
-<div id="back" aria-hidden="true"><div id="world"></div></div>
-<div id="atmosphere" aria-hidden="true"></div>
-<main></main>
-<dialog id="award"></dialog>
-<canvas id="burst" aria-hidden="true"></canvas>
-<script src="movies.js?v=9"></script>
-<script src="bank.js?v=7"></script>
-<script src="fx.js?v=7"></script>
-<script src="pictures.js?v=7"></script>
-<script src="sources.js?v=2"></script>
-<script src="collection.js?v=7"></script>
-<script src="stories.js?v=1"></script>
-<script src="stories-1.js?v=2"></script>
-<script src="stories-2.js?v=4"></script>
-<script src="library.js?v=18"></script>
-<script src="review.js?v=12"></script>
-<script src="show.js?v=16"></script>
-<script src="sync.js?v=3"></script>
-<script src="case.js?v=7"></script>
-<!-- Private and optional. The public site has no pictures folder. -->
-<script>var pictures</script>
-<script src="pictures/pictures.js"></script>
-<script src="real.js?v=5"></script>
-<script>start()</script>
-</body></html>
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>William, Do You Know?!</title></head>
+<body style="background:#120929;color:white">
+<p id="status">Opening the game…</p>
+<a style="color:white" href="base/">Play the original game</a>
+<script>
+(async()=>{
+ const local=location.protocol==='file:'
+ const original=()=>location.replace(local?'base/index.html':'base/')
+ const sent=location.hash.match(/[#&]pictures=([\w-]{43})(?=&|$)/)?.[1]
+ let token=sent
+ try{token??=localStorage.getItem('william-picture-key')}catch{}
+ if(!token)return original()
+ try{
+  const response=await fetch('family.bin',{cache:'no-cache'})
+  if(!response.ok)throw Error()
+  const bytes=new Uint8Array(await response.arrayBuffer())
+  let html
+  try{
+   const raw=Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
+   const secret=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+   const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},secret,bytes.slice(12))
+   const bundle=JSON.parse(new TextDecoder().decode(data))
+   const art={}
+   for(const [name,encoded] of Object.entries(bundle.images)){
+    const image=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0))
+    art[name]=URL.createObjectURL(new Blob([image],{type:'image/webp'}))
+   }
+   html=bundle.html.replace(/\b(palace|orbit|grand|cosmos|pieces|clues|cups|moreprizes)\.webp\b/g,name=>art[name])
+   window.familyArt=art
+  }catch{return original()}
+  document.open()
+  document.write(html)
+  document.close()
+ }catch{
+  document.getElementById('status').textContent='Could not load the game. Please reload to try again.'
+ }
+})()
+</script></body></html>

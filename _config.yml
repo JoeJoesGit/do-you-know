@@ -1,0 +1,17 @@
+﻿# Pages serves the original game and the encrypted family release.
+exclude:
+  - "*.js"
+  - "*.css"
+  - family.html
+  - service
+  - tools
+  - classic/art.js
+  - classic/game.js
+  - classic/scenes.js
+  - "*.webp"
+  - README.md
+  - ART.md
+include:
+  - base/art.js
+  - base/game.js
+  - base/movies.js
