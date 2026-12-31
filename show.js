@@ -24,6 +24,12 @@ window.addEventListener('storage',e=>{
   if(document.body.dataset.view==='case'&&!$('award').open)trophies()
  }
 })
+// A phone can freeze this tab while another one earns stars. Catch up first.
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden||!storageOK)return
+ try{Object.assign(save,JSON.parse(localStorage.getItem(key)))}catch{}
+ if($('stars'))$('stars').textContent=save.wins
+})
 window.addEventListener('pageshow',e=>{
  if(e.persisted){
   try{Object.assign(save,JSON.parse(localStorage.getItem(key)))}catch{}

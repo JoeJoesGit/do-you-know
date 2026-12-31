@@ -11,7 +11,8 @@ function privateKey(){
  }
  try{return localStorage.getItem(doorKey)}catch{}
 }
-async function get(file){
+// The copy this device already has is the last resort, when nothing answers.
+async function get(file,orSaved){
  for(const pause of [0,1000,3000]){
   await new Promise(resolve=>setTimeout(resolve,pause))
   try{
@@ -19,6 +20,10 @@ async function get(file){
    if(response.ok)return await response.arrayBuffer()
   }catch{}
  }
+ if(orSaved)try{
+  const saved=await fetch(file,{cache:'force-cache'})
+  if(saved.ok)return await saved.arrayBuffer()
+ }catch{}
 }
 async function openGame(data,sent){
  const bytes=Uint8Array.from(atob(sent.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
@@ -49,12 +54,47 @@ function tryAgain(){
 async function openDoor(){
  const key=privateKey()
  if(!key)return playBase()
- const data=await get('locked/game')
+ const data=await get('locked/game',true)
  // Never swap in the base game over a bad connection: it would look as if
  // the pictures and new movies were gone.
  if(!data)return tryAgain()
  let game
  try{game=await openGame(data,key)}catch{return playBase()}
  playGame(game)
+ keepCurrent(data)
+}
+// A tab can stay open for days, or come back from memory, with an old game in
+// it. When a newer one is out, start it from the home page, never mid-round.
+function keepCurrent(playing){
+ // This tab never goes back to a version it already started or tried, so mixed
+ // answers from the site can't make it reload again and again.
+ const id=data=>new Uint8Array(data,0,12).join()
+ let opened=[]
+ const remember=data=>{
+  opened=[...new Set([...opened,id(data)])]
+  sessionStorage.setItem('opened-games',JSON.stringify(opened))
+ }
+ try{opened=JSON.parse(sessionStorage.getItem('opened-games'))||[];remember(playing)}catch{return}
+ let newer=false,busy=false,looked=Date.now()
+ async function look(){
+  if(newer||document.hidden||Date.now()-looked<600000)return
+  looked=Date.now()
+  const latest=await get('locked/game')
+  newer=!!latest&&!opened.includes(id(latest))
+ }
+ const resting=()=>document.body.dataset.view==='home'&&!document.hidden&&!document.querySelector('dialog[open]')
+ async function change(){
+  if(!newer||busy||!resting())return
+  busy=true
+  // Only leave a working page when every file of the next one just loaded.
+  const ready=await Promise.all(['locked/game',location.pathname,import.meta.url].map(file=>get(file)))
+  if(ready.every(Boolean)&&resting()){
+   try{remember(ready[0])}catch{return}
+   location.reload()
+  }else setTimeout(()=>{busy=false},30000)
+ }
+ document.addEventListener('visibilitychange',look)
+ setInterval(look,60000)
+ setInterval(change,1000)
 }
 openDoor()

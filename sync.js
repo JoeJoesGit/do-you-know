@@ -186,6 +186,8 @@ function leaving(){
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)return leaving()
  lastTick=lastTouch=Date.now()
+ // Like the stars in show.js: another tab may have counted on.
+ try{sync=JSON.parse(localStorage.getItem(syncKey))||sync}catch{}
  if(sync){noteOpen();sendNow(true)}
 })
 window.addEventListener('online',()=>sendNow(true))
