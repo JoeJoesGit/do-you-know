@@ -7,9 +7,10 @@ permalink: /game-shows.js
 // asks the website for. So this answers instead: fetch the current page and
 // start it. The current game has game-shows.js inside locked/game.
 try{
- // One try every ten minutes, so it can never go round in circles.
+ // One try every ten minutes, and only if the current page really came, so it
+ // can never go round in circles.
  if(Date.now()-(sessionStorage.getItem('left-old-copy')||0)>600000){
   sessionStorage.setItem('left-old-copy',Date.now())
-  fetch(location.pathname,{cache:'reload'}).then(r=>r.ok&&location.reload()).catch(()=>{})
+  fetch(location.pathname,{cache:'reload'}).then(r=>r.ok?r.text():'').then(page=>page.includes('open.js')&&location.reload()).catch(()=>{})
  }
 }catch{}
