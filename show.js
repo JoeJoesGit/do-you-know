@@ -16,7 +16,7 @@ try{
 navigator.storage?.persist?.().catch(()=>{})
 save.likes??=[]
 delete save.count
-let storageOK=true,delay
+let storageOK=true
 window.addEventListener('storage',e=>{
  if(e.key===key&&e.newValue){
   Object.assign(save,JSON.parse(e.newValue))
@@ -78,19 +78,108 @@ function toggleSound(){
  document.querySelector('.sound').outerHTML=soundButton()
  sfx('correct')
 }
-function page(content,view='menu',m=null){
- if(typeof leaveStudio==='function')leaveStudio()
+// ---- the phone's Back button ----
+// Every screen has its own place in the browser's history, so Back returns to
+// the screen before and leaves the game only from the home page. A menu has a
+// name and a way to draw it again. Opening one that he came through goes back to
+// it, so no screen is ever listed twice. A round has no name: all its questions
+// are one screen, kept exactly as it was while he looks at another.
+let screens=[],here=-1,moving=0
+history.scrollRestoration='manual'
+const depth=()=>history.state?.depth||0
+if(!history.state)history.replaceState({depth:0},'')
+// Something about to happen in a round, such as the Next button appearing.
+let delay,waiting=null
+function later(action,ms){
+ waiting=action
+ delay=setTimeout(()=>{waiting=null;action()},ms)
+}
+function stopWaiting(){
  clearTimeout(delay)
+ waiting=null
+}
+function leaveScreen(){
+ const s=screens[here]
+ if(!s)return
+ s.scroll=scrollY
+ if(s.redraw)return
+ if(typeof pauseDash==='function'&&$('dash')&&round.seconds&&!round.paused)pauseDash()
+ s.nodes=[...app.childNodes]
+ s.waiting=waiting
+ s.game={selected,pool,q,options,done,trail,position,movieRound,journey}
+ s.round=typeof round==='object'?round:null
+}
+function placeScreen(s){
+ let i=s.name?screens.slice(0,here+1).findIndex(x=>x.name===s.name):-1
+ if(i<0)i=!s.name&&screens[here]&&!screens[here].name?here:here+1
+ if(i!==here)leaveScreen()
+ if(i>here)screens.length=i
+ here=i
+ screens[i]=s
+}
+function returnTo(i){
+ leaveScreen()
+ here=i
+ const s=screens[i]
+ if(s.redraw)s.redraw()
+ else{
+  ({selected,pool,q,options,done,trail,position,movieRound,journey}=s.game)
+  if(s.round)round=s.round
+  dress(s.view,s.m)
+  app.replaceChildren(...s.nodes)
+  $('stars').textContent=save.wins
+  document.querySelector('.sound').outerHTML=soundButton()
+  s.waiting?.()
+ }
+ window.scrollTo(0,s.scroll||0)
+}
+// Bring the browser's history in line with the screens. An open trophy or
+// picture counts as one more, so that Back closes it. Going back takes a moment,
+// and popstate finishes the job.
+function settle(){
+ if(Date.now()-moving<1000)return
+ const open=$('award').open&&navigator.userActivation?.hasBeenActive!==false
+ const want=here+(open?1:0)
+ if(open)screens.length=want
+ if(depth()>want){
+  moving=Date.now()
+  history.go(want-depth())
+ }
+ while(depth()<want)history.pushState({depth:depth()+1},'')
+}
+$('award').addEventListener('close',settle)
+window.addEventListener('popstate',e=>{
+ if(location.search)keepAddress()
+ if(moving){moving=0;return settle()}
+ // The address was changed by hand. Start over from here.
+ if(!e.state){
+  history.replaceState({depth:0},'')
+  screens=[];here=-1
+  return home()
+ }
+ if($('award').open)$('award').close()
+ if(depth()!==here&&screens[depth()])returnTo(depth())
+ settle()
+})
+function dress(view,m){
+ if(typeof leaveStudio==='function')leaveStudio()
+ stopWaiting()
  if($('award').open)$('award').close()
  document.body.classList.toggle('off',!save.motion)
  document.body.dataset.view=view
  if(view!=='home'&&view!=='movie'&&!(movieRound&&['play','complete'].includes(view)))rotateIfDue()
  stage(m)
  if(typeof movieBackdrop==='function')movieBackdrop(view,m)
+}
+// A menu gives its name and how to draw it again. See the Back button above.
+function page(content,view='menu',m=null,name='',redraw=null){
+ placeScreen({name,redraw,view,m})
+ dress(view,m)
  app.innerHTML=`<nav>${view==='home'?'<button onclick="trophies()">'+piece(6)+' Trophies</button>':'<button onclick="home()">'+glyph('back')+' Home</button>'}
  <span class="score">${piece(7)}<span id="stars">${save.wins}</span></span>${soundButton()}<button aria-label="Settings" onclick="settings()">${glyph('gear')}</button></nav>
  <div id="notice">${storageOK?'':'Storage unavailable. Save a copy in Settings.'}</div>${content}`
  window.scrollTo(0,0)
+ settle()
 }
 const modes=[
  ['Pick a Movie','pick()'],['Voice Actors',"play('Voices')"],['Picture Quiz',"pictureMenu()"],
@@ -111,7 +200,7 @@ function home(){
  <h1><small>WILLIAM,</small><strong>DO YOU KNOW?!</strong></h1>
  <div class="bulbs">${bulbs}</div></div>${premiereTicket()}</header>
  ${typeof studioLinks==='function'?studioLinks():quizTiles(order)}
- ${themePicker()}`,'home')
+ ${themePicker()}`,'home',null,'home',home)
 }
 function movieQuestions(id){
  return bank.filter(x=>x.m.id===id&&!x.guess)
@@ -123,7 +212,7 @@ function playable(items){
 }
 function movie(id){
  const m=library[id],items=movieQuestions(id),types=[...new Set(items.map(q=>q.type))]
- page(`<section class="card"><h1>${m.name}</h1><button class="prime" onclick="play('',${id})">Play all questions (${playable(items).length})</button><div class="list">${types.map(t=>`<button onclick="play('${t}',${id})">${t} (${playable(items.filter(x=>x.type===t)).length})</button>`).join('')}</div>${favoriteButton(m)}</section><button onclick="pick(true)">Change movie</button>`,'movie',m)
+ page(`<section class="card"><h1>${m.name}</h1><button class="prime" onclick="play('',${id})">Play all questions (${playable(items).length})</button><div class="list">${types.map(t=>`<button onclick="play('${t}',${id})">${t} (${playable(items.filter(x=>x.type===t)).length})</button>`).join('')}</div>${favoriteButton(m)}</section><button onclick="pick(true)">Change movie</button>`,'movie',m,'movie '+id,()=>movie(id))
 }
 let pool,q,options,done,selected,trail=[],position=-1
 function play(type,id){
@@ -305,7 +394,7 @@ function finish(win,btn){
  if(journey)journeyStep()
  $('reviewLink').replaceChildren()
  $('actions').innerHTML=''
- delay=setTimeout(()=>{
+ later(()=>{
   const label=position+1<trail.length||remaining(pool).length?'Next question ›':'Finish round ›'
   $('actions').innerHTML=previousButton()+'<button class="prime" id="next" onclick="next()">'+label+'</button><button onclick="trophies()">Trophies</button>'
   reviewLink()
@@ -331,7 +420,7 @@ function settings(){
  <button onclick="flagList()">Questions to check (${save.flags.length})</button>
  <h2>Keep your trophies</h2><p>Progress is saved in this browser. Save a copy to bring your trophies to another device.</p>${savingStatus()}
  <div class="row"><button onclick="backup()">Save a copy</button><button onclick="$('file').click()">Load a copy</button></div><input hidden type="file" id="file" accept=".json" onchange="restore(this.files[0])">
- <h2>Custom picture round</h2><p>Choose pictures named after characters. They stay in this tab.</p><button onclick="$('pics').click()">Choose pictures</button><input id="pics" hidden multiple type="file" accept="image/*" onchange="loadPictures(this.files)"><p id="status"></p></section>`)
+ <h2>Custom picture round</h2><p>Choose pictures named after characters. They stay in this tab.</p><button onclick="$('pics').click()">Choose pictures</button><input id="pics" hidden multiple type="file" accept="image/*" onchange="loadPictures(this.files)"><p id="status"></p></section>`,'menu',null,'settings',settings)
 }
 function backup(){
  const link=document.createElement('a');link.download='William-'+save.wins+'-stars.json';link.href=URL.createObjectURL(new Blob([JSON.stringify({...save,game:key})],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)

@@ -270,7 +270,7 @@ function askPage(){
  <input id="wish" maxlength="100" placeholder="Movie name" aria-label="Movie name" enterkeyhint="send" onkeydown="if(event.key==='Enter')sendAsk(this.value)">
  <button class="prime" onclick="sendAsk($('wish').value)">Ask for this movie</button><div id="wishNote" role="status"></div></section>
  <button onclick="pick()">Back to Pick a Movie</button>
- ${list.length?'<section class="card asked"><h2>You asked for</h2>'+list.map(t=>'<p>'+escapeHTML(t)+'</p>').join('')+'</section>':''}`)
+ ${list.length?'<section class="card asked"><h2>You asked for</h2>'+list.map(t=>'<p>'+escapeHTML(t)+'</p>').join('')+'</section>':''}`,'menu',null,'ask',askPage)
 }
 function sendAsk(value){
  const text=value.trim().replace(/\s+/g,' ').slice(0,100)

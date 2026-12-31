@@ -57,7 +57,7 @@ function flagList(){
  ${answerSources(r).map(([name,url])=>`<p><a style="color:var(--accent)" target="_blank" rel="noopener noreferrer" href="${url}">${escapeHTML(name)} ↗</a></p>`).join('')}
  <button class="small" onclick="resolveFlag(${i})">Mark checked</button></section>`).join('')}`:
  '<div class="card">No questions saved. After you answer, tap “Check this answer” to save one here.</div>'}
- <button onclick="settings()">Back to Settings</button>`)
+ <button onclick="settings()">Back to Settings</button>`,'menu',null,'flags',flagList)
 }
 function resolveFlag(i){
  const report=save.flags[i]
