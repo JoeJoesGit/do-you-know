@@ -112,7 +112,7 @@ function chainMenu(){
  journey=null
  page(`<h1>Movie Chains</h1><section class="card"><p>Chain movies together based on which actors they have in common.</p>
  <div class="list">${trips.map(([name,,,what],i)=>`<button onclick="startChain(${i})">${name}<small class="what">${what}</small></button>`).join('')}</div></section>
- <button onclick="shows()">‹ Shows</button>`)
+ <button onclick="shows()">‹ Shows</button>`,'menu',null,'chains',chainMenu)
 }
 function startChain(i){
  const [,hops,loop]=trips[i]
@@ -125,12 +125,13 @@ function startChain(i){
  page(`<section class="card trip"><h1>${around?`Can you go all the way around and get back to <em>${escapeHTML(shortName(a.name))}</em>?!`:`How do we get from <em>${escapeHTML(shortName(a.name))}</em> to <em>${escapeHTML(shortName(b.name))}</em>?!`}</h1>
  ${around?ring(films.slice(0,-1),()=>false):`<div class="ends">${moviePoster(a)}<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${moviePoster(b)}</div>`}
  <button class="prime" onclick="playJourney()">Let’s go! ›</button> <button class="small" onclick="startChain(${i})">A different one</button></section>
- <button onclick="chainMenu()">‹ Movie Chains</button>`,'trip')
+ <button onclick="chainMenu()">‹ Movie Chains</button>`,'trip',null,'trip')
 }
 function playJourney(){
  selected=null
  movieRound=false
  pool=journey.list
+ journey.reached=0
  trail=[]
  position=-1
  next()

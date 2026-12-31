@@ -142,7 +142,7 @@ async function start(){
    css.href=href
    document.head.append(css)
   }
-  for(const src of ['credits.js?v=1','connections.js?v=2','similarities.js?v=1','game-shows.js?v=4'])await new Promise(resolve=>{
+  for(const src of ['credits.js?v=1','connections.js?v=3','similarities.js?v=1','game-shows.js?v=5'])await new Promise(resolve=>{
    const script=document.createElement('script')
    script.src=src
    script.onload=script.onerror=resolve

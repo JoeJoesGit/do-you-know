@@ -55,7 +55,7 @@ function pictureMenu(){
  ${realMenu()}
  ${[['Movie Animals','animals',6],['Props & Places','clues',5],['Name the Movie','clues',10]].map(([name,atlas,i],j)=>bank.some(q=>q.type==='Pictures'&&[q.atlas==='animals',q.clue!=null&&!q.atlas,q.clue!=null&&q.guess][j])?
  `<button onclick="picturePlay(${j})"><div class="clue" style="${clueStyle(i,atlas)}"></div><span>${name}</span><b>›</b></button>`:'').join('')}
- </section><button class="prime" onclick="play('Pictures')">Mix them all</button>`)
+ </section><button class="prime" onclick="play('Pictures')">Mix them all</button>`,'menu',null,'pictures',pictureMenu)
 }
 function picturePlay(set){
  selected=null

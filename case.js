@@ -33,7 +33,7 @@ function trophies(){
   <span class="plate">${a.name}<small>${a.level?ranks[a.level]:a.n+' / '+a.next}</small></span></button>`).join('')+'</div>'
  }
  page(`<h1>William’s Trophy Case</h1><div class="row"><span>${items.filter(a=>a.level).length} of ${items.length} collected</span><button class="small" onclick="backup()">Save a copy</button></div>
- <div class="case">${shelves}</div><button onclick="home()">Home</button>`,'case')
+ <div class="case">${shelves}</div><button onclick="home()">Home</button>`,'case',null,'trophies',trophies)
 }
 function progress(a){
  return a.next?`<progress value="${a.n}" max="${a.next}"></progress><div>${a.n} / ${a.next} for ${ranks[a.level+1]}</div>`:'All '+a.goals.length+' levels earned!'
@@ -42,6 +42,7 @@ function present(content){
  const d=$('award')
  d.innerHTML=content
  if(!d.open)d.showModal()
+ settle()
  d.scrollTop=0
 }
 function inspect(id){

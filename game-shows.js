@@ -87,7 +87,7 @@ function studioLinks(){
 }
 function quizCategories(){
  const items=[1,2,3,4,6,5].map(i=>[...modes[i],i===5?7:i,i===6?8:i])
- page(`<h1>Quiz Categories</h1>${modeTiles(items)}`,'categories')
+ page(`<h1>Quiz Categories</h1>${modeTiles(items)}`,'categories',null,'categories',quizCategories)
 }
 const programs=[
  ['The Big Reveal','Uncover a mystery picture',28,reveal],
@@ -105,17 +105,17 @@ const newShows=[
 let clockId,round={},decks={}
 function leaveStudio(){clearInterval(clockId)}
 function shows(){
- page(`<h1>Game Shows</h1><div class="programs">${newShows.map(([name,desc,n,go])=>`<button onclick="${go}"><img ${realImage(still(n))} alt=""><span>${name}<small>${desc}</small></span>${newCorner()}</button>`).join('')}${programs.map(([name,desc,n],i)=>`<button onclick="programs[${i}][3]()"><img ${realImage(still(n))} alt=""><span>${name}<small>${desc}</small></span></button>`).join('')}</div>`)
+ page(`<h1>Game Shows</h1><div class="programs">${newShows.map(([name,desc,n,go])=>`<button onclick="${go}"><img ${realImage(still(n))} alt=""><span>${name}<small>${desc}</small></span>${newCorner()}</button>`).join('')}${programs.map(([name,desc,n],i)=>`<button onclick="programs[${i}][3]()"><img ${realImage(still(n))} alt=""><span>${name}<small>${desc}</small></span></button>`).join('')}</div>`,'menu',null,'shows',shows)
 }
 function deal(name,items){
  if(!decks[name]?.length)decks[name]=mix(items)
  return decks[name].pop()
 }
-function showStage(i,html){
+function showStage(i,html,name,redraw){
  if(i!==6||round.seconds==null)track('mode',i===7?'Did You Know?':programs[i][0])
  const bar=i===7?'<h2>Did You Know?</h2>':`<button class="small" onclick="shows()">‹ Shows</button><h2>${programs[i][0]}</h2>${i===6?'':`<button class="small" onclick="programs[${i}][3]()">Skip ›</button>`}`
  page(`<section id="studio"><div class="showbar">${bar}</div>
- <div id="set">${html}</div><div role="status" id="message"></div><div id="again"></div></section>`)
+ <div id="set">${html}</div><div role="status" id="message"></div><div id="again"></div></section>`,'menu',null,name,redraw)
 }
 function msg(text){$('message').textContent=text}
 function hit(btn){
@@ -270,7 +270,7 @@ function solveReveal(i,b){
  if(round.answers[i]!==round.c.name){
   $('clues').querySelectorAll('button').forEach(x=>x.disabled=true)
   miss(b,'Answer another question to guess again.')
-  delay=setTimeout(clueQuestion,1100)
+  later(clueQuestion,1100)
   return
  }
  $('set').querySelectorAll('.panels button').forEach(x=>x.classList.add('open'))
@@ -347,15 +347,16 @@ function dateTap(i,b){
 const dashLevels=[['No timer',0],['Easy',120],['Medium',75],['Hard',45]]
 const dashPoints=[100,80,60,40,20,10]
 const dashSize=10
+let dashKind=0
 function dashMenu(){
- round={type:0}
+ round={type:dashKind}
  showStage(6,`<h3>What do you want to name?</h3>
- <div class="dates"><button class="active" aria-pressed="true" onclick="dashType(this,0)">Characters</button><button aria-pressed="false" onclick="dashType(this,1)">Movies from scenes</button></div>
+ <div class="dates">${['Characters','Movies from scenes'].map((name,i)=>`<button class="${i===dashKind?'active':''}" aria-pressed="${i===dashKind}" onclick="dashType(this,${i})">${name}</button>`).join('')}</div>
  <h3>Choose your pace</h3><div class="six levels">${dashLevels.map(([name,sec],i)=>`<button onclick="startDash(${i})">${name}<small>${sec?clockLabel(sec):'Take your time'}</small></button>`).join('')}</div>
- <p class="hint">10 pictures · Up to 100 points each</p>`)
+ <p class="hint">10 pictures · Up to 100 points each</p>`,'dash menu',dashMenu)
 }
 function dashType(btn,i){
- round.type=i
+ round.type=dashKind=i
  btn.parentElement.querySelectorAll('button').forEach(b=>{
   b.classList.toggle('active',b===btn)
   b.setAttribute('aria-pressed',String(b===btn))
@@ -394,7 +395,7 @@ function nextDash(){
  msg('')
  $('dash').innerHTML=card.image+choices(card.answers,'dashTap')+'<button class="small" onclick="nextDash()">Pass ›</button> <button class="small" onclick="endDash()">Finish</button>'
  const photo=$('dash').querySelector('img')
- photo.onload=()=>{if(photo.isConnected){r.ready=true;runClock()}}
+ photo.onload=()=>{if(r.correct===card.correct){r.ready=true;runClock()}}
  photo.onerror=()=>{if(photo.isConnected)msg('Picture unavailable. Tap Pass.')}
  dashScore()
 }
@@ -451,12 +452,12 @@ function dashTap(i,b){
  hit(b);sfx('correct');dashScore()
  msg(`+${earned} points!`)
  $('dash').querySelectorAll('button').forEach(x=>x.disabled=true)
- delay=setTimeout(nextDash,750)
+ later(nextDash,750)
 }
 function endDash(){
  const r=round
  if(r.finished)return
- clearTimeout(delay)
+ stopWaiting()
  stopDashClock()
  const bestKey=r.type+'-'+r.level
  save.dashBest??={}

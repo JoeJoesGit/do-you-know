@@ -34,7 +34,10 @@ function advanceTheme(dir){
  applyTheme(t)
  themeDue=Date.now()+themeInterval
  try{localStorage.setItem(themeKey,t.id)}catch{}
- try{history.replaceState(null,'','?'+t.id+location.hash)}catch{}
+ keepAddress()
+}
+function keepAddress(){
+ try{history.replaceState(history.state,'','?'+activeTheme.id+location.hash)}catch{}
 }
 // Wait for a screen change during play. Never swap art beneath a question.
 function rotateIfDue(){

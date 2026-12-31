@@ -111,7 +111,7 @@ function tileFor(m,group){
 let filter='All',query='',previous=0
 function pick(back=false,shelf='All'){
  if(!back){query='';previous=0;filter=shelf}
- page(`${askButton()}<h1>Pick a Movie</h1><input id="search" placeholder="Movie or character" aria-label="Movie or character" oninput="showMovies()"><div class="row" id="filters"></div><div id="latestMix"></div><div class="list" id="movies"></div>`)
+ page(`${askButton()}<h1>Pick a Movie</h1><input id="search" placeholder="Movie or character" aria-label="Movie or character" oninput="showMovies()"><div class="row" id="filters"></div><div id="latestMix"></div><div class="list" id="movies"></div>`,'menu',null,'pick',()=>pick(true))
  $('search').value=query
  showMovies()
  window.scrollTo(0,previous)
@@ -153,7 +153,7 @@ function franchise(i){
  page(`<section class="card"><h1>${g.label}</h1>
  <button class="prime" onclick="playGroup(${i})">Mix all ${movies.length} titles</button>
  <div class="list">${movies.map(m=>`<button data-film="${m.id}" onclick="movie(${m.id})">${typeof miniPoster==='function'?miniPoster(m):''}${announcing()&&isLatest(m)?badge:''}${m.name}</button>`).join('')}</div>${favoriteButton(movies[0],i)}</section>
- <button onclick="pick(true)">Change movie</button>`,'movie',movies[0])
+ <button onclick="pick(true)">Change movie</button>`,'movie',movies[0],'series '+i,()=>franchise(i))
 }
 function playGroup(i){
  selected=-1
