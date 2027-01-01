@@ -14,6 +14,7 @@ The Worker's address then says Ready, or names what is missing.
 
 - Private link for a device: `https://joejoesgit.github.io/do-you-know/#save=NAME.workers.dev/KEY`, with the key of the player. Use `test` for trying things out, so it never mixes with real progress.
 - Pages for a Google Sheet: `=IMPORTDATA("https://NAME.workers.dev/view/VIEWKEY/william/days.csv")`. The others are summary, movies, activities, questions, reports and requests. Each request has a link that takes it off his list.
+- The same numbers as a phone page, read fresh on every opening: `https://NAME.workers.dev/view/VIEWKEY/william/now.html`
 - Full backup: `https://NAME.workers.dev/view/VIEWKEY/william/backup.json`
 - To cancel a link, change its key in `KEYS`. Every device of that player then needs the new link.
 
